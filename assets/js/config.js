@@ -6,7 +6,7 @@ window.CONFIG = {
     nombre: 'ICMP Villa Paraguay',
     nombreLargo: 'Iglesia ICMP Villa Paraguay',   // TODO: confirmar qué significa ICMP para escribirlo completo
     lema: 'Una comunidad de fe, unida y arraigada a la Palabra de Dios.',
-    email: '',          // TODO: correo propio (ej. contacto@dominio.cl)
+    email: 'contacto@icmpvp.cl',
     whatsapp: '',       // TODO: solo números con código país, ej. 56912345678
     direccion: 'Lo Cañas 8622',   // TODO: confirmar si es "Lo Cañas" o "Los Cañas"
     comuna: 'San Ramón, Santiago'
