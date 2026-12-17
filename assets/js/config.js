@@ -34,9 +34,9 @@ window.CONFIG = {
   pastores: { nombres: '', texto: '' },   // vacío = sección oculta
 
   redes: [
-    { nombre: 'Instagram', url: '' },
+    { nombre: 'Instagram', url: 'https://www.instagram.com/icmpvillaparaguay_/' },
     { nombre: 'Facebook',  url: '' },
-    { nombre: 'YouTube',   url: '' },
+    { nombre: 'YouTube',   url: 'https://www.youtube.com/@icmpvp' },
     { nombre: 'TikTok',    url: '' }
   ],
 

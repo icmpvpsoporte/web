@@ -79,10 +79,19 @@
   if (I.email) { $('btnMail').href = 'mailto:' + I.email; $('btnMail').hidden = false; }
 
   // Redes (solo las que tienen enlace)
-  (C.redes || []).filter(function (r) { return r.url; }).forEach(function (r) {
-    var li = el('li'); var a = el('a', '', r.nombre); a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
-    li.appendChild(a); $('redes').appendChild(li);
+  var ICONOS = {
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>'
+  };
+  var redes = (C.redes || []).filter(function (r) { return r.url; });
+  ['redes', 'redes2'].forEach(function (id) {
+    redes.forEach(function (r) {
+      var li = el('li'); var a = el('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = ICONOS[r.nombre.toLowerCase()] || ''; a.appendChild(document.createTextNode(r.nombre));
+      li.appendChild(a); $(id).appendChild(li);
+    });
   });
+  if (redes.length) $('siguenos').hidden = false;
   $('anio').textContent = new Date().getFullYear();
 
   // Cabecera que cambia al bajar
