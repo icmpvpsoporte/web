@@ -1,0 +1,17 @@
+# Mantiene despierta la base de datos gratuita de Supabase (se pausa tras 7 días sin uso).
+# Hace una lectura pública (la misma que hace cualquier visitante de la web) dos veces por semana.
+name: Mantener activa la base de datos
+on:
+  schedule:
+    - cron: '17 12 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer ajustes
+        run: |
+          curl -fsS --retry 3 "https://yuqdfeukupseulqqauvv.supabase.co/rest/v1/ajustes?select=clave&limit=1" \
+            -H "apikey: sb_publishable_sTMIdpYlTAYbO9rQxf4Odw_o2x0qQgl" -o /dev/null -w "HTTP %{http_code}\n"
