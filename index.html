@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=7">
-<link rel="stylesheet" href="assets/css/efectos.css?v=7">
+<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<link rel="stylesheet" href="assets/css/efectos.css?v=8">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,6 +49,7 @@
       <div class="grano"></div>
     </div>
     <div class="portada__in">
+      <img src="assets/img/logo-blanco.png" class="portada__logo anim" style="--d:0" alt="ICMP Villa Paraguay" width="120" height="138">
       <p class="kicker kicker--luz anim" style="--d:0">San Ramón · Santiago</p>
       <h1 class="portada__titulo">
         <span class="linea anim" style="--d:1">Una casa abierta,</span>
@@ -215,12 +216,22 @@
   </section>
 
   <!-- INSTAGRAM -->
-  <section class="insta" id="insta" hidden>
-    <a class="contenedor insta__in revelar" id="instaLink" target="_blank" rel="noopener">
-      <span class="insta__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span>
-      <span class="insta__txt">Encuéntranos en Instagram como <strong id="instaUser"></strong></span>
-      <span class="insta__flecha" aria-hidden="true">→</span>
-    </a>
+  <section class="seccion ig" id="instagram" hidden>
+    <div class="contenedor">
+      <div class="ig__cab revelar">
+        <div>
+          <p class="kicker">Instagram</p>
+          <h2 class="titulo">Encuéntranos en <em>Instagram</em></h2>
+        </div>
+        <a class="btn btn--linea" id="instaLink" target="_blank" rel="noopener">Seguir a <span id="instaUser"></span></a>
+      </div>
+      <div class="ig__marco revelar">
+        <button class="ig__flecha ig__flecha--ant" id="igAnt" type="button" aria-label="Publicaciones anteriores">‹</button>
+        <div class="ig__ventana"><div class="ig__pista" id="igPista"></div></div>
+        <button class="ig__flecha ig__flecha--sig" id="igSig" type="button" aria-label="Más publicaciones">›</button>
+      </div>
+      <div class="ig__puntos" id="igPuntos" aria-hidden="true"></div>
+    </div>
   </section>
 </main>
 
@@ -239,13 +250,27 @@
   </div>
 </footer>
 
-<a class="flotante" id="flotante" target="_blank" rel="noopener" hidden aria-label="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
-  <span>¿Hablamos?</span>
-</a>
+<div class="charla" id="charla" hidden>
+  <div class="charla__panel" id="charlaPanel" role="dialog" aria-modal="false" aria-labelledby="charlaTit" hidden>
+    <div class="charla__cab">
+      <span class="charla__ava"><img src="assets/img/libro-blanco.png" alt=""><i></i></span>
+      <div><strong id="charlaTit">Conversemos</strong><small>Te responderemos tan pronto como podamos</small></div>
+      <button class="charla__cerrar" id="charlaCerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="charla__msgs" id="charlaMsgs" aria-live="polite"></div>
+    <form class="charla__form" id="charlaForm">
+      <input id="charlaTxt" type="text" placeholder="Escribe tu mensaje…" aria-label="Escribe tu mensaje" autocomplete="off">
+      <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></button>
+    </form>
+  </div>
+  <button class="charla__btn" id="charlaBtn" type="button" aria-expanded="false" aria-controls="charlaPanel">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21.5l4.3-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Zm-4 7.2h8v1.6H8v-1.6Zm0 3h5.5v1.6H8v-1.6Z"/></svg>
+    <span>Conversemos</span>
+  </button>
+</div>
 
-<script src="assets/js/config.js?v=7"></script>
-<script src="assets/js/app.js?v=7"></script>
-<script src="assets/js/efectos.js?v=7"></script>
+<script src="assets/js/config.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/efectos.js?v=8"></script>
 </body>
 </html>
