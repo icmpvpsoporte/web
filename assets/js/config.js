@@ -42,13 +42,13 @@ window.CONFIG = {
     { icono: 'reloj',   titulo: 'Reuniones', texto: 'Días y horarios', link: '#horarios' },
     { icono: 'grupo',   titulo: 'Grupos',    texto: 'Encuentra tu lugar', link: '#grupos' },
     { icono: 'mano',    titulo: 'Te escuchamos', texto: 'Oración y consejería', link: '#escuchar' },
-    { icono: 'play',    titulo: 'Videos',    texto: 'Mira y escucha', link: '#videos' }
+    { icono: 'play',    titulo: 'Instagram', texto: 'Fotos y reels', link: '#instagram' }
   ],
 
   // Grupos de la iglesia. texto/foto vacíos = muestra "pronto más información"
   // foto: ruta a una imagen, ej. 'assets/img/grupos/kids.webp'
   grupos: [
-    { nombre: 'VP Kids',     para: 'Niños',    texto: 'Los más pequeños aprenden de Jesús jugando, cantando y descubriendo la Biblia.', foto: '' },   // TODO EJEMPLO: texto y foto
+    { nombre: 'VP Kids',     para: 'Niños',    texto: 'Los más pequeños aprenden de Jesús jugando, cantando y descubriendo la Biblia.', foto: 'assets/img/grupos/kids.webp' },   // TODO EJEMPLO: texto
     { nombre: 'Jóvenes VP',  para: 'Jóvenes',  texto: 'Una generación que adora, se forma en la Palabra y comparte la vida en amistad.', foto: '' },   // TODO EJEMPLO
     { nombre: 'Dorcas',      para: 'Mujeres',  texto: 'Mujeres que sirven con amor, oran juntas y acompañan a cada familia de la iglesia.', foto: '' },   // TODO EJEMPLO
     { nombre: 'Coro',        para: 'Alabanza', texto: 'Voces al servicio de Dios en cada culto, conciertos y fechas especiales.', foto: '' }    // TODO EJEMPLO
@@ -63,16 +63,8 @@ window.CONFIG = {
     { icono: 'estrella', titulo: 'Tu testimonio',     texto: 'Comparte lo que Dios ha hecho en tu vida y anima a otros.', boton: 'Compartir testimonio', asunto: 'Mi testimonio' }
   ],
 
-  // Videos del canal de YouTube (id = lo que va después de "v=" en el enlace)
-  // inicio = segundo desde donde parte el clip que se repite en silencio
-  videos: [
-    { id: 'DEYaEv257rY', titulo: 'Obertura · Concierto Navideño VP', inicio: 40 },
-    { id: 'kKAEvYz_9qc', titulo: 'Declaro a Cristo · Concierto Navideño VP', inicio: 60 },
-    { id: '9PjBaank2zE', titulo: 'Charla juvenil · Finanzas y el consejo de Dios', inicio: 120 },
-    { id: 'pVMmYevzPa8', titulo: 'Predicación · Culto domingo AM', inicio: 180 },
-    { id: 'E-EhN67JpkA', titulo: 'Ángeles cantando están · Jóvenes VP', inicio: 20 },
-    { id: 'Yi0szwwGl-0', titulo: 'Obra · Velada Navideña', inicio: 90 }
-  ],
+  // Videos de YouTube en la portada: desactivados a pedido (solo Instagram). [] = sin sección.
+  videos: [],
 
   // Collage de fotos bajo la portada (la primera es la grande). TODO: reemplazar por fotos propias en assets/img/
   comunidad: {

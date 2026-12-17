@@ -117,7 +117,7 @@
   // Accesos rápidos (solo a secciones visibles)
   (C.accesos || []).forEach(function (a, i) {
     var dest = document.querySelector(a.link);
-    var lleno = { '#grupos': (C.grupos || []).length, '#escuchar': (C.escuchar || []).length && I.email, '#videos': (C.videos || []).length };
+    var lleno = { '#grupos': (C.grupos || []).length, '#escuchar': (C.escuchar || []).length && I.email, '#instagram': (C.instagram || []).length };
     if (!dest || (a.link in lleno && !lleno[a.link])) return;
     var t = el('a', 'acceso revelar'); t.href = a.link; t.style.setProperty('--retardo', i * 80 + 'ms');
     t.appendChild(icono(a.icono));
@@ -318,82 +318,6 @@
     return { empujar: function (n) { empuje = { de: pos, a: pos + n * paso, t: performance.now() }; hasta = performance.now() + 2500; } };
   };
 
-  var armarVideos = function (M) {
-    if (!(C.videos || []).length) return;
-    $('videos').hidden = false;
-    if (yt) $('verCanal').href = yt.url; else $('verCanal').hidden = true;
-    $('listaVideos').hidden = true; $('carrusel').hidden = false;
-    var pista = $('carruselPista');
-    var reproducir = function (v, cont) {
-      var fr = el('iframe');
-      fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.id + '&start=' + (v.inicio || 0) +
-        '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-      fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media'; fr.tabIndex = -1;
-      var n = 0, ping = setInterval(function () {
-        if (!fr.isConnected || fr._ok || ++n > 30) return clearInterval(ping);
-        fr.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*');
-      }, 400);
-      cont.appendChild(fr); return fr;
-    };
-    var clips = C.videos.map(function (v) {
-      var a = el('a', 'clip'); a.href = 'https://www.youtube.com/watch?v=' + v.id + (v.inicio ? '&t=' + v.inicio + 's' : ''); a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', v.titulo + ' (abre YouTube)'); a.draggable = false;
-      var m = el('div', 'clip__media');
-      var propio = M.yt[v.id];
-      if (propio && !quieto) {
-        m.classList.add('clip__media--propio');
-        m.appendChild(videoPropio(propio.v, propio.i || 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg', 'clip__video'));
-      } else {
-        var im = el('img', 'clip__poster'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.draggable = false;
-        m.appendChild(im);
-      }
-      m.appendChild(el('span', 'clip__ver', 'Ver en YouTube'));
-      a.appendChild(m); a.appendChild(el('span', 'clip__titulo', v.titulo));
-      pista.appendChild(a); return a;
-    });
-    banda($('carrusel'), pista, { dir: 1, vel: 30, velMovil: 22 });
-    // Clips sin archivo propio: reproductor de YouTube mudo, solo cerca de la vista (máx. 2 en celular, 5 en computador)
-    if (quieto || !('IntersectionObserver' in window)) return;
-    var sinArchivo = [].filter.call(pista.children, function (c) { return !c.querySelector('video'); });
-    if (!sinArchivo.length) return;
-    var porId = {}; C.videos.forEach(function (v) { porId['https://www.youtube.com/watch?v=' + v.id + (v.inicio ? '&t=' + v.inicio + 's' : '')] = v; });
-    var max = window.innerWidth < 700 ? 2 : 5, vivos = [], cerca = [], enVista = false;
-    var apagar = function (c) {
-      if (!c._fr) return;
-      clearTimeout(c._t); c._t = null;
-      c._m.classList.remove('en-vivo'); c._fr.remove(); c._fr = null;
-      vivos.splice(vivos.indexOf(c), 1);
-    };
-    var encender = function (c) {
-      if (c._fr || c._roto || !enVista) return;
-      if (vivos.length >= max) return;
-      c._m = c.querySelector('.clip__media');
-      c._fr = reproducir(porId[c.getAttribute('href')], c._m); vivos.push(c);
-    };
-    window.addEventListener('message', function (e) {
-      if (!/youtube/.test(e.origin)) return;
-      var d; try { d = JSON.parse(e.data); } catch (x) { return; }
-      vivos.slice().forEach(function (c) {
-        if (!c._fr || c._fr.contentWindow !== e.source) return;
-        c._fr._ok = true;
-        if (d.event === 'onError') { c._roto = true; apagar(c); return; }
-        if (d.info && d.info.playerState === 1 && !c._t) c._t = setTimeout(function () { c._m.classList.add('en-vivo'); }, 2500);
-      });
-    });
-    var io2 = new IntersectionObserver(function (es) {
-      es.forEach(function (x) {
-        var c = x.target, i = cerca.indexOf(c);
-        if (x.isIntersecting) { if (i < 0) cerca.push(c); encender(c); }
-        else { if (i >= 0) cerca.splice(i, 1); apagar(c); cerca.forEach(encender); }
-      });
-    }, { root: $('carrusel'), rootMargin: '0px 30%', threshold: 0 });
-    sinArchivo.forEach(function (c) { io2.observe(c); });
-    new IntersectionObserver(function (es) {
-      enVista = es[0].isIntersecting;
-      if (!enVista) vivos.slice().forEach(apagar); else cerca.forEach(encender);
-    }, { rootMargin: '300px 0px' }).observe($('videos'));
-  };
-
   // Instagram: banda que avanza sola; los reels se mueven (video propio), las fotos con zoom lento.
   // Al pasar el mouse se ve el texto de la publicación. Flechas para avanzar o volver.
   var armarInstagram = function (M) {
@@ -402,10 +326,9 @@
     if (!ig || !posts.length) return;
     var usuario = ig.url.replace(/\/+$/, '').split('/').pop();
     $('instagram').hidden = false; $('instaLink').href = ig.url; $('instaUser').textContent = '@' + usuario;
-    var pistaIg = $('igPista');
     var CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6l1 1.5 1-1.5C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z"/></svg>';
     var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21.5l4.3-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>';
-    posts.forEach(function (p, i) {
+    var tarjeta = function (p, i) {
       var propio = M.ig[p.id] || {};
       var reel = p.tipo === 'reel' || !!propio.v;
       var a = el('a', 'post' + (reel ? ' post--reel' : '')); a.href = 'https://www.instagram.com/' + (reel ? 'reel/' : 'p/') + p.id + '/'; a.target = '_blank'; a.rel = 'noopener';
@@ -426,19 +349,30 @@
       if (p.fecha) capa.appendChild(el('small', '', p.fecha));
       a.appendChild(capa);
       if (reel) a.insertAdjacentHTML('beforeend', '<span class="post__reel" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span>');
-      pistaIg.appendChild(a);
-    });
-    var b = banda($('igVentana'), pistaIg, { dir: 1, vel: 34, velMovil: 24 });
-    if (!b) { $('igAnt').hidden = $('igSig').hidden = true; return; }
-    $('igAnt').addEventListener('click', function () { b.empujar(-1); });
-    $('igSig').addEventListener('click', function () { b.empujar(1); });
+      return a;
+    };
+    // Dos cintas: arriba las publicaciones con foto (avanzan hacia la izquierda),
+    // abajo los reels (avanzan hacia la derecha). Si una queda vacía, se oculta.
+    var fila = function (lista, n, dir) {
+      var sfx = n === 1 ? '' : '2';
+      if (!lista.length) { $('igFila' + n).hidden = true; $('igMarco' + n).hidden = true; return; }
+      var pista = $('igPista' + sfx);
+      lista.forEach(function (p, i) { pista.appendChild(tarjeta(p, i)); });
+      var b = banda($('igVentana' + sfx), pista, { dir: dir, vel: 30, velMovil: 22 });
+      if (!b) { $('igAnt' + sfx).hidden = $('igSig' + sfx).hidden = true; return; }
+      $('igAnt' + sfx).addEventListener('click', function () { b.empujar(-1); });
+      $('igSig' + sfx).addEventListener('click', function () { b.empujar(1); });
+    };
+    var esReel = function (p) { return p.tipo === 'reel' || !!(M.ig[p.id] || {}).v; };
+    fila(posts.filter(function (p) { return !esReel(p); }), 1, 1);
+    fila(posts.filter(esReel), 2, -1);
   };
 
   var M0 = { ig: {}, yt: {} }, listo = false;
   var armarMedios = function (M) {
     if (listo) return; listo = true;
     M = M || M0; M.ig = M.ig || {}; M.yt = M.yt || {};
-    armarVideos(M); armarInstagram(M);
+    armarInstagram(M);
   };
   setTimeout(function () { armarMedios(M0); }, 2500);   // si media.json tarda, se arma igual
   if (window.fetch) fetch('assets/media/media.json?d=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' })
@@ -487,7 +421,7 @@
     var wsp = I.whatsapp ? 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') : '';
     var resp = {
       oracion: function () { return [esc(CV.oracion), [{ texto: 'Enviar mi petición', href: wsp ? wsp + '?text=' + encodeURIComponent('Hola, quiero pedir oración: ') : mailto('Petición de oración'), accion: 1 }]]; },
-      vivo: function () { return [esc(CV.vivo), [{ texto: 'Ver en vivo en YouTube', href: ytUrl ? ytUrl + '/streams' : '', accion: 1 }, { texto: 'Videos en esta página', href: '#videos', fn: function () { abrir(false); location.hash = 'videos'; } }]]; },
+      vivo: function () { return [esc(CV.vivo), [{ texto: 'Ver en vivo en YouTube', href: ytUrl ? ytUrl + '/streams' : '', accion: 1 }, { texto: 'Ver nuestro Instagram', href: '#instagram', fn: function () { abrir(false); location.hash = 'instagram'; } }]]; },
       horarios: function () {
         var h = (C.horarios || []).map(function (x) { return '<b>' + esc(x.dia) + ' ' + esc(x.hora) + '</b> · ' + esc(x.nombre); }).join('<br>');
         return [(h || 'Pronto publicaremos nuestros horarios.') + (C.horariosNota ? '<br><small>' + esc(C.horariosNota) + '</small>' : ''), [{ texto: 'Ver horarios', fn: function () { abrir(false); location.hash = 'horarios'; } }]];
