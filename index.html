@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.instagram.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=10">
-<link rel="stylesheet" href="assets/css/efectos.css?v=10">
+<link rel="stylesheet" href="assets/css/styles.css?v=11">
+<link rel="stylesheet" href="assets/css/efectos.css?v=11">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -36,7 +36,7 @@
       <a href="#horarios">Horarios</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#grupos">Grupos</a>
-      <a href="#videos">Videos</a>
+      <a href="#instagram">Instagram</a>
       <a href="#visitanos">Visítanos</a>
       <a href="#visitanos" class="btn btn--chico btn--luz">Planifica tu visita</a>
     </nav>
@@ -144,6 +144,30 @@
     </div>
   </section>
 
+  <!-- INSTAGRAM -->
+  <section class="seccion ig" id="instagram" hidden>
+    <div class="contenedor">
+      <div class="ig__cab revelar">
+        <div>
+          <p class="kicker">Instagram</p>
+          <h2 class="titulo">Encuéntranos en <em>Instagram</em></h2>
+        </div>
+        <a class="btn btn--linea" id="instaLink" target="_blank" rel="noopener">Seguir a <span id="instaUser"></span></a>
+      </div>
+      <p class="ig__fila" id="igFila1">Publicaciones</p>
+      <div class="ig__marco revelar" id="igMarco1">
+        <button class="ig__flecha ig__flecha--ant" id="igAnt" type="button" aria-label="Publicaciones anteriores">‹</button>
+        <div class="ig__ventana" id="igVentana"><div class="ig__pista" id="igPista"></div></div>
+        <button class="ig__flecha ig__flecha--sig" id="igSig" type="button" aria-label="Más publicaciones">›</button>
+      </div>
+      <p class="ig__fila" id="igFila2">Reels</p>
+      <div class="ig__marco revelar" id="igMarco2">
+        <button class="ig__flecha ig__flecha--ant" id="igAnt2" type="button" aria-label="Reels anteriores">‹</button>
+        <div class="ig__ventana" id="igVentana2"><div class="ig__pista" id="igPista2"></div></div>
+        <button class="ig__flecha ig__flecha--sig" id="igSig2" type="button" aria-label="Más reels">›</button>
+      </div>
+    </div>
+  </section>
   <!-- GRUPOS -->
   <section class="seccion grupos" id="grupos" hidden>
     <div class="contenedor">
@@ -166,23 +190,6 @@
         <p class="bajada bajada--clara">Escríbenos. Cada mensaje lo lee una persona de nuestra iglesia.</p>
       </header>
       <div class="escuchar__grid" id="listaEscuchar"></div>
-    </div>
-  </section>
-
-  <!-- VIDEOS -->
-  <section class="seccion videos" id="videos" hidden>
-    <div class="contenedor">
-      <header class="encabezado encabezado--fila revelar">
-        <div>
-          <p class="kicker">Videos</p>
-          <h2 class="titulo">Mira y escucha <em>desde casa</em></h2>
-        </div>
-        <a class="btn btn--linea" id="verCanal" target="_blank" rel="noopener">Ver el canal</a>
-      </header>
-      <div class="videos__grid" id="listaVideos"></div>
-    </div>
-    <div class="carrusel" id="carrusel" hidden>
-      <div class="carrusel__pista" id="carruselPista"></div>
     </div>
   </section>
 
@@ -224,23 +231,6 @@
     </div>
   </section>
 
-  <!-- INSTAGRAM -->
-  <section class="seccion ig" id="instagram" hidden>
-    <div class="contenedor">
-      <div class="ig__cab revelar">
-        <div>
-          <p class="kicker">Instagram</p>
-          <h2 class="titulo">Encuéntranos en <em>Instagram</em></h2>
-        </div>
-        <a class="btn btn--linea" id="instaLink" target="_blank" rel="noopener">Seguir a <span id="instaUser"></span></a>
-      </div>
-      <div class="ig__marco revelar">
-        <button class="ig__flecha ig__flecha--ant" id="igAnt" type="button" aria-label="Publicaciones anteriores">‹</button>
-        <div class="ig__ventana" id="igVentana"><div class="ig__pista" id="igPista"></div></div>
-        <button class="ig__flecha ig__flecha--sig" id="igSig" type="button" aria-label="Más publicaciones">›</button>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="pie">
@@ -252,7 +242,7 @@
     </div>
     <nav class="pie__nav" aria-label="Pie de página">
       <p class="pie__tit">Explora</p>
-      <a href="#horarios">Reuniones</a><a href="#nosotros">Nosotros</a><a href="#grupos">Grupos</a><a href="#escuchar">Te escuchamos</a><a href="#videos">Videos</a><a href="#visitanos">Cómo llegar</a>
+      <a href="#horarios">Reuniones</a><a href="#nosotros">Nosotros</a><a href="#grupos">Grupos</a><a href="#escuchar">Te escuchamos</a><a href="#instagram">Instagram</a><a href="#visitanos">Cómo llegar</a>
     </nav>
     <p class="pie__legal">© <span id="anio"></span> ICMP Villa Paraguay</p>
   </div>
@@ -277,8 +267,8 @@
   </button>
 </div>
 
-<script src="assets/js/config.js?v=10"></script>
-<script src="assets/js/app.js?v=10"></script>
-<script src="assets/js/efectos.js?v=10"></script>
+<script src="assets/js/config.js?v=11"></script>
+<script src="assets/js/app.js?v=11"></script>
+<script src="assets/js/efectos.js?v=11"></script>
 </body>
 </html>
