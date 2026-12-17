@@ -1,0 +1,54 @@
+# Videos de la portada: baja los reels de Instagram y trozos de los videos de
+# YouTube que están en assets/js/config.js, los deja livianos y sin sonido en
+# assets/media/ y actualiza la web. Corre solo al cambiar config.js, cada
+# lunes, o a mano (Actions → "Videos de la portada" → Run workflow).
+name: Videos de la portada
+
+on:
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Volver a bajar todo (1 = sí)'
+        required: false
+        default: '0'
+  push:
+    branches: [main]
+    paths: ['assets/js/config.js', 'herramientas/videos.py', '.github/workflows/videos.yml']
+  schedule:
+    - cron: '0 11 * * 1'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar yt-dlp y ffmpeg
+        run: |
+          pip install --quiet --upgrade yt-dlp imageio-ffmpeg
+          which ffmpeg || sudo apt-get install -y -qq ffmpeg
+      - name: Bajar y achicar videos
+        env:
+          FORZAR: ${{ inputs.forzar }}
+        run: python3 herramientas/videos.py
+      - name: Guardar en el repositorio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "videos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/media
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git commit -q -m "Videos de la portada actualizados"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
