@@ -309,13 +309,12 @@ a{color:inherit}
 
 .carrusel{margin-top:.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .carrusel__pista{display:flex;gap:1.1rem;width:max-content;padding:.5rem 0 1rem;animation:carrusel var(--dur,60s) linear infinite}
-.carrusel:hover .carrusel__pista{animation-play-state:paused}
 @keyframes carrusel{to{transform:translateX(calc(-50% - .55rem))}}
 .clip{display:block;width:clamp(210px,22vw,270px);text-decoration:none;color:var(--petroleo)}
 .clip__media{position:relative;aspect-ratio:4/5;border-radius:var(--radio);overflow:hidden;background:var(--noche);box-shadow:var(--sombra)}
 .clip__poster,.clip__media iframe{position:absolute;top:0;left:50%;height:100%;border:0;pointer-events:none}
 .clip__poster{width:100%;left:0;object-fit:cover;transform:scale(1.34);z-index:2;transition:opacity .8s}
-.clip__media iframe{width:calc(100% * 16 / 9 * 5 / 4);transform:translateX(-50%) scale(1.02)}
+.clip__media iframe{width:calc(100% * 16 / 9 * 5 / 4);transform:translateX(-50%) scale(1.38)}
 .clip__media.en-vivo .clip__poster{opacity:0}
 .clip__media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,rgb(7 30 40 / .55));pointer-events:none}
 .clip__ver{position:absolute;left:50%;bottom:1rem;z-index:3;transform:translate(-50%,8px);opacity:0;white-space:nowrap;padding:.45rem .9rem;border-radius:999px;background:rgb(255 255 255 / .9);font-size:.82rem;font-weight:700;color:var(--petroleo);transition:opacity .3s,transform .3s var(--sale)}
@@ -328,3 +327,82 @@ a{color:inherit}
   .collage{aspect-ratio:1/1}
 }
 @media (prefers-reduced-motion: reduce){ .collage__foto{animation:none} }
+
+/* ===== v4: Instagram, Conversemos, portada en celular ===== */
+.portada__logo{display:none}
+.ig{background:var(--hueso)}
+.ig__cab{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.ig__cab #instaUser{font-weight:700}
+.ig__marco{position:relative}
+.ig__ventana{overflow:hidden;border-radius:var(--radio);box-shadow:var(--sombra)}
+.ig__pista{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc(100% / (var(--por,8) / 2));transition:transform .9s var(--sale)}
+.post{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--noche);color:#fff;text-decoration:none}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 16s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -2.3s)}
+.post:nth-child(even) img{animation-name:kenburns2}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-3%,-2%)}}
+@keyframes kenburns2{from{transform:scale(1.15) translate(2%,2%)}to{transform:scale(1.03) translate(0,0)}}
+.post__capa{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding:1.2rem;background:rgb(7 30 40 / .86);opacity:0;transition:opacity .35s;text-align:center}
+.post__capa p{margin:0;font-size:.9rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.post__capa small{color:var(--luz);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.post__meta{display:flex;justify-content:center;gap:1.1rem;font-weight:700}
+.post__meta span{display:inline-flex;align-items:center;gap:.35rem}
+.post__meta svg{width:18px;height:18px}
+.post:hover .post__capa,.post:focus-visible .post__capa{opacity:1}
+.post::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .25);pointer-events:none}
+.ig__flecha{position:absolute;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:var(--azul);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;box-shadow:0 10px 24px -10px rgb(0 0 0 / .5);transition:transform .2s var(--sale),background .2s}
+.ig__flecha:hover{background:var(--petroleo);transform:scale(1.08)}
+.ig__flecha--ant{left:-23px}.ig__flecha--sig{right:-23px}
+.ig__flecha[hidden]{display:none}
+.ig__puntos{display:flex;justify-content:center;gap:.45rem;margin-top:1.2rem}
+.ig__puntos span{width:8px;height:8px;border-radius:50%;background:rgb(11 47 62 / .2);transition:width .3s,background .3s}
+.ig__puntos span.on{width:22px;border-radius:4px;background:var(--azul)}
+
+.charla{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:.8rem}
+.charla__btn{display:flex;align-items:center;gap:.55rem;padding:.85rem 1.25rem;border:0;border-radius:999px;background:var(--petroleo);color:#fff;font:700 1rem var(--f-texto);cursor:pointer;box-shadow:0 14px 30px -12px rgb(0 0 0 / .55);transition:transform .2s var(--sale),background .2s}
+.charla__btn:hover{transform:translateY(-3px);background:var(--azul)}
+.charla__panel{width:min(370px,calc(100vw - 2rem));height:min(560px,calc(100svh - 7rem));display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgb(7 30 40 / .55);transform-origin:bottom right;animation:charlaSale .35s var(--sale)}
+.charla__panel[hidden]{display:none}
+@keyframes charlaSale{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.charla__cab{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;background:linear-gradient(110deg,var(--petroleo),var(--azul));color:#fff}
+.charla__cab strong{display:block;font-family:var(--f-titulo);font-size:1.15rem}
+.charla__cab small{display:block;opacity:.8;font-size:.8rem}
+.charla__cab>div{flex:1;min-width:0}
+.charla__ava{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255 / .14);display:grid;place-items:center}
+.charla__ava img{width:26px}
+.charla__ava i{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#3ccf6e;border:2px solid var(--petroleo)}
+.charla__cerrar{border:0;background:none;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;padding:.2rem .4rem;border-radius:8px}
+.charla__cerrar:hover{background:rgb(255 255 255 / .12)}
+.charla__msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem;background:var(--hueso)}
+.charla__msg{display:flex}
+.charla__msg--yo{justify-content:flex-end}
+.charla__txt{max-width:88%;padding:.75rem .9rem;border-radius:16px;font-size:.92rem;line-height:1.45;color:var(--petroleo);background:#fff;box-shadow:0 4px 14px -8px rgb(0 0 0 / .25);animation:charlaSale .3s var(--sale)}
+.charla__msg--yo .charla__txt{background:var(--azul);color:#fff;border-bottom-right-radius:4px}
+.charla__msg--ella .charla__txt{border-bottom-left-radius:4px}
+.charla__txt small{opacity:.75}
+.charla__op{display:block;width:100%;margin-top:.5rem;padding:.55rem .7rem;border:1px solid rgb(42 90 168 / .45);border-radius:10px;background:#fff;color:var(--azul);font:600 .85rem/1.3 var(--f-texto);text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.charla__op:hover{background:var(--azul);color:#fff}
+.charla__op--accion{background:var(--azul);color:#fff;border-color:var(--azul)}
+.charla__op--accion:hover{background:var(--petroleo);border-color:var(--petroleo)}
+.charla__form{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid rgb(11 47 62 / .08);background:#fff}
+.charla__form input{flex:1;min-width:0;border:0;padding:.6rem .4rem;font:inherit;font-size:16px;color:var(--petroleo);outline:none}
+.charla__form button{width:42px;height:42px;border:0;border-radius:50%;background:var(--azul);color:#fff;cursor:pointer;display:grid;place-items:center}
+@media (max-width: 860px){
+  .portada{min-height:auto}
+  .portada__in{padding:6.2rem var(--gutter) 5.5rem;text-align:left}
+  .portada__logo{display:block;width:118px;height:auto;margin:0 0 1.6rem;filter:drop-shadow(0 10px 30px rgb(0 0 0 / .35))}
+  .portada__libro{width:80vw;right:-20vw;bottom:-4vh}
+  .marca__libro{width:40px}
+  .marca__script{font-size:1.6rem}
+  .marca__sigla{font-size:.78rem}
+  .cabecera:not(.flotando):not(.menu-abierto) .marca{opacity:0;pointer-events:none}
+  .marca{transition:opacity .35s}
+  .ig__flecha--ant{left:-8px}.ig__flecha--sig{right:-8px}
+  .ig__flecha{width:40px;height:40px;margin-top:-20px;font-size:1.6rem}
+  .post__capa{padding:.7rem;gap:.4rem}
+  .post__capa p{font-size:.78rem;-webkit-line-clamp:4}
+  .charla{right:.9rem;bottom:.9rem}
+  .charla__btn span{display:none}
+  .charla__btn{padding:.95rem}
+  .charla.abierta .charla__btn{display:none}
+  .charla__panel{height:min(600px,calc(100svh - 2rem))}
+}
