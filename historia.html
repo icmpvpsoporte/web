@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra historia · ICMP Villa Paraguay</title>
+<meta name="description" content="La historia de ICMP Villa Paraguay y sus pastores fundadores.">
+<meta property="og:title" content="Nuestra historia · ICMP Villa Paraguay">
+<meta property="og:description" content="Una comunidad de fe, unida y arraigada a la Palabra de Dios.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://icmpvp.cl/assets/img/fachada.webp">
+<meta property="og:url" content="https://icmpvp.cl/historia.html">
+<link rel="canonical" href="https://icmpvp.cl/historia.html">
+<meta name="theme-color" content="#0b2b38">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=12">
+</head>
+<body class="pagina">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="cabecera__in">
+    <a href="index.html" class="marca" aria-label="Inicio">
+      <img src="assets/img/libro-blanco.png" class="marca__libro marca__libro--claro" alt="" width="34" height="27">
+      <img src="assets/img/libro.png" class="marca__libro marca__libro--oscuro" alt="" width="34" height="27">
+      <span class="marca__txt"><span class="marca__script">Villa Paraguay</span><svg class="marca__curva" viewBox="0 0 80 8" aria-hidden="true"><path d="M3 7.2C22 1.6 50 .2 77 3.2C50 2.8 24 4.4 3 7.2Z" fill="currentColor"/></svg><span class="marca__sigla">ICMP</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html#horarios">Horarios</a>
+      <a href="index.html#eventos">Eventos</a>
+      <a href="historia.html">Nuestra historia</a>
+      <a href="index.html#grupos">Grupos</a>
+      <a href="index.html#instagram">Instagram</a>
+      <a href="index.html#visitanos">Visítanos</a>
+      <a href="index.html#visitanos" class="btn btn--chico btn--luz">Planifica tu visita</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <a class="volver" href="index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+    <header class="hist__cab revelar">
+      <p class="kicker">Nuestra iglesia</p>
+      <h1 class="titulo" id="histTitulo">Nuestra historia</h1>
+      <p class="bajada" id="histIntro"></p>
+    </header>
+  </div>
+  <section class="hist__fund" id="histFund" hidden>
+    <div class="contenedor pastores__caja">
+      <p class="kicker revelar">Donde todo comenzó</p>
+      <figure class="pastores__fig revelar"><img id="fundFoto" alt="" width="560" height="462" decoding="async"></figure>
+      <div class="pastores__txt revelar">
+        <p class="pastores__cargo" id="fundCargo"></p>
+        <h2 class="pastores__nombres" id="fundNombres"></h2>
+        <p class="bajada" id="fundTexto"></p>
+      </div>
+    </div>
+  </section>
+  <article class="hist__texto revelar" id="histTexto"></article>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__in">
+    <img src="assets/img/logo-blanco.png" alt="ICMP Villa Paraguay" class="pie__logo" width="120" height="138">
+    <div>
+      <p class="pie__lema" data-c="iglesia.lema"></p>
+      <ul class="redes" id="redes"></ul>
+    </div>
+    <nav class="pie__nav" aria-label="Pie de página">
+      <p class="pie__tit">Explora</p>
+      <a href="index.html#horarios">Reuniones</a><a href="index.html#eventos">Eventos</a><a href="historia.html">Nuestra historia</a><a href="index.html#nosotros">Nosotros</a><a href="index.html#grupos">Grupos</a><a href="index.html#escuchar">Te escuchamos</a><a href="index.html#instagram">Instagram</a><a href="index.html#visitanos">Cómo llegar</a>
+    </nav>
+    <p class="pie__legal">© <span id="anio"></span> ICMP Villa Paraguay</p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js?v=12"></script>
+<script src="assets/js/datos.js?v=12"></script>
+<script src="assets/js/eventos.js?v=12"></script>
+<script src="assets/js/pagina.js?v=12"></script>
+</body>
+</html>

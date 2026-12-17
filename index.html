@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.instagram.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=11">
-<link rel="stylesheet" href="assets/css/efectos.css?v=11">
+<link rel="stylesheet" href="assets/css/styles.css?v=12">
+<link rel="stylesheet" href="assets/css/efectos.css?v=12">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -34,7 +34,8 @@
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#horarios">Horarios</a>
-      <a href="#nosotros">Nosotros</a>
+      <a href="#eventos" id="navEventos">Eventos</a>
+      <a href="historia.html">Nuestra historia</a>
       <a href="#grupos">Grupos</a>
       <a href="#instagram">Instagram</a>
       <a href="#visitanos">Visítanos</a>
@@ -128,6 +129,18 @@
     </div>
   </section>
 
+  <!-- PRÓXIMOS EVENTOS (oculta si no hay; se editan en el panel) -->
+  <section class="seccion eventos-sec" id="eventos" hidden>
+    <div class="contenedor">
+      <header class="encabezado encabezado--centro revelar">
+        <p class="kicker">Agenda</p>
+        <h2 class="titulo">Próximos <em>eventos</em></h2>
+        <p class="bajada">Actividades para toda la familia. Toca un evento para ver todos los detalles.</p>
+      </header>
+      <div class="evs" id="listaEventos"></div>
+    </div>
+  </section>
+
   <!-- NOSOTROS -->
   <section class="seccion seccion--clara" id="nosotros">
     <div class="contenedor">
@@ -140,6 +153,19 @@
       <div class="mision revelar">
         <div class="mision__marca"><span class="script">Misión</span></div>
         <p id="mision"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTRA HISTORIA (adelanto → historia.html) -->
+  <section class="seccion historia-tz" id="historiaTeaser" hidden>
+    <div class="contenedor historia-tz__grid">
+      <figure class="historia-tz__fig revelar"><img id="historiaFoto" alt="Pastores fundadores de ICMP Villa Paraguay" width="560" height="462" loading="lazy" decoding="async"></figure>
+      <div class="revelar">
+        <p class="kicker">Nuestra iglesia</p>
+        <h2 class="titulo">Una historia de <em>fidelidad</em></h2>
+        <p class="bajada" id="historiaIntro"></p>
+        <a href="historia.html" class="btn">Conoce nuestra historia <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -193,17 +219,6 @@
     </div>
   </section>
 
-  <!-- EVENTOS (oculta si no hay) -->
-  <section class="seccion seccion--clara" id="eventos" hidden>
-    <div class="contenedor">
-      <header class="encabezado revelar">
-        <p class="kicker">Agenda</p>
-        <h2 class="titulo">Próximos <em>eventos</em></h2>
-      </header>
-      <div class="eventos" id="listaEventos"></div>
-    </div>
-  </section>
-
   <!-- VISÍTANOS -->
   <section class="seccion visita" id="visitanos">
     <div class="contenedor visita__grid">
@@ -242,7 +257,7 @@
     </div>
     <nav class="pie__nav" aria-label="Pie de página">
       <p class="pie__tit">Explora</p>
-      <a href="#horarios">Reuniones</a><a href="#nosotros">Nosotros</a><a href="#grupos">Grupos</a><a href="#escuchar">Te escuchamos</a><a href="#instagram">Instagram</a><a href="#visitanos">Cómo llegar</a>
+      <a href="#horarios">Reuniones</a><a href="#eventos">Eventos</a><a href="historia.html">Nuestra historia</a><a href="#nosotros">Nosotros</a><a href="#grupos">Grupos</a><a href="#escuchar">Te escuchamos</a><a href="#instagram">Instagram</a><a href="#visitanos">Cómo llegar</a>
     </nav>
     <p class="pie__legal">© <span id="anio"></span> ICMP Villa Paraguay</p>
   </div>
@@ -267,8 +282,10 @@
   </button>
 </div>
 
-<script src="assets/js/config.js?v=11"></script>
-<script src="assets/js/app.js?v=11"></script>
-<script src="assets/js/efectos.js?v=11"></script>
+<script src="assets/js/config.js?v=12"></script>
+<script src="assets/js/datos.js?v=12"></script>
+<script src="assets/js/eventos.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/efectos.js?v=12"></script>
 </body>
 </html>
