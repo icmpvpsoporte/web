@@ -107,8 +107,8 @@ def bajar_ig(p, man):
             print("  foto %s: %s" % (ident, ex))
     if os.path.exists(jpg):
         item["i"] = "assets/media/ig/%s.jpg" % ident
-    # video (reels; en las otras publicaciones se intenta igual por si son video)
-    if FORZAR or not os.path.exists(mp4):
+    # video (solo reels)
+    if p["reel"] and (FORZAR or not os.path.exists(mp4)):
         u = url_video_ig(ident)
         if not u:
             try:   # segundo intento: yt-dlp
@@ -146,7 +146,8 @@ def bajar_yt(v, man):
         try:
             subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b",
                             "--download-sections", "*%d-%d" % (desde, desde + 14), "--force-keyframes-at-cuts",
-                            "--remux-video", "mp4", "-o", crudo, "https://www.youtube.com/watch?v=" + ident],
+                            "--remux-video", "mp4", "--extractor-args", "youtube:player_client=tv_simply,web_embedded,mweb,default",
+                            "-o", crudo, "https://www.youtube.com/watch?v=" + ident],
                            check=True, timeout=300)
             achicar_video(crudo, mp4, 640, 12)
             foto_de_video(mp4, jpg)
