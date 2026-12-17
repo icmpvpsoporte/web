@@ -1,5 +1,5 @@
 /* ICMP Villa Paraguay — efectos de movimiento. Livianos: solo transform/opacity, se pausan fuera de pantalla. */
-(function () {
+VP.listo(function () {
   'use strict';
   var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducir) return;
@@ -138,4 +138,4 @@
       b.addEventListener('mouseleave', function () { b.style.transform = ''; });
     });
   }
-})();
+});

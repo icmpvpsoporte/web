@@ -1,5 +1,5 @@
-/* ICMP Villa Paraguay — lógica de la portada. Los textos vienen de config.js */
-(function () {
+/* ICMP Villa Paraguay — lógica de la portada. Los textos vienen de config.js (+ lo editado en el panel, ver datos.js) */
+VP.listo(function () {
   'use strict';
   var C = window.CONFIG || {};
   var I = C.iglesia || {};
@@ -379,21 +379,55 @@
     .then(function (r) { return r.ok ? r.json() : M0; }).then(armarMedios, function () { armarMedios(M0); });
   else armarMedios(M0);
 
-  // Eventos (solo los que no han pasado)
-  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  var prox = (C.eventos || []).filter(function (e) { return new Date(e.fecha + 'T12:00') >= hoy; })
-    .sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
+  // Próximos eventos (tarjetas con "Leer más" → evento.html)
+  var prox = window.VPE ? VPE.proximos(C.eventos) : [];
   if (prox.length) {
     $('eventos').hidden = false;
-    prox.forEach(function (e, i) {
-      var d = new Date(e.fecha + 'T12:00');
-      var c = el('article', 'evento revelar'); c.style.setProperty('--retardo', i * 90 + 'ms');
-      var f = el('div', 'evento__fecha'); f.appendChild(el('strong', '', String(d.getDate()))); f.appendChild(el('span', '', MESES[d.getMonth()]));
-      var t = el('div'); t.appendChild(el('h3', '', e.titulo));
-      t.appendChild(el('p', '', [e.hora, e.texto].filter(Boolean).join(' · ')));
-      c.appendChild(f); c.appendChild(t); $('listaEventos').appendChild(c);
+    prox.slice(0, 6).forEach(function (e, i) {
+      var c = VPE.tarjeta(e); c.classList.add('revelar'); c.style.setProperty('--retardo', i * 90 + 'ms');
+      $('listaEventos').appendChild(c);
     });
+  } else if ($('navEventos')) $('navEventos').remove();
+
+  // Nuestra historia (adelanto en la portada → historia.html)
+  var HI = C.historia;
+  if (HI && (HI.texto || (HI.fundadores && HI.fundadores.foto))) {
+    $('historiaTeaser').hidden = false;
+    if (HI.intro) $('historiaIntro').textContent = HI.intro;
+    var fF = HI.fundadores && HI.fundadores.foto;
+    if (fF) $('historiaFoto').src = fF; else $('historiaFoto').parentNode.remove();
+  }
+
+  // Aviso al abrir la página (solo si está activo en el panel). Se cierra y no vuelve en la misma visita.
+  var AV = C.aviso;
+  if (AV && AV.activo && (AV.titulo || AV.texto)) {
+    var firma = 'icmpvp.aviso.' + (AV.titulo || '') + '|' + (AV.texto || '');
+    var visto = false; try { visto = sessionStorage.getItem(firma) === '1'; } catch (e) {}
+    if (!visto) {
+      var fondo = el('div', 'aviso'); fondo.setAttribute('role', 'dialog'); fondo.setAttribute('aria-modal', 'true'); fondo.setAttribute('aria-labelledby', 'avisoTit');
+      var caja = el('div', 'aviso__caja');
+      var x = el('button', 'aviso__x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso');
+      var ic = el('div', 'aviso__icono'); ic.innerHTML = '<img src="assets/img/libro-blanco.png" alt="">';
+      caja.appendChild(x); caja.appendChild(ic);
+      caja.appendChild(el('p', 'kicker', 'Aviso importante'));
+      var h = el('h2', 'aviso__tit', AV.titulo || 'Aviso'); h.id = 'avisoTit'; caja.appendChild(h);
+      if (AV.texto) { var tx = el('div', 'aviso__txt'); VPE.parrafos(AV.texto, tx); caja.appendChild(tx); }
+      var acc = el('div', 'aviso__acc');
+      if (AV.boton && AV.link) { var bl = el('a', 'btn', AV.boton); bl.href = AV.link; if (/^https?:/.test(AV.link)) { bl.target = '_blank'; bl.rel = 'noopener'; } acc.appendChild(bl); }
+      var ok = el('button', 'btn btn--linea', 'Entendido'); ok.type = 'button'; acc.appendChild(ok);
+      caja.appendChild(acc); fondo.appendChild(caja); document.body.appendChild(fondo);
+      var antes = document.activeElement;
+      var cerrarAviso = function () {
+        try { sessionStorage.setItem(firma, '1'); } catch (e) {}
+        fondo.classList.add('aviso--fuera'); document.removeEventListener('keydown', tecla);
+        setTimeout(function () { fondo.remove(); if (antes && antes.focus) antes.focus(); }, 300);
+      };
+      var tecla = function (e) { if (e.key === 'Escape') cerrarAviso(); };
+      x.addEventListener('click', cerrarAviso); ok.addEventListener('click', cerrarAviso);
+      fondo.addEventListener('click', function (e) { if (e.target === fondo) cerrarAviso(); });
+      document.addEventListener('keydown', tecla);
+      setTimeout(function () { fondo.classList.add('aviso--dentro'); ok.focus(); }, 30);
+    }
   }
 
   // Ventana "Conversemos"
@@ -486,4 +520,4 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (n) { io.observe(n); });
   } else { items.forEach(function (n) { n.classList.add('visto'); }); }
-})();
+});

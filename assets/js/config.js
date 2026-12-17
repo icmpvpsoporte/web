@@ -79,9 +79,45 @@ window.CONFIG = {
     ]
   },
 
-  // Próximos eventos. [] = sección oculta. Formato:
-  // { fecha: '2027-02-14', titulo: 'Aniversario', texto: 'Culto especial', hora: '18:00' }
-  eventos: [],
+  // Próximos eventos (se editan desde el panel). Solo se muestran los que no han pasado.
+  // id: texto corto sin espacios (va en el link). imagen '' = tarjeta de diseño automático.
+  // descripcion: una línea en blanco separa párrafos; una línea que parte con "- " es un punto de lista.
+  eventos: [   // TODO EJEMPLO: eventos de muestra para mostrar al cliente
+    {
+      id: 'culto-fin-de-ano', titulo: 'Culto de fin de año', fecha: '2026-12-31', fechaTexto: '', hora: '22:00',
+      lugar: 'ICMP Villa Paraguay', direccion: 'Lo Cañas 8622, San Ramón, Santiago', imagen: '',
+      resumen: 'Despedimos el año dando gracias a Dios y recibimos el nuevo en oración, como una sola familia.',
+      descripcion: 'Terminamos el año como lo empezamos: en la presencia de Dios.\n\nSerá una noche de alabanza, testimonios y oración para dar gracias por todo lo vivido y poner en Sus manos el año que comienza.\n\n- Alabanza y testimonios\n- Palabra para el nuevo año\n- Oración por las familias\n\nTrae a tu familia. Hay un lugar para ti.'
+    },
+    {
+      id: 'escuela-de-verano-vp-kids', titulo: 'Escuela de verano VP Kids', fecha: '2027-01-18', fechaTexto: '18 al 22 de enero 2027', hora: '10:00 a 13:00',
+      lugar: 'ICMP Villa Paraguay', direccion: 'Lo Cañas 8622, San Ramón, Santiago', imagen: 'assets/img/grupos/kids.webp',
+      resumen: 'Una semana de juegos, canciones e historias de la Biblia para niños de 4 a 12 años.',
+      descripcion: 'Las vacaciones también son para encontrarse con Jesús.\n\nDurante cinco mañanas los niños vivirán historias de la Biblia con juegos, manualidades, canciones y colación.\n\n- Para niños de 4 a 12 años\n- Actividad gratuita\n- Inscripciones escribiéndonos por correo\n\n«Dejad a los niños venir a mí» (Marcos 10:14).'
+    },
+    {
+      id: 'retiro-jovenes-vp', titulo: 'Retiro Jóvenes VP', fecha: '2027-02-12', fechaTexto: '12 al 14 de febrero 2027', hora: '',
+      lugar: 'Lugar por confirmar', direccion: '', imagen: '',
+      resumen: 'Tres días para desconectarse, adorar y crecer juntos en la fe.',
+      descripcion: 'Un fin de semana para apartarnos, escuchar a Dios y fortalecer la amistad.\n\nHabrá alabanza, enseñanza, deportes y tiempo para conversar.\n\nPronto compartiremos el lugar, el valor y cómo inscribirse.'
+    }
+  ],
+
+  // Aviso que aparece al abrir la página (se activa desde el panel).
+  aviso: { activo: false, titulo: '', texto: '', boton: '', link: '' },
+
+  // Página "Nuestra historia" (historia.html)
+  historia: {   // TODO EJEMPLO: texto de muestra, se cambia desde el panel
+    titulo: 'Nuestra historia',
+    intro: 'Una iglesia que nació de la fe sencilla de una familia y que Dios ha hecho crecer con los años.',
+    texto: 'Todo comenzó con un matrimonio que abrió las puertas de su vida a Dios y de su casa a los vecinos de Villa Paraguay. Con la Biblia abierta, oración constante y mucho amor por las familias del barrio, fueron sembrando la semilla de lo que hoy es nuestra iglesia.\n\nCon el tiempo llegaron nuevos hermanos, se levantó nuestro templo en Lo Cañas y nacieron los grupos de niños, jóvenes, hermanas y el coro. Cada etapa tuvo sus desafíos, pero en todas vimos la fidelidad de Dios.\n\nHoy seguimos caminando sobre ese mismo fundamento: ser una iglesia unida, arraigada a la Palabra y abierta para todo el que quiera conocer a Jesús. Damos gracias por quienes nos precedieron y por cada persona que hoy forma parte de esta familia.',
+    fundadores: {
+      cargo: 'Pastores fundadores',
+      nombres: '',   // TODO: Julio entrega los nombres
+      foto: 'assets/img/fundadores.webp',
+      texto: 'Con fe y entrega sembraron la semilla de esta iglesia. Su ejemplo sigue guiando nuestro camino.'
+    }
+  },
 
   // Pastores: foto recortada en assets/img/pastores.webp. nombres vacío = sección oculta
   pastores: {
@@ -137,6 +173,7 @@ window.CONFIG = {
     { nombre: 'TikTok',    url: '' }
   ],
 
-  // Base de datos (Supabase PROPIO de Villa Paraguay). Vacío = la web no la usa.
-  supabase: { url: '', publishableKey: '' }
+  // Base de datos (Supabase PROPIO de Villa Paraguay, proyecto icmpvp-web). Vacío = la web no la usa.
+  // Lo que se guarda en el panel (admin.html) reemplaza lo de este archivo.
+  supabase: { url: 'https://yuqdfeukupseulqqauvv.supabase.co', publishableKey: 'sb_publishable_sTMIdpYlTAYbO9rQxf4Odw_o2x0qQgl' }   // clave pública: la seguridad la dan las reglas RLS
 };
