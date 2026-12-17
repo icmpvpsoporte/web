@@ -64,11 +64,29 @@ window.CONFIG = {
   ],
 
   // Videos del canal de YouTube (id = lo que va después de "v=" en el enlace)
+  // inicio = segundo desde donde parte el clip que se repite en silencio
   videos: [
-    { id: 'DEYaEv257rY', titulo: 'Obertura · Concierto Navideño VP' },
-    { id: 'kKAEvYz_9qc', titulo: 'Declaro a Cristo · Concierto Navideño VP' },
-    { id: 'pVMmYevzPa8', titulo: 'Predicación · Culto domingo AM' }
+    { id: 'DEYaEv257rY', titulo: 'Obertura · Concierto Navideño VP', inicio: 40 },
+    { id: 'kKAEvYz_9qc', titulo: 'Declaro a Cristo · Concierto Navideño VP', inicio: 60 },
+    { id: '9PjBaank2zE', titulo: 'Charla juvenil · Finanzas y el consejo de Dios', inicio: 120 },
+    { id: 'yd4UIllRJTM', titulo: 'Todo ser alabe a Dios · Concierto Navideño VP', inicio: 45 },
+    { id: 'pVMmYevzPa8', titulo: 'Predicación · Culto domingo AM', inicio: 180 },
+    { id: 'E-EhN67JpkA', titulo: 'Ángeles cantando están · Jóvenes VP', inicio: 20 },
+    { id: 'Yi0szwwGl-0', titulo: 'Obra · Velada Navideña', inicio: 90 }
   ],
+
+  // Collage de fotos bajo la portada (la primera es la grande). TODO: reemplazar por fotos propias en assets/img/
+  comunidad: {
+    titulo: 'Una familia que camina junta',
+    texto: 'Cultos, conciertos, jóvenes, niños y mujeres sirviendo con alegría. Así se vive la fe en Villa Paraguay, y aquí hay un lugar para ti.',
+    fotos: [
+      { src: 'https://i.ytimg.com/vi/9eqL2z7dp-w/maxresdefault.jpg', alt: 'Hermanas de la iglesia reunidas' },
+      { src: 'https://i.ytimg.com/vi/DEYaEv257rY/maxresdefault.jpg', alt: 'Concierto navideño en Villa Paraguay' },
+      { src: 'https://i.ytimg.com/vi/pVMmYevzPa8/maxresdefault.jpg', alt: 'Predicación en el culto' },
+      { src: 'assets/img/fachada.webp', alt: 'Fachada del templo' },
+      { src: 'https://i.ytimg.com/vi/9PjBaank2zE/maxresdefault.jpg', alt: 'Charla para jóvenes' }
+    ]
+  },
 
   // Próximos eventos. [] = sección oculta. Formato:
   // { fecha: '2027-02-14', titulo: 'Aniversario', texto: 'Culto especial', hora: '18:00' }

@@ -159,23 +159,98 @@
     });
   }
 
-  // Videos: miniatura liviana, el reproductor carga solo al tocar
+  // Collage "Nuestra casa"
+  var CM = C.comunidad || {};
+  if ((CM.fotos || []).length) {
+    $('comunidad').hidden = false;
+    $('comunidadTitulo').textContent = CM.titulo || ''; $('comunidadTexto').textContent = CM.texto || '';
+    CM.fotos.slice(0, 5).forEach(function (f, i) {
+      var fig = el('figure', 'collage__foto collage__foto--' + (i + 1) + ' revelar');
+      fig.style.setProperty('--retardo', i * 120 + 'ms');
+      var im = el('img'); im.src = f.src; im.alt = f.alt || ''; im.loading = 'lazy'; im.decoding = 'async';
+      fig.appendChild(im); $('collage').appendChild(fig);
+    });
+  }
+
+  // Videos: carrusel que avanza lento con clips en silencio (o grilla si se pide menos movimiento)
   var yt = (C.redes || []).filter(function (r) { return /youtube/i.test(r.nombre) && r.url; })[0];
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (navigator.connection && navigator.connection.saveData);
+  var reproducir = function (v, cont, conAudio) {
+    var fr = el('iframe');
+    var q = conAudio ? '?autoplay=1&rel=0' :
+      '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.id + '&start=' + (v.inicio || 0) + '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + q;
+    fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media; picture-in-picture'; fr.setAttribute('allowfullscreen', '');
+    fr.tabIndex = -1;
+    // pide a YouTube que avise cuando el video de verdad empiece (para no tapar la foto con un error)
+    if (!conAudio) {
+      var n = 0, ping = setInterval(function () {
+        if (!fr.isConnected || fr._ok || ++n > 30) return clearInterval(ping);
+        fr.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*');
+      }, 400);
+    }
+    cont.appendChild(fr); return fr;
+  };
   if ((C.videos || []).length) {
     $('videos').hidden = false;
     if (yt) $('verCanal').href = yt.url; else $('verCanal').hidden = true;
-    C.videos.forEach(function (v, i) {
-      var f = el('figure', 'video revelar'); f.style.setProperty('--retardo', i * 90 + 'ms');
-      var b = el('button', 'video__btn'); b.type = 'button'; b.setAttribute('aria-label', 'Reproducir: ' + v.titulo);
-      var im = el('img'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
-      b.appendChild(im); b.appendChild(el('span', 'video__play'));
-      b.addEventListener('click', function () {
-        var fr = el('iframe'); fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0';
-        fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media; picture-in-picture'; fr.allowFullscreen = true;
-        b.replaceWith(fr);
+    if (quieto) {
+      C.videos.slice(0, 3).forEach(function (v, i) {
+        var f = el('figure', 'video revelar'); f.style.setProperty('--retardo', i * 90 + 'ms');
+        var b = el('button', 'video__btn'); b.type = 'button'; b.setAttribute('aria-label', 'Reproducir: ' + v.titulo);
+        var im = el('img'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
+        b.appendChild(im); b.appendChild(el('span', 'video__play'));
+        b.addEventListener('click', function () { var w = el('div', 'video__marco'); b.replaceWith(w); reproducir(v, w, true); });
+        f.appendChild(b); f.appendChild(el('figcaption', '', v.titulo)); $('listaVideos').appendChild(f);
       });
-      f.appendChild(b); f.appendChild(el('figcaption', '', v.titulo)); $('listaVideos').appendChild(f);
-    });
+    } else {
+      $('listaVideos').hidden = true; $('carrusel').hidden = false;
+      var pista = $('carruselPista');
+      var tarjeta = function (v) {
+        var a = el('a', 'clip'); a.href = 'https://www.youtube.com/watch?v=' + v.id; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', v.titulo + ' (abre YouTube)');
+        var m = el('div', 'clip__media');
+        var im = el('img', 'clip__poster'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
+        m.appendChild(im);
+        var ver = el('span', 'clip__ver', 'Ver en YouTube');
+        m.appendChild(ver); a.appendChild(m);
+        a.appendChild(el('span', 'clip__titulo', v.titulo));
+        a._v = v; a._m = m; return a;
+      };
+      // dos copias para que el bucle no tenga corte
+      var clips = C.videos.concat(C.videos).map(tarjeta);
+      clips.forEach(function (c, i) { if (i >= C.videos.length) c.setAttribute('aria-hidden', 'true'), c.tabIndex = -1; pista.appendChild(c); });
+      pista.style.setProperty('--dur', (C.videos.length * 9) + 's');
+      // Los clips se cargan solo cuando se ven, con un máximo a la vez (cuida datos en celular)
+      var max = window.innerWidth < 700 ? 2 : 5, vivos = [];
+      var encender = function (c) {
+        if (c._fr) return;
+        if (vivos.length >= max) apagar(vivos[0]);
+        c._fr = reproducir(c._v, c._m, false); vivos.push(c);
+      };
+      // la foto se va solo cuando YouTube confirma que el clip está sonando (si falla, queda la foto)
+      window.addEventListener('message', function (e) {
+        if (!/youtube/.test(e.origin)) return;
+        var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+        vivos.forEach(function (c) {
+          if (!c._fr || c._fr.contentWindow !== e.source) return;
+          c._fr._ok = true;
+          if (d.info && d.info.playerState === 1) c._m.classList.add('en-vivo');
+        });
+      });
+      var apagar = function (c) {
+        if (!c._fr) return;
+        c._m.classList.remove('en-vivo'); c._fr.remove(); c._fr = null;
+        vivos.splice(vivos.indexOf(c), 1);
+      };
+      if ('IntersectionObserver' in window) {
+        var io2 = new IntersectionObserver(function (es) {
+          es.forEach(function (x) { if (x.isIntersecting) encender(x.target); else apagar(x.target); });
+        }, { rootMargin: '0px 80px', threshold: .35 });
+        clips.forEach(function (c) { io2.observe(c); });
+      }
+    }
   }
 
   // Eventos (solo los que no han pasado)
