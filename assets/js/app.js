@@ -58,7 +58,10 @@
   if (C.pastores && C.pastores.nombres) {
     $('pastores').hidden = false;
     $('pastoresNombres').textContent = C.pastores.nombres;
+    $('pastoresCargo').textContent = C.pastores.cargo || '';
     $('pastoresTexto').textContent = C.pastores.texto || '';
+    if (C.pastores.foto) { $('pastoresFoto').src = C.pastores.foto; $('pastoresFoto').alt = (C.pastores.cargo ? C.pastores.cargo + ' ' : '') + C.pastores.nombres; }
+    else $('pastoresFoto').parentNode.remove();
   }
 
   // Ubicación
@@ -173,100 +176,274 @@
     });
   }
 
-  // Videos: carrusel que avanza lento con clips en silencio (o grilla si se pide menos movimiento)
+  // ===== Videos e Instagram =====
+  // assets/media/media.json lo arma solo el taller de GitHub ("Videos de la portada"):
+  // lista los reels y clips ya bajados y achicados en el propio sitio. Lo que no esté ahí
+  // se ve como antes (foto de Instagram / reproductor de YouTube).
   var yt = (C.redes || []).filter(function (r) { return /youtube/i.test(r.nombre) && r.url; })[0];
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     (navigator.connection && navigator.connection.saveData);
-  var reproducir = function (v, cont, conAudio) {
-    var fr = el('iframe');
-    var q = conAudio ? '?autoplay=1&rel=0' :
-      '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.id + '&start=' + (v.inicio || 0) + '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-    fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + q;
-    fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media; picture-in-picture'; fr.setAttribute('allowfullscreen', '');
-    fr.tabIndex = -1;
-    // pide a YouTube que avise cuando el video de verdad empiece (para no tapar la foto con un error)
-    if (!conAudio) {
+
+  // Los <video> propios se reproducen solo mientras se ven (cuida batería y datos)
+  var ioVid = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: '150px 150px' }) : null;
+  var videoPropio = function (src, poster, cls) {
+    var v = el('video', cls);
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.preload = 'none'; v.disablePictureInPicture = true; v.setAttribute('aria-hidden', 'true');
+    if (poster) v.poster = poster;
+    v.src = src;
+    v.addEventListener('playing', function () { v.classList.add('andando'); });
+    if (ioVid && !quieto) ioVid.observe(v);
+    return v;
+  };
+
+  /* Banda que avanza sola, sin fin (idea tomada de la web de Karivé, código propio):
+     cada tarjeta se mueve por separado con transform; la que sale por un lado vuelve a
+     entrar por el otro fuera de la vista, así no hay saltos ni tramos en blanco.
+     Con el mouse encima va más lenta (no se detiene); se arrastra con mouse o dedo;
+     las flechas la empujan una tarjeta. */
+  var banda = function (vista, pista, opc) {
+    vista.classList.add('banda-vista'); pista.classList.add('banda-pista');
+    var orig = [].slice.call(pista.children);
+    if (orig.length < 2) return null;
+    var dir = opc.dir || 1;
+    var vel = function () { return quieto ? 0 : (window.innerWidth < 768 ? (opc.velMovil || 24) : (opc.vel || 34)); };
+    var copiar = function () {
+      orig.forEach(function (n) {
+        var c = n.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+        [].forEach.call(c.querySelectorAll('a,button,[tabindex]'), function (x) { x.tabIndex = -1; });
+        [].forEach.call(c.querySelectorAll('video'), function (v) {
+          v.muted = true; v.classList.remove('andando');
+          v.addEventListener('playing', function () { v.classList.add('andando'); });
+          if (ioVid && !quieto) ioVid.observe(v);
+        });
+        if (opc.alClonar) opc.alClonar(c, n);
+        pista.appendChild(c);
+      });
+    };
+    var items = [], paso = 0, L = 0, anchoVista = 0, pos = 0;
+    var pintar = function () {
+      if (!L) return;
+      pos = ((pos % L) + L) % L;
+      for (var i = 0; i < items.length; i++) {
+        var x = (((i * paso - pos) % L) + L) % L;
+        if (x > L - paso) x -= L;
+        items[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      }
+    };
+    var medir = function () {
+      pista.classList.remove('banda-abs'); pista.style.height = '';
+      items.forEach(function (n) { n.style.transform = ''; });
+      anchoVista = vista.clientWidth;
+      var ancho = orig[0].getBoundingClientRect().width;
+      paso = ancho + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+      for (var k = 0; k < 6 && pista.children.length * paso < anchoVista + 2 * paso; k++) copiar();
+      items = [].slice.call(pista.children);
+      L = items.length * paso;
+      var alto = Math.max.apply(null, items.map(function (n) { return n.getBoundingClientRect().height; }));
+      pista.style.setProperty('--ancho', ancho + 'px');
+      pista.style.height = Math.ceil(alto) + 'px';
+      pista.classList.add('banda-abs');
+      pintar();
+    };
+    medir();
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (vista.clientWidth !== anchoVista) medir(); }, 150); });
+    window.addEventListener('load', medir);
+    var t0 = 0, hasta = 0, encima = false, visible = true, arr = null, movio = false, empuje = null, inercia = 0;
+    var objetivo = function () { return (!visible || document.hidden || performance.now() < hasta) ? 0 : dir * vel() * (encima ? 0.3 : 1); };
+    var vAct = dir * vel();
+    var cuadro = function (t) {
+      var dt = t0 ? Math.min(50, t - t0) / 1000 : 0; t0 = t;
+      if (L > 0 && !arr) {
+        if (empuje) {
+          var k = Math.min(1, (t - empuje.t) / 550);
+          pos = empuje.de + (empuje.a - empuje.de) * (1 - Math.pow(1 - k, 3));
+          if (k >= 1) empuje = null;
+          pintar();
+        } else if (Math.abs(inercia) > 15) {
+          pos += inercia * dt; inercia *= Math.exp(-dt * 3.2); pintar();
+          hasta = Math.max(hasta, performance.now() + 1500); vAct = 0;
+        } else {
+          inercia = 0;
+          vAct += (objetivo() - vAct) * (1 - Math.exp(-dt * 3));
+          if (Math.abs(vAct) > 0.02) { pos += vAct * dt; pintar(); }
+        }
+      }
+      requestAnimationFrame(cuadro);
+    };
+    requestAnimationFrame(cuadro);
+    vista.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') encima = true; });
+    vista.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') encima = false; });
+    var hist = [];
+    vista.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      if (e.pointerType === 'mouse') e.preventDefault();
+      arr = { x: e.clientX, pos: pos, id: e.pointerId }; movio = false; empuje = null; inercia = 0; vAct = 0; hist = [[performance.now(), 0]];
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!arr || e.pointerId !== arr.id) return;
+      var d = e.clientX - arr.x;
+      if (!movio) {
+        if (Math.abs(d) < 6) return;
+        movio = true; vista.classList.add('arrastrando');
+        try { vista.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      hist.push([performance.now(), d]); if (hist.length > 6) hist.shift();
+      pos = arr.pos - d; pintar();
+    }, { passive: true });
+    var soltar = function (e) {
+      if (!arr || (e && e.pointerId !== arr.id)) return;
+      var fue = movio, tipo = e && e.pointerType;
+      arr = null; vista.classList.remove('arrastrando');
+      if (fue) {
+        var a = hist[0], b = hist[hist.length - 1], dtm = Math.max(16, b[0] - a[0]);
+        if (tipo !== 'mouse' && performance.now() - b[0] < 120) inercia = Math.max(-2500, Math.min(2500, -(b[1] - a[1]) / dtm * 1000));
+        if (tipo === 'mouse') { try { encima = vista.matches(':hover'); } catch (x) { encima = false; } }
+      }
+      hasta = performance.now() + 1800;
+    };
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    vista.addEventListener('click', function (e) { if (movio) { e.preventDefault(); e.stopPropagation(); movio = false; } }, true);
+    vista.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { rootMargin: '200px 0px' }).observe(vista);
+    return { empujar: function (n) { empuje = { de: pos, a: pos + n * paso, t: performance.now() }; hasta = performance.now() + 2500; } };
+  };
+
+  var armarVideos = function (M) {
+    if (!(C.videos || []).length) return;
+    $('videos').hidden = false;
+    if (yt) $('verCanal').href = yt.url; else $('verCanal').hidden = true;
+    $('listaVideos').hidden = true; $('carrusel').hidden = false;
+    var pista = $('carruselPista');
+    var reproducir = function (v, cont) {
+      var fr = el('iframe');
+      fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.id + '&start=' + (v.inicio || 0) +
+        '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+      fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media'; fr.tabIndex = -1;
       var n = 0, ping = setInterval(function () {
         if (!fr.isConnected || fr._ok || ++n > 30) return clearInterval(ping);
         fr.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*');
       }, 400);
-    }
-    cont.appendChild(fr); return fr;
-  };
-  if ((C.videos || []).length) {
-    $('videos').hidden = false;
-    if (yt) $('verCanal').href = yt.url; else $('verCanal').hidden = true;
-    if (quieto) {
-      C.videos.slice(0, 3).forEach(function (v, i) {
-        var f = el('figure', 'video revelar'); f.style.setProperty('--retardo', i * 90 + 'ms');
-        var b = el('button', 'video__btn'); b.type = 'button'; b.setAttribute('aria-label', 'Reproducir: ' + v.titulo);
-        var im = el('img'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
-        b.appendChild(im); b.appendChild(el('span', 'video__play'));
-        b.addEventListener('click', function () { var w = el('div', 'video__marco'); b.replaceWith(w); reproducir(v, w, true); });
-        f.appendChild(b); f.appendChild(el('figcaption', '', v.titulo)); $('listaVideos').appendChild(f);
-      });
-    } else {
-      $('listaVideos').hidden = true; $('carrusel').hidden = false;
-      var pista = $('carruselPista');
-      var tarjeta = function (v) {
-        var a = el('a', 'clip'); a.href = 'https://www.youtube.com/watch?v=' + v.id; a.target = '_blank'; a.rel = 'noopener';
-        a.setAttribute('aria-label', v.titulo + ' (abre YouTube)');
-        var m = el('div', 'clip__media');
-        var im = el('img', 'clip__poster'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
+      cont.appendChild(fr); return fr;
+    };
+    var clips = C.videos.map(function (v) {
+      var a = el('a', 'clip'); a.href = 'https://www.youtube.com/watch?v=' + v.id + (v.inicio ? '&t=' + v.inicio + 's' : ''); a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', v.titulo + ' (abre YouTube)'); a.draggable = false;
+      var m = el('div', 'clip__media');
+      var propio = M.yt[v.id];
+      if (propio && !quieto) {
+        m.classList.add('clip__media--propio');
+        m.appendChild(videoPropio(propio.v, propio.i || 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg', 'clip__video'));
+      } else {
+        var im = el('img', 'clip__poster'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.draggable = false;
         m.appendChild(im);
-        var ver = el('span', 'clip__ver', 'Ver en YouTube');
-        m.appendChild(ver); a.appendChild(m);
-        a.appendChild(el('span', 'clip__titulo', v.titulo));
-        a._v = v; a._m = m; return a;
-      };
-      // dos copias para que el bucle no tenga corte
-      var clips = C.videos.concat(C.videos).map(tarjeta);
-      clips.forEach(function (c, i) { if (i >= C.videos.length) c.setAttribute('aria-hidden', 'true'), c.tabIndex = -1; pista.appendChild(c); });
-      pista.style.setProperty('--dur', (C.videos.length * 9) + 's');
-      // Los clips se cargan solo cuando se ven, con un máximo a la vez (cuida datos en celular)
-      var max = window.innerWidth < 700 ? 2 : 6, vivos = [];
-      var encender = function (c) {
-        if (c._fr || c._roto) return;
-        if (vivos.length >= max) apagar(vivos[0]);
-        c._fr = reproducir(c._v, c._m, false); vivos.push(c);
-      };
-      // la foto se va solo cuando YouTube confirma que el clip está sonando (si falla, queda la foto)
-      window.addEventListener('message', function (e) {
-        if (!/youtube/.test(e.origin)) return;
-        var d; try { d = JSON.parse(e.data); } catch (x) { return; }
-        vivos.slice().forEach(function (c) {
-          if (!c._fr || c._fr.contentWindow !== e.source) return;
-          c._fr._ok = true;
-          if (d.event === 'onError') { c._roto = true; apagar(c); return; }
-          if (d.info && d.info.playerState === 1 && !c._t) c._t = setTimeout(function () { c._m.classList.add('en-vivo'); }, 3500);
-        });
-      });
-      var apagar = function (c) {
-        if (!c._fr) return;
-        clearTimeout(c._t); c._t = null;
-        c._m.classList.remove('en-vivo'); c._fr.remove(); c._fr = null;
-        vivos.splice(vivos.indexOf(c), 1);
-      };
-      if ('IntersectionObserver' in window) {
-        // Los clips se encienden un poco ANTES de entrar a la vista (para que ya estén corriendo al aparecer)
-        // y solo mientras la sección de videos está en pantalla.
-        var cerca = [], enVista = false;
-        var revisar = function () {
-          if (!enVista) { vivos.slice().forEach(apagar); return; }
-          cerca.forEach(encender);
-        };
-        var io2 = new IntersectionObserver(function (es) {
-          es.forEach(function (x) {
-            var c = x.target, i = cerca.indexOf(c);
-            if (x.isIntersecting) { if (i < 0) cerca.push(c); if (enVista) encender(c); }
-            else { if (i >= 0) cerca.splice(i, 1); apagar(c); }
-          });
-        }, { root: $('carrusel'), rootMargin: '0px 35%', threshold: 0 });
-        clips.forEach(function (c) { io2.observe(c); });
-        new IntersectionObserver(function (es) { enVista = es[0].isIntersecting; revisar(); }, { rootMargin: '300px 0px' }).observe($('videos'));
       }
-    }
-  }
+      m.appendChild(el('span', 'clip__ver', 'Ver en YouTube'));
+      a.appendChild(m); a.appendChild(el('span', 'clip__titulo', v.titulo));
+      pista.appendChild(a); return a;
+    });
+    banda($('carrusel'), pista, { dir: 1, vel: 30, velMovil: 22 });
+    // Clips sin archivo propio: reproductor de YouTube mudo, solo cerca de la vista (máx. 2 en celular, 5 en computador)
+    if (quieto || !('IntersectionObserver' in window)) return;
+    var sinArchivo = [].filter.call(pista.children, function (c) { return !c.querySelector('video'); });
+    if (!sinArchivo.length) return;
+    var porId = {}; C.videos.forEach(function (v) { porId['https://www.youtube.com/watch?v=' + v.id + (v.inicio ? '&t=' + v.inicio + 's' : '')] = v; });
+    var max = window.innerWidth < 700 ? 2 : 5, vivos = [], cerca = [], enVista = false;
+    var apagar = function (c) {
+      if (!c._fr) return;
+      clearTimeout(c._t); c._t = null;
+      c._m.classList.remove('en-vivo'); c._fr.remove(); c._fr = null;
+      vivos.splice(vivos.indexOf(c), 1);
+    };
+    var encender = function (c) {
+      if (c._fr || c._roto || !enVista) return;
+      if (vivos.length >= max) return;
+      c._m = c.querySelector('.clip__media');
+      c._fr = reproducir(porId[c.getAttribute('href')], c._m); vivos.push(c);
+    };
+    window.addEventListener('message', function (e) {
+      if (!/youtube/.test(e.origin)) return;
+      var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+      vivos.slice().forEach(function (c) {
+        if (!c._fr || c._fr.contentWindow !== e.source) return;
+        c._fr._ok = true;
+        if (d.event === 'onError') { c._roto = true; apagar(c); return; }
+        if (d.info && d.info.playerState === 1 && !c._t) c._t = setTimeout(function () { c._m.classList.add('en-vivo'); }, 2500);
+      });
+    });
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var c = x.target, i = cerca.indexOf(c);
+        if (x.isIntersecting) { if (i < 0) cerca.push(c); encender(c); }
+        else { if (i >= 0) cerca.splice(i, 1); apagar(c); cerca.forEach(encender); }
+      });
+    }, { root: $('carrusel'), rootMargin: '0px 30%', threshold: 0 });
+    sinArchivo.forEach(function (c) { io2.observe(c); });
+    new IntersectionObserver(function (es) {
+      enVista = es[0].isIntersecting;
+      if (!enVista) vivos.slice().forEach(apagar); else cerca.forEach(encender);
+    }, { rootMargin: '300px 0px' }).observe($('videos'));
+  };
+
+  // Instagram: banda que avanza sola; los reels se mueven (video propio), las fotos con zoom lento.
+  // Al pasar el mouse se ve el texto de la publicación. Flechas para avanzar o volver.
+  var armarInstagram = function (M) {
+    var ig = (C.redes || []).filter(function (r) { return /instagram/i.test(r.nombre) && r.url; })[0];
+    var posts = C.instagram || [];
+    if (!ig || !posts.length) return;
+    var usuario = ig.url.replace(/\/+$/, '').split('/').pop();
+    $('instagram').hidden = false; $('instaLink').href = ig.url; $('instaUser').textContent = '@' + usuario;
+    var pistaIg = $('igPista');
+    var CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6l1 1.5 1-1.5C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z"/></svg>';
+    var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21.5l4.3-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>';
+    posts.forEach(function (p, i) {
+      var propio = M.ig[p.id] || {};
+      var reel = p.tipo === 'reel' || !!propio.v;
+      var a = el('a', 'post' + (reel ? ' post--reel' : '')); a.href = 'https://www.instagram.com/' + (reel ? 'reel/' : 'p/') + p.id + '/'; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Publicación de Instagram: ' + (p.texto || '').slice(0, 80)); a.draggable = false;
+      a.style.setProperty('--i', i % 8);
+      var foto = propio.i || ('https://www.instagram.com/p/' + p.id + '/media/?size=l');
+      if (propio.v && !quieto) a.appendChild(videoPropio(propio.v, foto, 'post__video'));
+      else {
+        var im = el('img'); im.alt = ''; im.decoding = 'async'; im.src = foto; im.draggable = false;
+        im.onerror = function () { a.remove(); };
+        a.appendChild(im);
+      }
+      var capa = el('div', 'post__capa');
+      var meta = el('div', 'post__meta');
+      if (p.likes) meta.innerHTML += '<span>' + CORAZON + Number(p.likes).toLocaleString('es-CL') + '</span>';
+      if (p.comentarios) meta.innerHTML += '<span>' + GLOBO + p.comentarios + '</span>';
+      capa.appendChild(meta); capa.appendChild(el('p', '', p.texto || ''));
+      if (p.fecha) capa.appendChild(el('small', '', p.fecha));
+      a.appendChild(capa);
+      if (reel) a.insertAdjacentHTML('beforeend', '<span class="post__reel" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span>');
+      pistaIg.appendChild(a);
+    });
+    var b = banda($('igVentana'), pistaIg, { dir: 1, vel: 34, velMovil: 24 });
+    if (!b) { $('igAnt').hidden = $('igSig').hidden = true; return; }
+    $('igAnt').addEventListener('click', function () { b.empujar(-1); });
+    $('igSig').addEventListener('click', function () { b.empujar(1); });
+  };
+
+  var M0 = { ig: {}, yt: {} }, listo = false;
+  var armarMedios = function (M) {
+    if (listo) return; listo = true;
+    M = M || M0; M.ig = M.ig || {}; M.yt = M.yt || {};
+    armarVideos(M); armarInstagram(M);
+  };
+  setTimeout(function () { armarMedios(M0); }, 2500);   // si media.json tarda, se arma igual
+  if (window.fetch) fetch('assets/media/media.json?d=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : M0; }).then(armarMedios, function () { armarMedios(M0); });
+  else armarMedios(M0);
 
   // Eventos (solo los que no han pasado)
   var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
@@ -283,66 +460,6 @@
       t.appendChild(el('p', '', [e.hora, e.texto].filter(Boolean).join(' · ')));
       c.appendChild(f); c.appendChild(t); $('listaEventos').appendChild(c);
     });
-  }
-
-  // Instagram: cuadrícula de publicaciones que se mueven, con flechas y texto al pasar el mouse
-  var ig = (C.redes || []).filter(function (r) { return /instagram/i.test(r.nombre) && r.url; })[0];
-  var posts = C.instagram || [];
-  if (ig && posts.length) {
-    var usuario = ig.url.replace(/\/+$/, '').split('/').pop();
-    $('instagram').hidden = false; $('instaLink').href = ig.url; $('instaUser').textContent = '@' + usuario;
-    var pistaIg = $('igPista'), puntos = $('igPuntos'), pag = 0, porPag, nPags, auto, vis, maxOff;
-    var CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6l1 1.5 1-1.5C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z"/></svg>';
-    var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21.5l4.3-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>';
-    posts.forEach(function (p, i) {
-      var a = el('a', 'post' + (p.tipo === 'reel' ? ' post--reel' : '')); a.href = 'https://www.instagram.com/' + (p.tipo === 'reel' ? 'reel/' : 'p/') + p.id + '/'; a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', 'Publicación de Instagram: ' + (p.texto || '').slice(0, 80));
-      a.style.setProperty('--i', i % 8);
-      var im = el('img'); im.alt = ''; im.decoding = 'async'; im.dataset.src = 'https://www.instagram.com/p/' + p.id + '/media/?size=l';
-      im.onerror = function () { a.remove(); armar(); };
-      var capa = el('div', 'post__capa');
-      var meta = el('div', 'post__meta');
-      if (p.likes) meta.innerHTML += '<span>' + CORAZON + Number(p.likes).toLocaleString('es-CL') + '</span>';
-      if (p.comentarios) meta.innerHTML += '<span>' + GLOBO + p.comentarios + '</span>';
-      capa.appendChild(meta); capa.appendChild(el('p', '', p.texto || ''));
-      if (p.fecha) capa.appendChild(el('small', '', p.fecha));
-      a.appendChild(im); a.appendChild(capa);
-      if (p.tipo === 'reel') a.insertAdjacentHTML('beforeend', '<span class="post__reel" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span>');
-      pistaIg.appendChild(a);
-    });
-    var cargar = function () {
-      var desde = Math.min(pag * vis, maxOff) * 2;
-      [].slice.call(pistaIg.children, desde, desde + porPag * 2).forEach(function (a) {
-        var im = a.querySelector('img'); if (im && !im.src) im.src = im.dataset.src;
-      });
-    };
-    var ir = function (n) {
-      pag = (n + nPags) % nPags;
-      pistaIg.style.transform = 'translateX(' + (-100 * Math.min(pag * vis, maxOff) / vis) + '%)';
-      [].forEach.call(puntos.children, function (b, i) { b.classList.toggle('on', i === pag); });
-      cargar();
-    };
-    var armar = function () {
-      porPag = window.innerWidth < 700 ? 4 : 8;
-      vis = porPag / 2; maxOff = Math.max(0, Math.ceil(pistaIg.children.length / 2) - vis);
-      nPags = Math.ceil(maxOff / vis) + 1;   // la última página se ajusta para quedar siempre llena
-      pistaIg.style.setProperty('--por', porPag);
-      puntos.innerHTML = ''; for (var k = 0; k < nPags; k++) puntos.appendChild(el('span'));
-      $('igAnt').hidden = $('igSig').hidden = nPags < 2;
-      ir(Math.min(pag, nPags - 1));
-    };
-    var seguir = function () { clearInterval(auto); if (!quieto && nPags > 1) auto = setInterval(function () { ir(pag + 1); }, 9000); };
-    $('igAnt').addEventListener('click', function () { ir(pag - 1); seguir(); });
-    $('igSig').addEventListener('click', function () { ir(pag + 1); seguir(); });
-    // deslizar con el dedo en celular
-    var x0 = null;
-    pistaIg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    pistaIg.addEventListener('touchend', function (e) {
-      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { ir(pag + (dx < 0 ? 1 : -1)); seguir(); }
-    });
-    armar(); seguir();
-    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(armar, 200); });
   }
 
   // Ventana "Conversemos"

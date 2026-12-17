@@ -91,7 +91,13 @@ window.CONFIG = {
   // { fecha: '2027-02-14', titulo: 'Aniversario', texto: 'Culto especial', hora: '18:00' }
   eventos: [],
 
-  pastores: { nombres: 'Pr. Wladimir Farías', texto: 'Pastor de ICMP Villa Paraguay. Te esperamos para conocerte y orar contigo.' },   // TODO: confirmar (nombre tomado del canal de YouTube)   // vacío = sección oculta
+  // Pastores: foto recortada en assets/img/pastores.webp. nombres vacío = sección oculta
+  pastores: {
+    cargo: 'Pastores',
+    nombres: 'Wladimir Farías y Marissa Sáez',
+    foto: 'assets/img/pastores.webp',
+    texto: 'Te esperamos para conocerte, orar contigo y caminar juntos en la fe.'
+  },
 
   // Publicaciones de Instagram que se muestran en la web (id = lo que va después de /p/ en el link del post).
   // Para agregar una nueva: copia el link del post, toma el código y ponlo arriba de la lista.
