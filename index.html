@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<link rel="stylesheet" href="assets/css/efectos.css?v=3">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -31,6 +32,8 @@
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#horarios">Horarios</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#grupos">Grupos</a>
+      <a href="#videos">Videos</a>
       <a href="#visitanos">Visítanos</a>
       <a href="#visitanos" class="btn btn--chico btn--luz">Planifica tu visita</a>
     </nav>
@@ -64,6 +67,11 @@
 
   <!-- CINTA -->
   <div class="cinta" aria-hidden="true"><div class="cinta__pista" id="cinta"></div></div>
+
+  <!-- ACCESOS RÁPIDOS -->
+  <nav class="accesos" aria-label="Accesos rápidos">
+    <div class="contenedor accesos__grid" id="accesos"></div>
+  </nav>
 
   <!-- HORARIOS -->
   <section class="seccion" id="horarios">
@@ -104,6 +112,56 @@
     </div>
   </section>
 
+  <!-- GRUPOS -->
+  <section class="seccion grupos" id="grupos" hidden>
+    <div class="contenedor">
+      <header class="encabezado revelar">
+        <p class="kicker">Ministerios</p>
+        <h2 class="titulo">Hay un lugar <em>para ti</em></h2>
+        <p class="bajada">Grupos para cada etapa de la vida, donde crecer en la fe acompañado.</p>
+      </header>
+      <div class="grupos__grid" id="listaGrupos"></div>
+    </div>
+  </section>
+
+  <!-- TE QUEREMOS ESCUCHAR -->
+  <section class="seccion escuchar" id="escuchar" hidden>
+    <div class="escuchar__luz" aria-hidden="true"></div>
+    <div class="contenedor">
+      <header class="encabezado encabezado--centro revelar">
+        <p class="kicker kicker--luz">Te queremos escuchar</p>
+        <h2 class="titulo titulo--claro">No tienes que caminar <em>solo</em></h2>
+        <p class="bajada bajada--clara">Escríbenos. Cada mensaje lo lee una persona de nuestra iglesia.</p>
+      </header>
+      <div class="escuchar__grid" id="listaEscuchar"></div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="seccion videos" id="videos" hidden>
+    <div class="contenedor">
+      <header class="encabezado encabezado--fila revelar">
+        <div>
+          <p class="kicker">Videos</p>
+          <h2 class="titulo">Mira y escucha <em>desde casa</em></h2>
+        </div>
+        <a class="btn btn--linea" id="verCanal" target="_blank" rel="noopener">Ver el canal</a>
+      </header>
+      <div class="videos__grid" id="listaVideos"></div>
+    </div>
+  </section>
+
+  <!-- EVENTOS (oculta si no hay) -->
+  <section class="seccion seccion--clara" id="eventos" hidden>
+    <div class="contenedor">
+      <header class="encabezado revelar">
+        <p class="kicker">Agenda</p>
+        <h2 class="titulo">Próximos <em>eventos</em></h2>
+      </header>
+      <div class="eventos" id="listaEventos"></div>
+    </div>
+  </section>
+
   <!-- PASTORES (oculta si no hay datos) -->
   <section class="seccion" id="pastores" hidden>
     <div class="contenedor encabezado revelar">
@@ -139,6 +197,15 @@
       </div>
     </div>
   </section>
+
+  <!-- INSTAGRAM -->
+  <section class="insta" id="insta" hidden>
+    <a class="contenedor insta__in revelar" id="instaLink" target="_blank" rel="noopener">
+      <span class="insta__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span>
+      <span class="insta__txt">Encuéntranos en Instagram como <strong id="instaUser"></strong></span>
+      <span class="insta__flecha" aria-hidden="true">→</span>
+    </a>
+  </section>
 </main>
 
 <footer class="pie">
@@ -148,6 +215,10 @@
       <p class="pie__lema" data-c="iglesia.lema"></p>
       <ul class="redes" id="redes"></ul>
     </div>
+    <nav class="pie__nav" aria-label="Pie de página">
+      <p class="pie__tit">Explora</p>
+      <a href="#horarios">Reuniones</a><a href="#nosotros">Nosotros</a><a href="#grupos">Grupos</a><a href="#escuchar">Te escuchamos</a><a href="#videos">Videos</a><a href="#visitanos">Cómo llegar</a>
+    </nav>
     <p class="pie__legal">© <span id="anio"></span> ICMP Villa Paraguay</p>
   </div>
 </footer>
@@ -157,7 +228,8 @@
   <span>¿Hablamos?</span>
 </a>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/config.js?v=3"></script>
+<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/efectos.js?v=3"></script>
 </body>
 </html>
