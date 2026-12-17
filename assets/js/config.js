@@ -69,7 +69,6 @@ window.CONFIG = {
     { id: 'DEYaEv257rY', titulo: 'Obertura · Concierto Navideño VP', inicio: 40 },
     { id: 'kKAEvYz_9qc', titulo: 'Declaro a Cristo · Concierto Navideño VP', inicio: 60 },
     { id: '9PjBaank2zE', titulo: 'Charla juvenil · Finanzas y el consejo de Dios', inicio: 120 },
-    { id: 'yd4UIllRJTM', titulo: 'Todo ser alabe a Dios · Concierto Navideño VP', inicio: 45 },
     { id: 'pVMmYevzPa8', titulo: 'Predicación · Culto domingo AM', inicio: 180 },
     { id: 'E-EhN67JpkA', titulo: 'Ángeles cantando están · Jóvenes VP', inicio: 20 },
     { id: 'Yi0szwwGl-0', titulo: 'Obra · Velada Navideña', inicio: 90 }
@@ -94,9 +93,35 @@ window.CONFIG = {
 
   pastores: { nombres: 'Pr. Wladimir Farías', texto: 'Pastor de ICMP Villa Paraguay. Te esperamos para conocerte y orar contigo.' },   // TODO: confirmar (nombre tomado del canal de YouTube)   // vacío = sección oculta
 
+  // Publicaciones de Instagram que se muestran en la web (id = lo que va después de /p/ en el link del post).
+  // Para agregar una nueva: copia el link del post, toma el código y ponlo arriba de la lista.
+  instagram: [
+    { id: 'DhBup3eFbYh', fecha: '16 dic', likes: 28, comentarios: 1, texto: '¡Tarde de galletas navideñas! Vivimos una hermosa tarde preparando galletitas, compartiendo risas y creatividad.' },
+    { id: 'Dg6MnxbDDg1', fecha: '13 dic', likes: 96, comentarios: 4, texto: 'Aniversario pastoral. Hoy damos gracias a Dios por la vida de nuestros pastores, por su entrega, amor y compromiso con la obra del Señor.' },
+    { id: 'Dg3dcCPBqQl', fecha: '12 dic', likes: 28, comentarios: 0, texto: '¡Te invitamos al Concierto de Navidad! Una tarde llena de música, alegría y esperanza al aire libre.' },
+    { id: 'DgWC8E5FR5U', fecha: '29 nov', likes: 82, comentarios: 1, texto: 'Una jornada de alabanza y adoración en el Encuentro de Coros, uniendo nuestras voces para el Señor.' },
+    { id: 'DgEKT3klbs1', fecha: '22 nov', likes: 0, comentarios: 0, texto: 'Culto domingo. Un tiempo de alabanza, adoración y una palabra que habló a nuestros corazones.' },
+    { id: 'DgBh4VgFbf6', fecha: '21 nov', likes: 62, comentarios: 1, texto: 'Tarde de adoración junto a los jóvenes de Jucrismep: un corazón, una voz, una adoración.' },
+    { id: 'DgBvvVwFWAC', fecha: '21 nov', likes: 29, comentarios: 0, texto: 'Tarde de adoración. Un corazón, una voz, una adoración.' },
+    { id: 'Df8Mz0jKpgN', fecha: '19 nov', likes: 0, comentarios: 0, texto: '¡Te invitamos a nuestro Taller de Galletas Navideñas! Un tiempo de comunión, alegría y fraternidad.' },
+    { id: 'DfgGclilVro', fecha: '8 nov', likes: 32, comentarios: 1, texto: 'Culto domingo. Así como el ciervo brama por las corrientes de las aguas, así clama por ti, oh Dios, el alma mía.' },
+    { id: 'DfTDOINFb3N', fecha: '3 nov', likes: 47, comentarios: 1, texto: 'Culto de finalización del Taller para Padres: un tiempo de aprendizaje, reflexión y bendición.' },
+    { id: 'DfBT8zJFXEY', fecha: '27 oct', likes: 73, comentarios: 1, texto: 'Última sesión del taller «Cristo es el fundamento de la familia»: compartir, orar y reflexionar juntos.' },
+    { id: 'Dd5K8M9Fe6f', fecha: '29 sep', likes: 33, comentarios: 5, texto: 'Tercera sesión del Taller para Padres. Una jornada llena de aprendizaje, reflexión y mucha bendición.' }
+  ],
+
+  // Ventana "Conversemos" (botón flotante). Las respuestas usan los datos de arriba.
+  conversemos: {
+    saludo: '¡Hola! Bienvenido a ICMP Villa Paraguay. ¿En qué te podemos ayudar?',
+    oracion: 'Será un privilegio orar por ti. Escríbenos tu petición y la presentaremos en oración como iglesia.',
+    vivo: 'Transmitimos nuestros cultos y eventos por nuestro canal de YouTube.',
+    donar: 'Puedes ofrendar durante nuestras reuniones. Si quieres hacerlo por transferencia, escríbenos y te enviamos los datos.',   // TODO: si la iglesia quiere, poner aquí los datos de transferencia
+    gracias: 'Gracias por escribirnos. Se abrirá tu correo con el mensaje listo para enviar, y te responderemos pronto.'
+  },
+
   redes: [
     { nombre: 'Instagram', url: 'https://www.instagram.com/icmpvillaparaguay_/' },
-    { nombre: 'Facebook',  url: '' },
+    { nombre: 'Facebook',  url: 'https://www.facebook.com/profile.php?id=100007984964269' },
     { nombre: 'YouTube',   url: 'https://www.youtube.com/@icmpvp' },
     { nombre: 'TikTok',    url: '' }
   ],

@@ -76,13 +76,13 @@
   if (I.whatsapp) {
     var w = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '');
     $('btnWsp').href = w; $('btnWsp').hidden = false;
-    $('flotante').href = w; $('flotante').hidden = false;
   }
   if (I.email) { $('btnMail').href = 'mailto:' + I.email; $('btnMail').hidden = false; }
 
   // Redes (solo las que tienen enlace)
   var ICONOS = {
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg>',
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>'
   };
   var redes = (C.redes || []).filter(function (r) { return r.url; });
@@ -225,7 +225,7 @@
       // Los clips se cargan solo cuando se ven, con un máximo a la vez (cuida datos en celular)
       var max = window.innerWidth < 700 ? 2 : 5, vivos = [];
       var encender = function (c) {
-        if (c._fr) return;
+        if (c._fr || c._roto) return;
         if (vivos.length >= max) apagar(vivos[0]);
         c._fr = reproducir(c._v, c._m, false); vivos.push(c);
       };
@@ -233,14 +233,16 @@
       window.addEventListener('message', function (e) {
         if (!/youtube/.test(e.origin)) return;
         var d; try { d = JSON.parse(e.data); } catch (x) { return; }
-        vivos.forEach(function (c) {
+        vivos.slice().forEach(function (c) {
           if (!c._fr || c._fr.contentWindow !== e.source) return;
           c._fr._ok = true;
-          if (d.info && d.info.playerState === 1) c._m.classList.add('en-vivo');
+          if (d.event === 'onError') { c._roto = true; apagar(c); return; }
+          if (d.info && d.info.playerState === 1 && !c._t) c._t = setTimeout(function () { c._m.classList.add('en-vivo'); }, 3500);
         });
       });
       var apagar = function (c) {
         if (!c._fr) return;
+        clearTimeout(c._t); c._t = null;
         c._m.classList.remove('en-vivo'); c._fr.remove(); c._fr = null;
         vivos.splice(vivos.indexOf(c), 1);
       };
@@ -270,11 +272,127 @@
     });
   }
 
-  // Franja de Instagram
+  // Instagram: cuadrícula de publicaciones que se mueven, con flechas y texto al pasar el mouse
   var ig = (C.redes || []).filter(function (r) { return /instagram/i.test(r.nombre) && r.url; })[0];
-  if (ig) {
+  var posts = C.instagram || [];
+  if (ig && posts.length) {
     var usuario = ig.url.replace(/\/+$/, '').split('/').pop();
-    $('insta').hidden = false; $('instaLink').href = ig.url; $('instaUser').textContent = '@' + usuario;
+    $('instagram').hidden = false; $('instaLink').href = ig.url; $('instaUser').textContent = '@' + usuario;
+    var pistaIg = $('igPista'), puntos = $('igPuntos'), pag = 0, porPag, nPags, auto, vis, maxOff;
+    var CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6l1 1.5 1-1.5C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z"/></svg>';
+    var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21.5l4.3-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>';
+    posts.forEach(function (p, i) {
+      var a = el('a', 'post'); a.href = 'https://www.instagram.com/p/' + p.id + '/'; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Publicación de Instagram: ' + (p.texto || '').slice(0, 80));
+      a.style.setProperty('--i', i % 8);
+      var im = el('img'); im.alt = ''; im.decoding = 'async'; im.dataset.src = 'https://www.instagram.com/p/' + p.id + '/media/?size=l';
+      im.onerror = function () { a.remove(); armar(); };
+      var capa = el('div', 'post__capa');
+      var meta = el('div', 'post__meta');
+      if (p.likes) meta.innerHTML += '<span>' + CORAZON + p.likes + '</span>';
+      if (p.comentarios) meta.innerHTML += '<span>' + GLOBO + p.comentarios + '</span>';
+      capa.appendChild(meta); capa.appendChild(el('p', '', p.texto || ''));
+      if (p.fecha) capa.appendChild(el('small', '', p.fecha));
+      a.appendChild(im); a.appendChild(capa); pistaIg.appendChild(a);
+    });
+    var cargar = function () {
+      var desde = Math.min(pag * vis, maxOff) * 2;
+      [].slice.call(pistaIg.children, desde, desde + porPag * 2).forEach(function (a) {
+        var im = a.querySelector('img'); if (im && !im.src) im.src = im.dataset.src;
+      });
+    };
+    var ir = function (n) {
+      pag = (n + nPags) % nPags;
+      pistaIg.style.transform = 'translateX(' + (-100 * Math.min(pag * vis, maxOff) / vis) + '%)';
+      [].forEach.call(puntos.children, function (b, i) { b.classList.toggle('on', i === pag); });
+      cargar();
+    };
+    var armar = function () {
+      porPag = window.innerWidth < 700 ? 4 : 8;
+      vis = porPag / 2; maxOff = Math.max(0, Math.ceil(pistaIg.children.length / 2) - vis);
+      nPags = Math.ceil(maxOff / vis) + 1;   // la última página se ajusta para quedar siempre llena
+      pistaIg.style.setProperty('--por', porPag);
+      puntos.innerHTML = ''; for (var k = 0; k < nPags; k++) puntos.appendChild(el('span'));
+      $('igAnt').hidden = $('igSig').hidden = nPags < 2;
+      ir(Math.min(pag, nPags - 1));
+    };
+    var seguir = function () { clearInterval(auto); if (!quieto && nPags > 1) auto = setInterval(function () { ir(pag + 1); }, 9000); };
+    $('igAnt').addEventListener('click', function () { ir(pag - 1); seguir(); });
+    $('igSig').addEventListener('click', function () { ir(pag + 1); seguir(); });
+    // deslizar con el dedo en celular
+    var x0 = null;
+    pistaIg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    pistaIg.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { ir(pag + (dx < 0 ? 1 : -1)); seguir(); }
+    });
+    armar(); seguir();
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(armar, 200); });
+  }
+
+  // Ventana "Conversemos"
+  var CV = C.conversemos;
+  if (CV) {
+    var charla = $('charla'), panel = $('charlaPanel'), msgs = $('charlaMsgs'), cbtn = $('charlaBtn');
+    charla.hidden = false;
+    var ytUrl = yt ? yt.url.replace(/\/+$/, '') : '';
+    var mailto = function (asunto, cuerpo) {
+      return 'mailto:' + I.email + '?subject=' + encodeURIComponent(asunto + ' · web') + '&body=' + encodeURIComponent(cuerpo || 'Hola, les escribo desde la web.\n\n');
+    };
+    var burbuja = function (quien, html, botones) {
+      var b = el('div', 'charla__msg charla__msg--' + quien);
+      var t = el('div', 'charla__txt'); t.innerHTML = html; b.appendChild(t);
+      (botones || []).forEach(function (x) {
+        if (!x.href && !x.fn) return;
+        var a = el(x.fn ? 'button' : 'a', 'charla__op' + (x.accion ? ' charla__op--accion' : ''), x.texto);
+        if (x.fn) { a.type = 'button'; a.addEventListener('click', x.fn); }
+        else { a.href = x.href; if (!/^mailto|^#/.test(x.href)) { a.target = '_blank'; a.rel = 'noopener'; } }
+        t.appendChild(a);
+      });
+      msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight;
+    };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var wsp = I.whatsapp ? 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') : '';
+    var resp = {
+      oracion: function () { return [esc(CV.oracion), [{ texto: 'Enviar mi petición', href: wsp ? wsp + '?text=' + encodeURIComponent('Hola, quiero pedir oración: ') : mailto('Petición de oración'), accion: 1 }]]; },
+      vivo: function () { return [esc(CV.vivo), [{ texto: 'Ver en vivo en YouTube', href: ytUrl ? ytUrl + '/streams' : '', accion: 1 }, { texto: 'Videos en esta página', href: '#videos', fn: function () { abrir(false); location.hash = 'videos'; } }]]; },
+      horarios: function () {
+        var h = (C.horarios || []).map(function (x) { return '<b>' + esc(x.dia) + ' ' + esc(x.hora) + '</b> · ' + esc(x.nombre); }).join('<br>');
+        return [(h || 'Pronto publicaremos nuestros horarios.') + (C.horariosNota ? '<br><small>' + esc(C.horariosNota) + '</small>' : ''), [{ texto: 'Ver horarios', fn: function () { abrir(false); location.hash = 'horarios'; } }]];
+      },
+      donar: function () { return [esc(CV.donar), [{ texto: 'Pedir datos para ofrendar', href: wsp ? wsp + '?text=' + encodeURIComponent('Hola, quiero los datos para ofrendar.') : mailto('Datos para ofrendar'), accion: 1 }]]; },
+      direccion: function () { return ['Estamos en <b>' + esc(I.direccion) + '</b>, ' + esc(I.comuna) + '.', [{ texto: 'Cómo llegar', href: $('comoLlegar').href, accion: 1 }]]; }
+    };
+    var PREG = [['oracion', '¿Necesitas oración?'], ['vivo', '¿Quieres ver la transmisión en vivo?'], ['horarios', '¿Cuáles son los horarios de las reuniones?'], ['donar', '¿Cuáles son las formas de ofrendar?'], ['direccion', '¿Cuál es la dirección de la iglesia?']];
+    var preguntar = function (k, txt) {
+      burbuja('yo', esc(txt));
+      setTimeout(function () { var r = resp[k](); burbuja('ella', r[0], r[1]); menu(); }, 450);
+    };
+    var menu = function () {
+      burbuja('ella', '¿Te ayudo con algo más?', PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; }));
+    };
+    var iniciado = false;
+    var abrir = function (si) {
+      panel.hidden = !si; cbtn.setAttribute('aria-expanded', String(si)); charla.classList.toggle('abierta', si);
+      if (si && !iniciado) {
+        iniciado = true;
+        burbuja('ella', esc(CV.saludo), PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; }));
+      }
+      if (si && window.innerWidth > 700) setTimeout(function () { $('charlaTxt').focus(); }, 50);
+    };
+    cbtn.addEventListener('click', function () { abrir(panel.hidden); });
+    $('charlaCerrar').addEventListener('click', function () { abrir(false); cbtn.focus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) abrir(false); });
+    $('charlaForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('charlaTxt').value.trim(); if (!v) return;
+      burbuja('yo', esc(v)); $('charlaTxt').value = '';
+      var dest = wsp ? wsp + '?text=' + encodeURIComponent(v) : mailto('Mensaje desde la web', 'Hola, les escribo desde la web.\n\n' + v + '\n\nMi nombre: \nMi teléfono (opcional): ');
+      setTimeout(function () {
+        burbuja('ella', esc(wsp ? 'Gracias por escribirnos. Se abrirá WhatsApp con tu mensaje listo para enviar.' : CV.gracias), [{ texto: 'Enviar mensaje', href: dest, accion: 1 }]);
+        if (wsp) window.open(dest, '_blank', 'noopener'); else location.href = dest;
+      }, 350);
+    });
   }
   $('anio').textContent = new Date().getFullYear();
 
