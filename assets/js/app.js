@@ -35,6 +35,8 @@
     lh.appendChild(p);
   }
 
+  if (C.horarios && C.horarios.length && C.horariosNota) { var nt = el('p', 'horarios__nota revelar', C.horariosNota); lh.parentNode.appendChild(nt); }
+
   // Versículo
   if (C.versiculo) { $('versoTexto').textContent = C.versiculo.texto; $('versoRef').textContent = C.versiculo.ref; }
 
@@ -92,6 +94,113 @@
     });
   });
   if (redes.length) $('siguenos').hidden = false;
+  // ---------- Íconos de línea (propios) ----------
+  var ICO = {
+    reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    grupo: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.4 4.3 4"/>',
+    mano: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
+    brote: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z"/><path d="M12 15c0-3.2-2.4-5.2-5.6-5.2 0 3.2 2.4 5.2 5.6 5.2Z"/>',
+    charla: '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/>',
+    estrella: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z"/>'
+  };
+  var icono = function (n) {
+    var sp = el('span', 'ico'); sp.setAttribute('aria-hidden', 'true');
+    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (ICO[n] || ICO.estrella) + '</svg>';
+    return sp;
+  };
+
+  // Accesos rápidos (solo a secciones visibles)
+  (C.accesos || []).forEach(function (a, i) {
+    var dest = document.querySelector(a.link);
+    var lleno = { '#grupos': (C.grupos || []).length, '#escuchar': (C.escuchar || []).length && I.email, '#videos': (C.videos || []).length };
+    if (!dest || (a.link in lleno && !lleno[a.link])) return;
+    var t = el('a', 'acceso revelar'); t.href = a.link; t.style.setProperty('--retardo', i * 80 + 'ms');
+    t.appendChild(icono(a.icono));
+    var tx = el('span', 'acceso__txt'); tx.appendChild(el('strong', '', a.titulo)); tx.appendChild(el('span', '', a.texto));
+    t.appendChild(tx); t.appendChild(el('span', 'acceso__flecha', '→'));
+    $('accesos').appendChild(t);
+  });
+
+  // Grupos
+  if ((C.grupos || []).length) {
+    $('grupos').hidden = false;
+    C.grupos.forEach(function (g, i) {
+      var c = el('article', 'grupo revelar' + (g.foto ? ' grupo--foto' : ''));
+      c.style.setProperty('--retardo', i * 90 + 'ms'); c.style.setProperty('--tono', i);
+      if (g.foto) { var im = el('img'); im.src = g.foto; im.alt = g.nombre; im.loading = 'lazy'; c.appendChild(im); }
+      else c.appendChild(el('span', 'grupo__inicial', g.nombre.replace(/\s*VP\s*/i, '').charAt(0)));
+      var b = el('div', 'grupo__cuerpo');
+      b.appendChild(el('p', 'grupo__para', g.para || ''));
+      b.appendChild(el('h3', '', g.nombre));
+      b.appendChild(el('p', 'grupo__txt' + (g.texto ? '' : ' grupo__txt--pronto'), g.texto || 'Pronto compartiremos más de este grupo.'));
+      c.appendChild(b); $('listaGrupos').appendChild(c);
+    });
+  }
+
+  // Te queremos escuchar (correo ya redactado y WhatsApp si existe)
+  if ((C.escuchar || []).length && I.email) {
+    $('escuchar').hidden = false;
+    C.escuchar.forEach(function (e, i) {
+      var c = el('article', 'oyente revelar'); c.style.setProperty('--retardo', i * 90 + 'ms');
+      c.appendChild(icono(e.icono));
+      c.appendChild(el('h3', '', e.titulo));
+      c.appendChild(el('p', '', e.texto));
+      var cuerpo = 'Hola, les escribo desde la web.\n\nMi nombre: \nMi teléfono (opcional): \n\nMensaje:\n';
+      var a = el('a', 'btn btn--luz btn--chico', e.boton);
+      a.href = 'mailto:' + I.email + '?subject=' + encodeURIComponent(e.asunto + ' · web') + '&body=' + encodeURIComponent(cuerpo);
+      var acc = el('div', 'oyente__acc'); acc.appendChild(a);
+      if (I.whatsapp) {
+        var w = el('a', 'oyente__wsp', 'o por WhatsApp');
+        w.href = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, les escribo desde la web: ' + e.asunto);
+        w.target = '_blank'; w.rel = 'noopener'; acc.appendChild(w);
+      }
+      c.appendChild(acc); $('listaEscuchar').appendChild(c);
+    });
+  }
+
+  // Videos: miniatura liviana, el reproductor carga solo al tocar
+  var yt = (C.redes || []).filter(function (r) { return /youtube/i.test(r.nombre) && r.url; })[0];
+  if ((C.videos || []).length) {
+    $('videos').hidden = false;
+    if (yt) $('verCanal').href = yt.url; else $('verCanal').hidden = true;
+    C.videos.forEach(function (v, i) {
+      var f = el('figure', 'video revelar'); f.style.setProperty('--retardo', i * 90 + 'ms');
+      var b = el('button', 'video__btn'); b.type = 'button'; b.setAttribute('aria-label', 'Reproducir: ' + v.titulo);
+      var im = el('img'); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
+      b.appendChild(im); b.appendChild(el('span', 'video__play'));
+      b.addEventListener('click', function () {
+        var fr = el('iframe'); fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0';
+        fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media; picture-in-picture'; fr.allowFullscreen = true;
+        b.replaceWith(fr);
+      });
+      f.appendChild(b); f.appendChild(el('figcaption', '', v.titulo)); $('listaVideos').appendChild(f);
+    });
+  }
+
+  // Eventos (solo los que no han pasado)
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var prox = (C.eventos || []).filter(function (e) { return new Date(e.fecha + 'T12:00') >= hoy; })
+    .sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
+  if (prox.length) {
+    $('eventos').hidden = false;
+    prox.forEach(function (e, i) {
+      var d = new Date(e.fecha + 'T12:00');
+      var c = el('article', 'evento revelar'); c.style.setProperty('--retardo', i * 90 + 'ms');
+      var f = el('div', 'evento__fecha'); f.appendChild(el('strong', '', String(d.getDate()))); f.appendChild(el('span', '', MESES[d.getMonth()]));
+      var t = el('div'); t.appendChild(el('h3', '', e.titulo));
+      t.appendChild(el('p', '', [e.hora, e.texto].filter(Boolean).join(' · ')));
+      c.appendChild(f); c.appendChild(t); $('listaEventos').appendChild(c);
+    });
+  }
+
+  // Franja de Instagram
+  var ig = (C.redes || []).filter(function (r) { return /instagram/i.test(r.nombre) && r.url; })[0];
+  if (ig) {
+    var usuario = ig.url.replace(/\/+$/, '').split('/').pop();
+    $('insta').hidden = false; $('instaLink').href = ig.url; $('instaUser').textContent = '@' + usuario;
+  }
   $('anio').textContent = new Date().getFullYear();
 
   // Cabecera que cambia al bajar
