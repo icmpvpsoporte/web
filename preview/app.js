@@ -179,10 +179,13 @@
   var reproducir = function (v, cont, conAudio) {
     var fr = el('iframe');
     var q = conAudio ? '?autoplay=1&rel=0' :
-      '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.id + '&start=' + (v.inicio || 0) + '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3';
+      '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + v.id + '&start=' + (v.inicio || 0) + '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
     fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + q;
     fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media; picture-in-picture'; fr.setAttribute('allowfullscreen', '');
-    fr.tabIndex = -1; cont.appendChild(fr); return fr;
+    fr.tabIndex = -1;
+    // pide a YouTube que avise cuando el video de verdad empiece (para no tapar la foto con un error)
+    if (!conAudio) fr.addEventListener('load', function () { fr.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*'); });
+    cont.appendChild(fr); return fr;
   };
   if ((C.videos || []).length) {
     $('videos').hidden = false;
@@ -220,10 +223,16 @@
         if (c._fr) return;
         if (vivos.length >= max) apagar(vivos[0]);
         c._fr = reproducir(c._v, c._m, false); vivos.push(c);
-        c._t = setTimeout(function () { c._m.classList.add('en-vivo'); }, 2600);
       };
+      // la foto se va solo cuando YouTube confirma que el clip está sonando (si falla, queda la foto)
+      window.addEventListener('message', function (e) {
+        if (!/youtube/.test(e.origin)) return;
+        var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+        if (!d.info || d.info.playerState !== 1) return;
+        vivos.forEach(function (c) { if (c._fr && c._fr.contentWindow === e.source) c._m.classList.add('en-vivo'); });
+      });
       var apagar = function (c) {
-        if (!c._fr) return; clearTimeout(c._t);
+        if (!c._fr) return;
         c._m.classList.remove('en-vivo'); c._fr.remove(); c._fr = null;
         vivos.splice(vivos.indexOf(c), 1);
       };
