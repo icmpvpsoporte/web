@@ -15,6 +15,7 @@
   // Cinta (se duplica para que el bucle no tenga corte)
   var palabras = (C.cinta || []).concat(C.cinta || []);
   palabras.forEach(function (p) { $('cinta').appendChild(el('span', '', p)); });
+  if (!palabras.length) $('cinta').parentNode.remove();
 
   // Horarios
   var lh = $('listaHorarios');
@@ -223,7 +224,7 @@
       clips.forEach(function (c, i) { if (i >= C.videos.length) c.setAttribute('aria-hidden', 'true'), c.tabIndex = -1; pista.appendChild(c); });
       pista.style.setProperty('--dur', (C.videos.length * 9) + 's');
       // Los clips se cargan solo cuando se ven, con un máximo a la vez (cuida datos en celular)
-      var max = window.innerWidth < 700 ? 2 : 5, vivos = [];
+      var max = window.innerWidth < 700 ? 2 : 6, vivos = [];
       var encender = function (c) {
         if (c._fr || c._roto) return;
         if (vivos.length >= max) apagar(vivos[0]);
@@ -247,10 +248,22 @@
         vivos.splice(vivos.indexOf(c), 1);
       };
       if ('IntersectionObserver' in window) {
+        // Los clips se encienden un poco ANTES de entrar a la vista (para que ya estén corriendo al aparecer)
+        // y solo mientras la sección de videos está en pantalla.
+        var cerca = [], enVista = false;
+        var revisar = function () {
+          if (!enVista) { vivos.slice().forEach(apagar); return; }
+          cerca.forEach(encender);
+        };
         var io2 = new IntersectionObserver(function (es) {
-          es.forEach(function (x) { if (x.isIntersecting) encender(x.target); else apagar(x.target); });
-        }, { rootMargin: '0px 80px', threshold: .35 });
+          es.forEach(function (x) {
+            var c = x.target, i = cerca.indexOf(c);
+            if (x.isIntersecting) { if (i < 0) cerca.push(c); if (enVista) encender(c); }
+            else { if (i >= 0) cerca.splice(i, 1); apagar(c); }
+          });
+        }, { root: $('carrusel'), rootMargin: '0px 35%', threshold: 0 });
         clips.forEach(function (c) { io2.observe(c); });
+        new IntersectionObserver(function (es) { enVista = es[0].isIntersecting; revisar(); }, { rootMargin: '300px 0px' }).observe($('videos'));
       }
     }
   }
@@ -282,18 +295,20 @@
     var CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6l1 1.5 1-1.5C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z"/></svg>';
     var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21.5l4.3-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>';
     posts.forEach(function (p, i) {
-      var a = el('a', 'post'); a.href = 'https://www.instagram.com/p/' + p.id + '/'; a.target = '_blank'; a.rel = 'noopener';
+      var a = el('a', 'post' + (p.tipo === 'reel' ? ' post--reel' : '')); a.href = 'https://www.instagram.com/' + (p.tipo === 'reel' ? 'reel/' : 'p/') + p.id + '/'; a.target = '_blank'; a.rel = 'noopener';
       a.setAttribute('aria-label', 'Publicación de Instagram: ' + (p.texto || '').slice(0, 80));
       a.style.setProperty('--i', i % 8);
       var im = el('img'); im.alt = ''; im.decoding = 'async'; im.dataset.src = 'https://www.instagram.com/p/' + p.id + '/media/?size=l';
       im.onerror = function () { a.remove(); armar(); };
       var capa = el('div', 'post__capa');
       var meta = el('div', 'post__meta');
-      if (p.likes) meta.innerHTML += '<span>' + CORAZON + p.likes + '</span>';
+      if (p.likes) meta.innerHTML += '<span>' + CORAZON + Number(p.likes).toLocaleString('es-CL') + '</span>';
       if (p.comentarios) meta.innerHTML += '<span>' + GLOBO + p.comentarios + '</span>';
       capa.appendChild(meta); capa.appendChild(el('p', '', p.texto || ''));
       if (p.fecha) capa.appendChild(el('small', '', p.fecha));
-      a.appendChild(im); a.appendChild(capa); pistaIg.appendChild(a);
+      a.appendChild(im); a.appendChild(capa);
+      if (p.tipo === 'reel') a.insertAdjacentHTML('beforeend', '<span class="post__reel" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span>');
+      pistaIg.appendChild(a);
     });
     var cargar = function () {
       var desde = Math.min(pag * vis, maxOff) * 2;

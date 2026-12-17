@@ -13,7 +13,7 @@ window.CONFIG = {
   },
 
   // Palabras que pasan en la cinta animada (salen de la visión)
-  cinta: ['Palabra', 'Oración', 'Amor', 'Unidad', 'Esperanza', 'Reconciliación', 'Fe'],
+  cinta: [],   // vacío = no se muestra la franja azul (antes: 'Palabra', 'Oración', 'Amor', 'Unidad', 'Esperanza', 'Reconciliación', 'Fe')
 
   vision: {
     intro: 'Ser una iglesia vibrante, unida y arraigada a la Palabra de Dios.',
@@ -96,6 +96,7 @@ window.CONFIG = {
   // Publicaciones de Instagram que se muestran en la web (id = lo que va después de /p/ en el link del post).
   // Para agregar una nueva: copia el link del post, toma el código y ponlo arriba de la lista.
   instagram: [
+    // tipo: 'reel' = video (se muestra con el ícono de video)
     { id: 'DhBup3eFbYh', fecha: '16 dic', likes: 28, comentarios: 1, texto: '¡Tarde de galletas navideñas! Vivimos una hermosa tarde preparando galletitas, compartiendo risas y creatividad.' },
     { id: 'Dg6MnxbDDg1', fecha: '13 dic', likes: 96, comentarios: 4, texto: 'Aniversario pastoral. Hoy damos gracias a Dios por la vida de nuestros pastores, por su entrega, amor y compromiso con la obra del Señor.' },
     { id: 'Dg3dcCPBqQl', fecha: '12 dic', likes: 28, comentarios: 0, texto: '¡Te invitamos al Concierto de Navidad! Una tarde llena de música, alegría y esperanza al aire libre.' },
@@ -107,7 +108,19 @@ window.CONFIG = {
     { id: 'DfgGclilVro', fecha: '8 nov', likes: 32, comentarios: 1, texto: 'Culto domingo. Así como el ciervo brama por las corrientes de las aguas, así clama por ti, oh Dios, el alma mía.' },
     { id: 'DfTDOINFb3N', fecha: '3 nov', likes: 47, comentarios: 1, texto: 'Culto de finalización del Taller para Padres: un tiempo de aprendizaje, reflexión y bendición.' },
     { id: 'DfBT8zJFXEY', fecha: '27 oct', likes: 73, comentarios: 1, texto: 'Última sesión del taller «Cristo es el fundamento de la familia»: compartir, orar y reflexionar juntos.' },
-    { id: 'Dd5K8M9Fe6f', fecha: '29 sep', likes: 33, comentarios: 5, texto: 'Tercera sesión del Taller para Padres. Una jornada llena de aprendizaje, reflexión y mucha bendición.' }
+    { id: 'DeJ-g82qErE', tipo: 'reel', fecha: '6 oct', texto: 'Cuarta sesión del Taller de Habilidades Parentales, con la participación de Sarita Fuentes.' },
+    { id: 'Dd5K8M9Fe6f', fecha: '29 sep', likes: 33, comentarios: 5, texto: 'Tercera sesión del Taller para Padres. Una jornada llena de aprendizaje, reflexión y mucha bendición.' },
+    { id: 'Dd2MwCZqbMD', tipo: 'reel', fecha: '28 sep', texto: '¡Te invitamos a la tercera sesión del Taller para Padres! Con Pablo Salazar y Paula Pizarro.' },
+    { id: 'Ddhilgfq7nF', tipo: 'reel', fecha: '20 sep', texto: '¡Invitación especial para todos los padres! Una invitada muy especial compartirá con nosotros.' },
+    { id: 'DdJwQA7u2HQ', tipo: 'reel', fecha: '11 sep', texto: 'Mes de la Biblia: nuestros niños y adolescentes les invitan a celebrar junto a nosotros.' },
+    { id: 'DdFjQgQq-pO', tipo: 'reel', fecha: '9 sep', texto: 'Así vivimos nuestro taller para padres: un espacio para aprender, compartir y fortalecer la familia.' },
+    { id: 'Dc6ifUcKzI5', tipo: 'reel', fecha: '5 sep', texto: '¡Celebremos juntos el mes de la Biblia! El grupo de hermanas Dorcas les invita a una hermosa celebración.' },
+    { id: 'Dc3zVazKaEM', tipo: 'reel', fecha: '4 sep', likes: 48, comentarios: 13, texto: '¡Con esta canción damos la bienvenida a septiembre! Con alegría recibimos este nuevo mes.' },
+    { id: 'Dc3qbVTKkse', tipo: 'reel', fecha: '4 sep', texto: '¡Te invitamos a nuestro Taller de Padres! «Cómo criar a nuestros hijos».' },
+    { id: 'Db69ODlKIfj', tipo: 'reel', fecha: '11 ago', likes: 44, comentarios: 3, texto: '¡Nadie entra sin saltar! Si no os volvéis y os hacéis como niños, no entraréis en el reino de los cielos.' },
+    { id: 'Db1HzRpKFKz', tipo: 'reel', fecha: '9 ago', likes: 80, comentarios: 1, texto: 'Hoy celebramos con mucha alegría a nuestros niños, una hermosa bendición de Dios.' },
+    { id: 'Daa-gVPKy94', tipo: 'reel', fecha: '5 jul', likes: 1873, comentarios: 101, texto: 'La pregunta real es: ¿quién ha sido de bendición para tu vida? Algunos de nuestros hermanos respondieron.' },
+    { id: 'DEiqN3KRtMD', tipo: 'reel', fecha: '7 ene 2025', likes: 64, comentarios: 5, texto: 'La tendencia de las personas es ser olvidadizas; recordemos lo que hemos recibido de Dios.' }
   ],
 
   // Ventana "Conversemos" (botón flotante). Las respuestas usan los datos de arriba.
