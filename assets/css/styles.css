@@ -141,6 +141,12 @@ a{color:inherit}
 .visita__dir strong{color:var(--petroleo)}
 .visita__acciones{display:flex;flex-wrap:wrap;gap:.7rem}
 .mapa{border-radius:calc(var(--radio) + 6px);overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3;background:#dfe6ea}
+.fachada{margin:0;position:relative;border-radius:calc(var(--radio) + 6px);overflow:hidden;box-shadow:var(--sombra);background:#dfe6ea}
+.fachada img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.fachada figcaption{position:absolute;left:1rem;bottom:1rem;padding:.4rem .85rem;border-radius:999px;background:rgb(7 30 40 / .72);color:#fff;font-size:.85rem;backdrop-filter:blur(6px)}
+.visita__grid .mapa{grid-column:1/-1;aspect-ratio:16/7}
+.siguenos{margin-top:2rem}
+.siguenos .kicker{margin-bottom:.6rem}
 .mapa iframe{width:100%;height:100%;border:0;filter:saturate(.85)}
 
 .pie{background:var(--noche);color:rgb(255 255 255 / .8);padding:3.5rem 0 2rem}
@@ -150,6 +156,10 @@ a{color:inherit}
 .redes{list-style:none;display:flex;gap:.6rem;padding:0;margin:0;flex-wrap:wrap}
 .redes a{display:inline-block;padding:.45rem .9rem;border:1px solid rgb(255 255 255 / .25);border-radius:999px;text-decoration:none;font-size:.85rem}
 .redes a:hover{background:rgb(255 255 255 / .1)}
+.redes a{display:inline-flex;align-items:center;gap:.45rem}
+.redes svg{width:18px;height:18px;flex:none}
+.redes--claro a{border-color:rgb(11 47 62 / .22);color:var(--petroleo)}
+.redes--claro a:hover{background:rgb(11 47 62 / .06)}
 .pie__legal{grid-column:1/-1;border-top:1px solid rgb(255 255 255 / .12);padding-top:1.4rem;margin:0;font-size:.82rem;opacity:.6}
 
 .flotante{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border-radius:999px;background:var(--petroleo);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 14px 30px -12px rgb(0 0 0 / .5);transition:transform .2s var(--sale)}
@@ -161,6 +171,7 @@ a{color:inherit}
 
 /* Celular */
 @media (max-width: 860px){
+  .visita__grid .mapa{aspect-ratio:4/3}
   .menu-btn{display:block}
   .nav{position:fixed;inset:0 0 auto;top:0;padding:5.5rem var(--gutter) 2rem;flex-direction:column;align-items:flex-start;gap:1.2rem;background:var(--hueso);transform:translateY(-105%);transition:transform .4s var(--sale);z-index:-1;box-shadow:0 20px 40px -20px rgb(0 0 0 / .3)}
   .nav a:not(.btn){color:var(--petroleo);font-size:1.3rem;font-family:var(--f-titulo)}
