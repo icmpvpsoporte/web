@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=3">
-<link rel="stylesheet" href="assets/css/efectos.css?v=3">
+<link rel="stylesheet" href="assets/css/styles.css?v=7">
+<link rel="stylesheet" href="assets/css/efectos.css?v=7">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -27,7 +27,7 @@
     <a href="#inicio" class="marca" aria-label="Inicio">
       <img src="assets/img/libro-blanco.png" class="marca__libro marca__libro--claro" alt="" width="34" height="27">
       <img src="assets/img/libro.png" class="marca__libro marca__libro--oscuro" alt="" width="34" height="27">
-      <span class="marca__txt"><span class="marca__script">Villa Paraguay</span><span class="marca__sigla">ICMP</span></span>
+      <span class="marca__txt"><span class="marca__script">Villa Paraguay</span><svg class="marca__curva" viewBox="0 0 80 8" aria-hidden="true"><path d="M3 7.2C22 1.6 50 .2 77 3.2C50 2.8 24 4.4 3 7.2Z" fill="currentColor"/></svg><span class="marca__sigla">ICMP</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#horarios">Horarios</a>
@@ -72,6 +72,19 @@
   <nav class="accesos" aria-label="Accesos rápidos">
     <div class="contenedor accesos__grid" id="accesos"></div>
   </nav>
+
+  <!-- COMUNIDAD + COLLAGE -->
+  <section class="seccion comunidad" id="comunidad" hidden>
+    <div class="contenedor comunidad__grid">
+      <div class="comunidad__txt revelar">
+        <p class="kicker">Nuestra casa</p>
+        <h2 class="titulo" id="comunidadTitulo"></h2>
+        <p class="bajada" id="comunidadTexto"></p>
+        <a href="#visitanos" class="btn">Planifica tu visita</a>
+      </div>
+      <div class="collage" id="collage" aria-label="Fotos de la iglesia"></div>
+    </div>
+  </section>
 
   <!-- HORARIOS -->
   <section class="seccion" id="horarios">
@@ -148,6 +161,9 @@
         <a class="btn btn--linea" id="verCanal" target="_blank" rel="noopener">Ver el canal</a>
       </header>
       <div class="videos__grid" id="listaVideos"></div>
+    </div>
+    <div class="carrusel" id="carrusel" hidden>
+      <div class="carrusel__pista" id="carruselPista"></div>
     </div>
   </section>
 
@@ -228,8 +244,8 @@
   <span>¿Hablamos?</span>
 </a>
 
-<script src="assets/js/config.js?v=3"></script>
-<script src="assets/js/app.js?v=3"></script>
-<script src="assets/js/efectos.js?v=3"></script>
+<script src="assets/js/config.js?v=7"></script>
+<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/efectos.js?v=7"></script>
 </body>
 </html>
