@@ -287,7 +287,6 @@ a{color:inherit}
 }
 .horarios__nota{margin:1.2rem 0 0;font-size:.88rem;color:var(--tinta-suave);display:flex;align-items:center;gap:.5rem}
 .horarios__nota::before{content:"i";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgb(42 90 168 / .12);color:var(--azul);font-weight:700;font-size:.75rem;font-style:normal}
-#pastores{text-align:center;background:var(--papel)}#pastores .bajada{margin-inline:auto}
 
 /* ===== v3: collage "Nuestra casa" y carrusel de clips ===== */
 .comunidad{overflow:hidden}
@@ -308,8 +307,7 @@ a{color:inherit}
 .collage__foto.revelar.visto{transform:none}
 
 .carrusel{margin-top:.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.carrusel__pista{display:flex;gap:1.1rem;width:max-content;padding:.5rem 0 1rem;animation:carrusel var(--dur,60s) linear infinite;will-change:transform;backface-visibility:hidden}
-@keyframes carrusel{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - .55rem),0,0)}}
+.carrusel__pista{display:flex;gap:1.1rem;width:max-content;padding:.5rem 0 1rem}
 .clip{display:block;width:clamp(210px,22vw,270px);text-decoration:none;color:var(--petroleo)}
 .clip__media{contain:paint;transform:translateZ(0);position:relative;aspect-ratio:4/5;border-radius:var(--radio);overflow:hidden;background:var(--noche);box-shadow:var(--sombra)}
 .clip__poster,.clip__media iframe{position:absolute;top:0;left:50%;height:100%;border:0;pointer-events:none}
@@ -334,9 +332,11 @@ a{color:inherit}
 .ig__cab{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
 .ig__cab #instaUser{font-weight:700}
 .ig__marco{position:relative}
-.ig__ventana{overflow:hidden;border-radius:var(--radio);box-shadow:var(--sombra)}
-.ig__pista{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc(100% / (var(--por,8) / 2));transition:transform .9s var(--sale)}
-.post{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--noche);color:#fff;text-decoration:none}
+.ig__ventana{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ig__pista{display:flex;gap:16px;padding:.4rem 0 .8rem}
+.ig__pista>.post{flex:0 0 clamp(200px,19vw,260px)}
+.post{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--noche);color:#fff;text-decoration:none;box-shadow:0 18px 40px -24px rgb(11 47 62 / .55)}
+.post__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--noche)}
 .post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 16s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -2.3s)}
 .post:nth-child(even) img{animation-name:kenburns2}
 @keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-3%,-2%)}}
@@ -408,4 +408,28 @@ a{color:inherit}
   .charla__btn{padding:.95rem}
   .charla.abierta .charla__btn{display:none}
   .charla__panel{height:min(600px,calc(100svh - 2rem))}
+}
+
+/* ===== v6: bandas que avanzan solas (Instagram y videos) ===== */
+.banda-vista{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.banda-vista.arrastrando{cursor:grabbing}
+.banda-vista.arrastrando a{pointer-events:none}
+.banda-pista{position:relative;width:max-content}
+.banda-pista.banda-abs{display:block;width:auto}
+.banda-pista.banda-abs>*{position:absolute;top:0;left:0;width:var(--ancho);margin:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
+.banda-pista img,.banda-pista video{-webkit-user-drag:none;pointer-events:none}
+.clip__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip__media--propio::after{z-index:1}
+/* ===== v6: pastores (foto recortada sobre fondo suave, nombres abajo) ===== */
+.pastores{background:radial-gradient(70% 60% at 50% 45%,#fff 0%,rgb(255 255 255 / 0) 70%),linear-gradient(180deg,#eaf0f8,#dfe8f4);text-align:center;padding-block:clamp(3rem,7vw,5.5rem)}
+.pastores__caja{display:flex;flex-direction:column;align-items:center}
+.pastores__fig{margin:.6rem 0 0;width:min(290px,66vw)}
+.pastores__fig img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgb(11 47 62 / .18))}
+.pastores__txt{margin-top:-.4rem}
+.pastores__cargo{margin:0;font-weight:700;font-size:1.05rem;color:var(--petroleo)}
+.pastores__nombres{margin:.15rem 0 .6rem;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;color:var(--petroleo)}
+.pastores .bajada{margin-inline:auto;max-width:34rem}
+@media (max-width:700px){
+  .ig__pista>.post{flex-basis:44vw}
+  .ig__pista{gap:10px}
 }
