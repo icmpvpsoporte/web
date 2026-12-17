@@ -184,7 +184,12 @@
     fr.title = v.titulo; fr.allow = 'autoplay; encrypted-media; picture-in-picture'; fr.setAttribute('allowfullscreen', '');
     fr.tabIndex = -1;
     // pide a YouTube que avise cuando el video de verdad empiece (para no tapar la foto con un error)
-    if (!conAudio) fr.addEventListener('load', function () { fr.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*'); });
+    if (!conAudio) {
+      var n = 0, ping = setInterval(function () {
+        if (!fr.isConnected || fr._ok || ++n > 30) return clearInterval(ping);
+        fr.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*');
+      }, 400);
+    }
     cont.appendChild(fr); return fr;
   };
   if ((C.videos || []).length) {
@@ -228,8 +233,11 @@
       window.addEventListener('message', function (e) {
         if (!/youtube/.test(e.origin)) return;
         var d; try { d = JSON.parse(e.data); } catch (x) { return; }
-        if (!d.info || d.info.playerState !== 1) return;
-        vivos.forEach(function (c) { if (c._fr && c._fr.contentWindow === e.source) c._m.classList.add('en-vivo'); });
+        vivos.forEach(function (c) {
+          if (!c._fr || c._fr.contentWindow !== e.source) return;
+          c._fr._ok = true;
+          if (d.info && d.info.playerState === 1) c._m.classList.add('en-vivo');
+        });
       });
       var apagar = function (c) {
         if (!c._fr) return;
