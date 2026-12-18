@@ -64,9 +64,20 @@
           F('foto', 'Foto', 'De la cintura hacia arriba. Abajo se difumina sola.', 'historia')
         ] }
       ] }] },
-    { id: 'grupos', titulo: 'Grupos', ayuda: 'Los ministerios de la iglesia (VP Kids, Jóvenes, Dorcas, Coro...).',
-      bloques: [{ clave: 'grupos', t: 'lista', item: 'Grupo', etiqueta: 'nombre', nuevo: { nombre: '', para: '', texto: '', foto: '' },
-        campos: [T('nombre', 'Nombre'), T('para', 'Para quién', 'Ej: Niños'), A('texto', 'Descripción', '', 3), F('foto', 'Foto de fondo (opcional)', '', 'grupos')] }] },
+    { id: 'grupos', titulo: 'Grupos', ayuda: 'Los ministerios de la iglesia (VP Kids, Jóvenes, Dorcas, Coro...). Cada grupo tiene su tarjeta en la portada y su propia página.',
+      bloques: [{ clave: 'grupos', t: 'lista', item: 'Grupo', etiqueta: 'nombre', nuevo: { nombre: '', para: '', texto: '', foto: '', lema: '', detalle: '', cuando: '', lugar: 'ICMP Villa Paraguay', encargados: '', fotos: [] },
+        campos: [
+          T('nombre', 'Nombre'), T('para', 'Para quién', 'Ej: Niños'),
+          A('texto', 'Frase corta', 'Se ve en la tarjeta de la portada y arriba en su página.', 2),
+          F('foto', 'Foto de fondo (opcional)', 'Fondo de la tarjeta y de la portada de su página.', 'grupos'),
+          T('lema', 'Lema (opcional)', 'Ej: Una generación que adora'),
+          A('detalle', 'Texto de su página', 'Línea en blanco = nuevo párrafo. Una línea que empieza con "- " = punto de lista.', 8),
+          T('cuando', 'Cuándo se reúnen', 'Ej: Sábados 18:00'),
+          T('lugar', 'Dónde'),
+          T('encargados', 'A cargo (opcional)', 'Ej: Hna. María y equipo'),
+          { k: 'fotos', t: 'lista', nombre: 'Fotos de su página', item: 'Foto', etiqueta: 'alt', max: 8, nuevo: { src: '', alt: '' },
+            campos: [F('src', 'Foto', '', 'grupos'), T('alt', 'Descripción corta', 'Ej: Campamento de verano')] }
+        ] }] },
     { id: 'fotos', titulo: 'Fotos de la portada', ayuda: 'El collage "Una familia que camina junta". La primera foto es la grande. Máximo 5.',
       bloques: [{ clave: 'comunidad', t: 'objeto', campos: [
         T('titulo', 'Título'), A('texto', 'Texto', '', 3),
@@ -259,6 +270,16 @@
         var sinFecha = v.filter(function (e) { return !e.fecha; });
         if (sinFecha.length) throw new Error('Falta la fecha en: ' + sinFecha.map(function (e) { return e.titulo; }).join(', '));
       }
+      if (b.clave === 'grupos') {
+        var usadosG = {};
+        v = v.filter(function (g) { return g.nombre && g.nombre.trim(); }).map(function (g) {
+          var id = g.id || slug(g.nombre);
+          while (usadosG[id]) id += '-2';
+          usadosG[id] = 1; g.id = id;
+          if (Array.isArray(g.fotos)) g.fotos = g.fotos.filter(function (f) { return f && f.src; });
+          return g;
+        });
+      }
       return { clave: b.clave, valor: v === undefined ? null : v };
     });
     var btn = $('btnGuardar'); btn.disabled = true; btn.textContent = 'Guardando…';
@@ -282,6 +303,11 @@
         if (base && typeof base === 'object' && !Array.isArray(base) && f.valor && typeof f.valor === 'object' && !Array.isArray(f.valor)) {
           Object.keys(f.valor).forEach(function (k) { base[k] = f.valor[k]; });
         } else datos[f.clave] = f.valor;
+      });
+      // Grupos guardados antes de tener página propia: se completan con los campos de ejemplo que les falten
+      if (Array.isArray(datos.grupos)) datos.grupos.forEach(function (g) {
+        var b = (C.grupos || []).filter(function (x) { return (x.id && x.id === g.id) || slug(x.nombre) === slug(g.nombre); })[0];
+        if (b) Object.keys(b).forEach(function (k) { if (g[k] === undefined) g[k] = copia(b[k]); });
       });
       Object.keys(datos).forEach(function (k) { guardado[k] = copia(datos[k]); });
     });

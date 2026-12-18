@@ -130,7 +130,8 @@ VP.listo(function () {
   if ((C.grupos || []).length) {
     $('grupos').hidden = false;
     C.grupos.forEach(function (g, i) {
-      var c = el('article', 'grupo revelar' + (g.foto ? ' grupo--foto' : ''));
+      var c = el('a', 'grupo revelar' + (g.foto ? ' grupo--foto' : ''));
+      c.href = 'grupo.html?g=' + encodeURIComponent(g.id || ''); c.setAttribute('aria-label', g.nombre + ': conocer más');
       c.style.setProperty('--retardo', i * 90 + 'ms'); c.style.setProperty('--tono', i);
       if (g.foto) { var im = el('img'); im.src = g.foto; im.alt = g.nombre; im.loading = 'lazy'; c.appendChild(im); }
       else c.appendChild(el('span', 'grupo__inicial', g.nombre.replace(/\s*VP\s*/i, '').charAt(0)));
@@ -138,6 +139,7 @@ VP.listo(function () {
       b.appendChild(el('p', 'grupo__para', g.para || ''));
       b.appendChild(el('h3', '', g.nombre));
       b.appendChild(el('p', 'grupo__txt' + (g.texto ? '' : ' grupo__txt--pronto'), g.texto || 'Pronto compartiremos más de este grupo.'));
+      b.appendChild(el('span', 'grupo__mas', 'Conocer más →'));
       c.appendChild(b); $('listaGrupos').appendChild(c);
     });
   }
@@ -394,8 +396,8 @@ VP.listo(function () {
   if (HI && (HI.texto || (HI.fundadores && HI.fundadores.foto))) {
     $('historiaTeaser').hidden = false;
     if (HI.intro) $('historiaIntro').textContent = HI.intro;
-    var fF = HI.fundadores && HI.fundadores.foto;
-    if (fF) $('historiaFoto').src = fF; else $('historiaFoto').parentNode.remove();
+    // Los fundadores se muestran solo en historia.html; aquí va la foto del templo
+    if (HI.portada) $('historiaFoto').src = HI.portada;
   }
 
   // Aviso al abrir la página (solo si está activo en el panel). Se cierra y no vuelve en la misma visita.
@@ -413,7 +415,24 @@ VP.listo(function () {
       var h = el('h2', 'aviso__tit', AV.titulo || 'Aviso'); h.id = 'avisoTit'; caja.appendChild(h);
       if (AV.texto) { var tx = el('div', 'aviso__txt'); VPE.parrafos(AV.texto, tx); caja.appendChild(tx); }
       var acc = el('div', 'aviso__acc');
-      if (AV.boton && AV.link) { var bl = el('a', 'btn', AV.boton); bl.href = AV.link; if (/^https?:/.test(AV.link)) { bl.target = '_blank'; bl.rel = 'noopener'; } acc.appendChild(bl); }
+      if (AV.boton && AV.link) {
+        var bl = el('a', 'btn', AV.boton); bl.href = AV.link;
+        var dest = null; try { dest = new URL(AV.link, location.href); } catch (e) {}
+        var interno = !!dest && dest.origin === location.origin;
+        if (!interno) { bl.target = '_blank'; bl.rel = 'noopener'; }
+        // Al tocar el botón el aviso se da por visto; si lleva a esta misma página, se cierra y baja a la sección
+        bl.addEventListener('click', function (ev) {
+          cerrarAviso();
+          var mismaPag = interno && dest.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '');
+          if (mismaPag && dest.hash) {
+            ev.preventDefault();
+            var obj = document.querySelector(dest.hash);
+            if (obj) setTimeout(function () { obj.scrollIntoView({ behavior: 'smooth' }); }, 320);
+            try { history.replaceState(null, '', dest.hash); } catch (e) {}
+          }
+        });
+        acc.appendChild(bl);
+      }
       var ok = el('button', 'btn btn--linea', 'Entendido'); ok.type = 'button'; acc.appendChild(ok);
       caja.appendChild(acc); fondo.appendChild(caja); document.body.appendChild(fondo);
       var antes = document.activeElement;

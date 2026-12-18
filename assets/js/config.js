@@ -45,13 +45,34 @@ window.CONFIG = {
     { icono: 'play',    titulo: 'Instagram', texto: 'Fotos y reels', link: '#instagram' }
   ],
 
-  // Grupos de la iglesia. texto/foto vacíos = muestra "pronto más información"
-  // foto: ruta a una imagen, ej. 'assets/img/grupos/kids.webp'
-  grupos: [
-    { nombre: 'VP Kids',     para: 'Niños',    texto: 'Los más pequeños aprenden de Jesús jugando, cantando y descubriendo la Biblia.', foto: 'assets/img/grupos/kids.webp' },   // TODO EJEMPLO: texto
-    { nombre: 'Jóvenes VP',  para: 'Jóvenes',  texto: 'Una generación que adora, se forma en la Palabra y comparte la vida en amistad.', foto: '' },   // TODO EJEMPLO
-    { nombre: 'Dorcas',      para: 'Mujeres',  texto: 'Mujeres que sirven con amor, oran juntas y acompañan a cada familia de la iglesia.', foto: '' },   // TODO EJEMPLO
-    { nombre: 'Coro',        para: 'Alabanza', texto: 'Voces al servicio de Dios en cada culto, conciertos y fechas especiales.', foto: '' }    // TODO EJEMPLO
+  // Grupos de la iglesia. Cada uno tiene su tarjeta en la portada y su página (grupo.html?g=id).
+  // texto = frase corta de la tarjeta. detalle = texto de la página (línea en blanco = párrafo, "- " = punto).
+  // foto = fondo de la tarjeta y portada de su página. fotos = galería de la página.
+  grupos: [   // TODO EJEMPLO: textos y fotos de muestra para mostrar al cliente
+    { id: 'vp-kids', nombre: 'VP Kids', para: 'Niños', foto: 'assets/img/grupos/kids.webp',
+      texto: 'Los más pequeños aprenden de Jesús jugando, cantando y descubriendo la Biblia.',
+      lema: 'Dejad a los niños venir a mí',
+      detalle: 'En VP Kids los niños descubren que Jesús los ama y que la Biblia está llena de historias que hablan de Él.\n\nMientras los adultos participan del culto, los niños tienen su propio espacio: cantan, oran, escuchan una historia bíblica y la viven con juegos y manualidades pensadas para su edad.\n\n- Clases por edades\n- Canciones, juegos y manualidades\n- Profesoras comprometidas y espacios seguros\n\nQueremos que cada niño crezca sabiendo que tiene un lugar en la casa de Dios.',
+      cuando: 'Domingos, durante el culto', lugar: 'Salas de niños de la iglesia', encargados: 'Equipo de profesoras VP Kids',
+      fotos: [] },
+    { id: 'jovenes-vp', nombre: 'Jóvenes VP', para: 'Jóvenes', foto: '',
+      texto: 'Una generación que adora, se forma en la Palabra y comparte la vida en amistad.',
+      lema: 'Una generación que adora',
+      detalle: 'Jóvenes VP es un lugar para hacer preguntas, encontrar respuestas en la Palabra y vivir la fe con otros que van en el mismo camino.\n\nNos reunimos para alabar, estudiar la Biblia, orar unos por otros y también para compartir: deportes, salidas, campamentos y mucho tiempo juntos.\n\n- Alabanza y estudio bíblico\n- Actividades, retiros y campamentos\n- Amistades que te acercan a Dios\n\nSi tienes entre 14 y 30 años, te esperamos.',
+      cuando: 'Sábados por la tarde', lugar: 'ICMP Villa Paraguay', encargados: 'Líderes de jóvenes',
+      fotos: [{ src: 'https://i.ytimg.com/vi/9PjBaank2zE/maxresdefault.jpg', alt: 'Charla para jóvenes' }] },
+    { id: 'dorcas', nombre: 'Dorcas', para: 'Mujeres', foto: '',
+      texto: 'Mujeres que sirven con amor, oran juntas y acompañan a cada familia de la iglesia.',
+      lema: 'Abundaba en buenas obras',
+      detalle: 'Nuestro grupo lleva el nombre de Dorcas, una mujer de la Biblia recordada por su bondad y por las obras que hacía por los demás (Hechos 9:36).\n\nNos reunimos para orar, estudiar la Palabra y apoyarnos como hermanas. Desde aquí servimos a la iglesia y a nuestro barrio: visitas, ayuda a familias que lo necesitan y actividades especiales durante el año.\n\n- Oración y estudio bíblico\n- Servicio y ayuda social\n- Compañerismo entre mujeres de todas las edades',
+      cuando: 'Una vez al mes (día por confirmar)', lugar: 'ICMP Villa Paraguay', encargados: 'Directiva Dorcas',
+      fotos: [{ src: 'https://i.ytimg.com/vi/9eqL2z7dp-w/maxresdefault.jpg', alt: 'Hermanas de la iglesia reunidas' }] },
+    { id: 'coro', nombre: 'Coro', para: 'Alabanza', foto: '',
+      texto: 'Voces al servicio de Dios en cada culto, conciertos y fechas especiales.',
+      lema: 'Cantad alegres a Dios',
+      detalle: 'El coro pone su voz al servicio de Dios y de la iglesia. Acompañamos los cultos, preparamos conciertos y participamos en las fechas especiales del año.\n\nNo necesitas experiencia: lo más importante es un corazón dispuesto. Ensayamos juntos, aprendemos y disfrutamos de alabar a Dios en unidad.\n\n- Ensayos semanales\n- Conciertos y fechas especiales\n- Abierto a jóvenes y adultos',
+      cuando: 'Ensayos semanales (día por confirmar)', lugar: 'ICMP Villa Paraguay', encargados: 'Dirección del coro',
+      fotos: [{ src: 'https://i.ytimg.com/vi/DEYaEv257rY/maxresdefault.jpg', alt: 'Concierto navideño en Villa Paraguay' }] }
   ],
 
   // "Te queremos escuchar": cada tarjeta abre un correo ya redactado a iglesia.email

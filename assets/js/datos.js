@@ -8,6 +8,21 @@
   var EDITABLES = ['aviso', 'iglesia', 'horarios', 'horariosNota', 'eventos', 'pastores', 'historia', 'grupos', 'comunidad', 'versiculo', 'vision', 'mision'];
   var CACHE = 'icmpvp.ajustes.v1';
   var cola = [], listo = false;
+  var slug = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); };
+  var baseGrupos = JSON.parse(JSON.stringify(C.grupos || []));
+  // Grupos guardados antes de que existieran sus páginas: se completan con los campos que les falten
+  var completarGrupos = function () {
+    if (!Array.isArray(C.grupos)) return;
+    var usados = {};
+    C.grupos.forEach(function (g) {
+      if (!g || typeof g !== 'object') return;
+      var b = baseGrupos.filter(function (x) { return (x.id && x.id === g.id) || slug(x.nombre) === slug(g.nombre); })[0];
+      if (b) Object.keys(b).forEach(function (k) { if (g[k] === undefined) g[k] = JSON.parse(JSON.stringify(b[k])); });
+      var id = g.id || slug(g.nombre) || 'grupo';
+      while (usados[id]) id += '-2';
+      usados[id] = 1; g.id = id;
+    });
+  };
 
   var aplicar = function (filas) {
     (filas || []).forEach(function (f) {
@@ -23,12 +38,13 @@
   };
   var terminar = function () {
     if (listo) return; listo = true;
+    try { completarGrupos(); } catch (e) { console.error(e); }
     cola.splice(0).forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
   };
 
   window.VP = {
     url: S.url || '', key: S.publishableKey || '',
-    editables: EDITABLES,
+    editables: EDITABLES, slug: slug,
     listo: function (fn) { if (listo) fn(); else cola.push(fn); }
   };
 

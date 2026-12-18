@@ -1,4 +1,4 @@
-/* ICMP Villa Paraguay — páginas internas: evento.html y historia.html */
+/* ICMP Villa Paraguay — páginas internas: evento.html, historia.html y grupo.html */
 VP.listo(function () {
   'use strict';
   var C = window.CONFIG || {}, I = C.iglesia || {};
@@ -32,6 +32,7 @@ VP.listo(function () {
   var ICO = {
     cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     reloj: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    gente: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.4 4.3 4"/></svg>',
     pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
   };
   var dato = function (ico, tit, txt) {
@@ -107,6 +108,83 @@ VP.listo(function () {
     }
     VPE.parrafos(H.texto || '', $('histTexto'));
     if (H.texto) $('histTexto').appendChild(el('p', 'hist__firma', 'Hasta aquí nos ayudó el Señor'));
+  }
+
+  // ---------- Página de un grupo ----------
+  if ($('grDetalle')) {
+    var gid = new URLSearchParams(location.search).get('g') || '';
+    var grupos = (C.grupos || []).filter(function (x) { return x && x.nombre; });
+    var gi = -1; grupos.forEach(function (x, i) { if (x.id === gid) gi = i; });
+    var gbox = $('grDetalle');
+    if (gi < 0) {
+      var gn = el('div', 'contenedor evd__nada');
+      gn.appendChild(el('h1', 'titulo', 'No encontramos ese grupo'));
+      gn.appendChild(el('p', 'bajada', 'Puede que haya cambiado de nombre. Revisa todos los grupos en la página principal.'));
+      var gv = el('a', 'btn', 'Ver los grupos'); gv.href = 'index.html#grupos'; gv.style.marginTop = '1.5rem'; gn.appendChild(gv);
+      gbox.appendChild(gn);
+    } else {
+      var G = grupos[gi];
+      document.title = G.nombre + ' · ICMP Villa Paraguay';
+      var gmd = document.querySelector('meta[name="description"]'); if (gmd && G.texto) gmd.content = G.texto;
+      // Portada del grupo: su foto de fondo o el degradé de su tarjeta
+      var hero = el('section', 'gr__hero' + (G.foto ? ' gr__hero--foto' : ''));
+      hero.style.setProperty('--tono', gi);
+      if (G.foto) { var hf = el('img', 'gr__fondo'); hf.src = G.foto; hf.alt = ''; hero.appendChild(hf); }
+      else hero.appendChild(el('span', 'grupo__inicial', G.nombre.replace(/\s*VP\s*/i, '').charAt(0)));
+      var hin = el('div', 'contenedor gr__hero-in');
+      var vol = el('a', 'volver volver--luz'); vol.href = 'index.html#grupos'; vol.innerHTML = '<span aria-hidden="true">←</span> Todos los grupos'; hin.appendChild(vol);
+      if (G.para) hin.appendChild(el('p', 'kicker kicker--luz', G.para));
+      hin.appendChild(el('h1', 'gr__tit', G.nombre));
+      if (G.lema) hin.appendChild(el('p', 'gr__lema', G.lema));
+      if (G.texto) hin.appendChild(el('p', 'gr__res', G.texto));
+      hero.appendChild(hin); gbox.appendChild(hero);
+
+      var gc = el('div', 'contenedor');
+      var gcu = el('div', 'evd__cuerpo gr__cuerpo');
+      var gd = el('div', 'evd__desc revelar'); gd.appendChild(el('h2', '', 'Quiénes somos'));
+      if (G.detalle) VPE.parrafos(G.detalle, gd);
+      else gd.appendChild(el('p', '', G.texto || 'Pronto compartiremos más de este grupo.'));
+      gcu.appendChild(gd);
+      if (G.cuando || G.lugar || G.encargados || I.email) {
+        var ga = el('aside', 'evd__datos revelar'); ga.appendChild(el('h2', '', 'Cuándo nos reunimos'));
+        if (G.cuando) ga.appendChild(dato('reloj', G.cuando));
+        if (G.lugar) ga.appendChild(dato('pin', G.lugar));
+        if (G.encargados) ga.appendChild(dato('gente', 'A cargo', G.encargados));
+        if (I.email) { var gm = el('a', 'btn', 'Quiero participar'); gm.href = 'mailto:' + I.email + '?subject=' + q('Quiero participar en ' + G.nombre); ga.appendChild(gm); }
+        gcu.appendChild(ga);
+      }
+      gc.appendChild(gcu);
+      var fotos = (G.fotos || []).filter(function (f) { return f && f.src; });
+      if (fotos.length) {
+        var gal = el('section', 'gr__galeria');
+        gal.appendChild(el('h2', 'titulo', 'Momentos'));
+        var gg = el('div', 'gr__fotos gr__fotos--' + Math.min(fotos.length, 4));
+        fotos.forEach(function (f, i) {
+          var fig = el('figure', 'gr__foto revelar'); fig.style.setProperty('--retardo', i * 80 + 'ms');
+          var im = el('img'); im.src = f.src; im.alt = f.alt || ''; im.loading = 'lazy'; im.decoding = 'async';
+          im.onerror = function () { fig.remove(); if (!gg.children.length) gal.remove(); };
+          fig.appendChild(im); gg.appendChild(fig);
+        });
+        gal.appendChild(gg); gc.appendChild(gal);
+      }
+      var otrosG = grupos.filter(function (x) { return x !== G; });
+      if (otrosG.length) {
+        var og = el('section', 'gr__otros'); var oh = el('h2', 'titulo'); oh.innerHTML = 'Otros <em>grupos</em>'; og.appendChild(oh);
+        var ol = el('div', 'grupos__grid');
+        otrosG.forEach(function (x) {
+          var k = grupos.indexOf(x);
+          var c = el('a', 'grupo grupo--chico' + (x.foto ? ' grupo--foto' : '')); c.href = 'grupo.html?g=' + encodeURIComponent(x.id);
+          c.style.setProperty('--tono', k);
+          if (x.foto) { var xi = el('img'); xi.src = x.foto; xi.alt = ''; xi.loading = 'lazy'; c.appendChild(xi); }
+          else c.appendChild(el('span', 'grupo__inicial', x.nombre.replace(/\s*VP\s*/i, '').charAt(0)));
+          var cb = el('div', 'grupo__cuerpo'); cb.appendChild(el('p', 'grupo__para', x.para || '')); cb.appendChild(el('h3', '', x.nombre));
+          cb.appendChild(el('span', 'grupo__mas', 'Conocer más →'));
+          c.appendChild(cb); ol.appendChild(c);
+        });
+        og.appendChild(ol); gc.appendChild(og);
+      }
+      gbox.appendChild(gc);
+    }
   }
 
   // Revelado al hacer scroll
