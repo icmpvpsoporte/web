@@ -568,3 +568,5 @@ a.grupo:hover .grupo__mas{transform:translateX(4px)}
 .evd__desc .desc__cita{margin:0 0 1.1rem;padding:1rem 1.2rem;border-left:4px solid var(--azul);background:rgb(42 90 168 / .06);border-radius:0 12px 12px 0;font-family:var(--f-titulo);font-style:italic;font-size:1.12rem;color:var(--petroleo)}
 @media (max-width:820px){.gr__cuerpo .evd__datos{order:-1}}
 .gr__hero--portada .gr__hero-in{padding-bottom:calc(clamp(2rem,5vw,3.4rem) + clamp(2rem,6vw,3.5rem))}
+/* v15: dibujo VP Kids, que la cara de Jesús quede dentro del recorte */
+.gr__fondo[src$="grupos/kids.webp"]{object-position:50% 9%}
