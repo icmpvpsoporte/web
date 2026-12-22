@@ -87,5 +87,29 @@ window.VPE = (function () {
     });
   };
 
-  return { proximos: proximos, fechaTexto: fechaTexto, afiche: afiche, tarjeta: tarjeta, link: link, parrafos: parrafos };
+  // Correo: en celular se usa la app de correo (mailto). En computador se abre Gmail en una pestaña,
+  // porque sin un programa de correo configurado el enlace mailto no hace nada.
+  var movil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var gmail = function (url) {
+    var partes = url.slice(7).split('?');
+    var q = new URLSearchParams(partes[1] || '');
+    return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(decodeURIComponent(partes[0])) +
+      '&su=' + encodeURIComponent(q.get('subject') || '') + '&body=' + encodeURIComponent(q.get('body') || '');
+  };
+  var correo = function (url) {
+    if (movil) location.href = url; else window.open(gmail(url), '_blank', 'noopener');
+  };
+  // Arma un mailto con asunto y mensaje ya escritos
+  var mailto = function (para, asunto, cuerpo) {
+    return 'mailto:' + para + '?subject=' + encodeURIComponent(asunto + ' · web') + '&body=' + encodeURIComponent(cuerpo);
+  };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="mailto:"]');
+    if (!a || movil || ev.defaultPrevented) return;
+    ev.preventDefault();
+    correo(a.getAttribute('href'));
+  });
+
+  return { correo: correo, mailto: mailto, proximos: proximos, fechaTexto: fechaTexto, afiche: afiche, tarjeta: tarjeta, link: link, parrafos: parrafos };
 })();

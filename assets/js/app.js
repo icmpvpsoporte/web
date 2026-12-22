@@ -81,7 +81,7 @@ VP.listo(function () {
     var w = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '');
     $('btnWsp').href = w; $('btnWsp').hidden = false;
   }
-  if (I.email) { $('btnMail').href = 'mailto:' + I.email; $('btnMail').hidden = false; }
+  if (I.email) { $('btnMail').href = VPE.mailto(I.email, 'Consulta', 'Hola, les escribo desde la web.\n\nMi nombre: \nMensaje: '); $('btnMail').hidden = false; }
 
   // Redes (solo las que tienen enlace)
   var ICONOS = {
@@ -469,23 +469,33 @@ VP.listo(function () {
         t.appendChild(a);
       });
       msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight;
+      return b;
+    };
+    // Deja arriba el comienzo de la respuesta, para que se lea sin tener que subir
+    var verDesde = function (b) { msgs.scrollTop += b.getBoundingClientRect().top - msgs.getBoundingClientRect().top - 8; };
+    // Botones para escribir: WhatsApp (si hay número) y correo
+    var escribir = function (textoWsp, textoCorreo, asunto, mensaje) {
+      var l = [];
+      if (wsp) l.push({ texto: textoWsp + ' por WhatsApp', href: wsp + '?text=' + encodeURIComponent(mensaje), accion: 1 });
+      if (I.email) l.push({ texto: textoCorreo + (wsp ? ' por correo' : ''), href: mailto(asunto, mensaje), accion: 1 });
+      return l;
     };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var wsp = I.whatsapp ? 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') : '';
     var resp = {
-      oracion: function () { return [esc(CV.oracion), [{ texto: 'Enviar mi petición', href: wsp ? wsp + '?text=' + encodeURIComponent('Hola, quiero pedir oración: ') : mailto('Petición de oración'), accion: 1 }]]; },
+      oracion: function () { return [esc(CV.oracion), escribir('Enviar mi petición', 'Enviar mi petición', 'Petición de oración', 'Hola, quiero pedir oración por: \n\n\nMi nombre: ')]; },
       vivo: function () { return [esc(CV.vivo), [{ texto: 'Ver en vivo en YouTube', href: ytUrl ? ytUrl + '/streams' : '', accion: 1 }, { texto: 'Ver nuestro Instagram', href: '#instagram', fn: function () { abrir(false); location.hash = 'instagram'; } }]]; },
       horarios: function () {
         var h = (C.horarios || []).map(function (x) { return '<b>' + esc(x.dia) + ' ' + esc(x.hora) + '</b> · ' + esc(x.nombre); }).join('<br>');
         return [(h || 'Pronto publicaremos nuestros horarios.') + (C.horariosNota ? '<br><small>' + esc(C.horariosNota) + '</small>' : ''), [{ texto: 'Ver horarios', fn: function () { abrir(false); location.hash = 'horarios'; } }]];
       },
-      donar: function () { return [esc(CV.donar), [{ texto: 'Pedir datos para ofrendar', href: wsp ? wsp + '?text=' + encodeURIComponent('Hola, quiero los datos para ofrendar.') : mailto('Datos para ofrendar'), accion: 1 }]]; },
+      donar: function () { return [esc(CV.donar), escribir('Pedir datos', 'Pedir datos para ofrendar', 'Datos para ofrendar', 'Hola, me gustaría recibir los datos para ofrendar.\n\nMi nombre: ')]; },
       direccion: function () { return ['Estamos en <b>' + esc(I.direccion) + '</b>, ' + esc(I.comuna) + '.', [{ texto: 'Cómo llegar', href: $('comoLlegar').href, accion: 1 }]]; }
     };
     var PREG = [['oracion', '¿Necesitas oración?'], ['vivo', '¿Quieres ver la transmisión en vivo?'], ['horarios', '¿Cuáles son los horarios de las reuniones?'], ['donar', '¿Cuáles son las formas de ofrendar?'], ['direccion', '¿Cuál es la dirección de la iglesia?']];
     var preguntar = function (k, txt) {
-      burbuja('yo', esc(txt));
-      setTimeout(function () { var r = resp[k](); burbuja('ella', r[0], r[1]); menu(); }, 450);
+      var mia = burbuja('yo', esc(txt));
+      setTimeout(function () { var r = resp[k](); burbuja('ella', r[0], r[1]); menu(); verDesde(mia); }, 450);
     };
     var menu = function () {
       burbuja('ella', '¿Te ayudo con algo más?', PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; }));
@@ -495,7 +505,7 @@ VP.listo(function () {
       panel.hidden = !si; cbtn.setAttribute('aria-expanded', String(si)); charla.classList.toggle('abierta', si);
       if (si && !iniciado) {
         iniciado = true;
-        burbuja('ella', esc(CV.saludo), PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; }));
+        verDesde(burbuja('ella', esc(CV.saludo), PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; })));
       }
       if (si && window.innerWidth > 700) setTimeout(function () { $('charlaTxt').focus(); }, 50);
     };
@@ -505,11 +515,12 @@ VP.listo(function () {
     $('charlaForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var v = $('charlaTxt').value.trim(); if (!v) return;
-      burbuja('yo', esc(v)); $('charlaTxt').value = '';
-      var dest = wsp ? wsp + '?text=' + encodeURIComponent(v) : mailto('Mensaje desde la web', 'Hola, les escribo desde la web.\n\n' + v + '\n\nMi nombre: \nMi teléfono (opcional): ');
+      var mia = burbuja('yo', esc(v)); $('charlaTxt').value = '';
+      var texto = 'Hola, les escribo desde la web.\n\n' + v + '\n\nMi nombre: \nMi teléfono (opcional): ';
       setTimeout(function () {
-        burbuja('ella', esc(wsp ? 'Gracias por escribirnos. Se abrirá WhatsApp con tu mensaje listo para enviar.' : CV.gracias), [{ texto: 'Enviar mensaje', href: dest, accion: 1 }]);
-        if (wsp) window.open(dest, '_blank', 'noopener'); else location.href = dest;
+        burbuja('ella', esc(wsp ? 'Gracias por escribirnos. Elige cómo enviarnos tu mensaje.' : CV.gracias), escribir('Enviar', 'Enviar mensaje', 'Mensaje desde la web', texto));
+        verDesde(mia);
+        if (!wsp) VPE.correo(mailto('Mensaje desde la web', texto));
       }, 350);
     });
   }

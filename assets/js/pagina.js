@@ -41,6 +41,16 @@ VP.listo(function () {
     p.appendChild(d); return p;
   };
 
+  // Botones de contacto: correo y, si hay número en el panel, también WhatsApp
+  var botonesContacto = function (cont, texto, clase, asunto, mensaje) {
+    if (I.email) { var c = el('a', clase, texto + (I.whatsapp ? ' por correo' : '')); c.href = VPE.mailto(I.email, asunto, mensaje); cont.appendChild(c); }
+    if (I.whatsapp) {
+      var w = el('a', 'btn btn--linea', texto + ' por WhatsApp');
+      w.href = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') + '?text=' + q(mensaje);
+      w.target = '_blank'; w.rel = 'noopener'; cont.appendChild(w);
+    }
+  };
+
   // ---------- Detalle de evento ----------
   if ($('evDetalle')) {
     var id = new URLSearchParams(location.search).get('e') || '';
@@ -75,9 +85,8 @@ VP.listo(function () {
       if (e.direccion) {
         var bm = el('a', 'btn', 'Cómo llegar'); bm.href = 'https://www.google.com/maps/search/?api=1&query=' + q(e.direccion); bm.target = '_blank'; bm.rel = 'noopener'; dat.appendChild(bm);
       }
-      if (I.email) {
-        var bc = el('a', 'btn btn--linea', 'Escríbenos'); bc.href = 'mailto:' + I.email + '?subject=' + q('Consulta: ' + e.titulo); dat.appendChild(bc);
-      }
+      var duda = 'Hola, tengo una consulta sobre ' + e.titulo + ':\n\n\nMi nombre: ';
+      botonesContacto(dat, 'Escríbenos', 'btn btn--linea', 'Consulta: ' + e.titulo, duda);
       cu.appendChild(dat); box.appendChild(cu);
       if (e.direccion) {
         var mp = el('div', 'evd__mapa'); var fr = el('iframe'); fr.title = 'Mapa: ' + (e.lugar || e.direccion);
@@ -151,12 +160,12 @@ VP.listo(function () {
       if (G.detalle) VPE.parrafos(G.detalle, gd);
       else gd.appendChild(el('p', '', G.texto || 'Pronto compartiremos más de este grupo.'));
       gcu.appendChild(gd);
-      if (G.cuando || G.lugar || G.encargados || I.email) {
+      if (G.cuando || G.lugar || G.encargados || I.email || I.whatsapp) {
         var ga = el('aside', 'evd__datos revelar'); ga.appendChild(el('h2', '', 'Cuándo nos reunimos'));
         if (G.cuando) ga.appendChild(dato('reloj', G.cuando));
         if (G.lugar) ga.appendChild(dato('pin', G.lugar));
         if (G.encargados) ga.appendChild(dato('gente', 'A cargo', G.encargados));
-        if (I.email) { var gm = el('a', 'btn', 'Quiero participar'); gm.href = 'mailto:' + I.email + '?subject=' + q('Quiero participar en ' + G.nombre); ga.appendChild(gm); }
+        botonesContacto(ga, 'Quiero participar', 'btn', 'Quiero participar en ' + G.nombre, 'Hola, me gustaría participar en ' + G.nombre + '.\n\nMi nombre: \nMi teléfono: ');
         gcu.appendChild(ga);
       }
       gc.appendChild(gcu);
