@@ -127,7 +127,7 @@ VP.listo(function () {
       document.title = G.nombre + ' · ICMP Villa Paraguay';
       var gmd = document.querySelector('meta[name="description"]'); if (gmd && G.texto) gmd.content = G.texto;
       // Portada del grupo: su foto de fondo o el degradé de su tarjeta
-      var hero = el('section', 'gr__hero' + (G.foto ? ' gr__hero--foto' : ''));
+      var hero = el('section', 'gr__hero' + (G.foto ? ' gr__hero--foto' : '') + (G.portada ? ' gr__hero--portada' : ''));
       hero.style.setProperty('--tono', gi);
       if (G.foto) { var hf = el('img', 'gr__fondo'); hf.src = G.foto; hf.alt = ''; hero.appendChild(hf); }
       else hero.appendChild(el('span', 'grupo__inicial', G.nombre.replace(/\s*VP\s*/i, '').charAt(0)));
@@ -140,6 +140,12 @@ VP.listo(function () {
       hero.appendChild(hin); gbox.appendChild(hero);
 
       var gc = el('div', 'contenedor');
+      if (G.portada) {
+        var gp = el('figure', 'gr__portada');
+        var gpi = el('img'); gpi.src = G.portada; gpi.alt = G.portadaAlt || G.nombre; gpi.decoding = 'async';
+        gpi.onerror = function () { gp.remove(); };
+        gp.appendChild(gpi); gc.appendChild(gp);
+      }
       var gcu = el('div', 'evd__cuerpo gr__cuerpo');
       var gd = el('div', 'evd__desc revelar'); gd.appendChild(el('h2', '', 'Quiénes somos'));
       if (G.detalle) VPE.parrafos(G.detalle, gd);

@@ -69,7 +69,13 @@ window.VPE = (function () {
     String(txt || '').replace(/\r/g, '').split(/\n\s*\n/).forEach(function (bloque) {
       var lineas = bloque.split('\n').filter(function (l) { return l.trim(); });
       if (!lineas.length) return;
-      if (lineas.every(function (l) { return /^\s*[-•]\s+/.test(l); })) {
+      if (lineas.length === 1 && /^\s*#{2,3}\s+/.test(lineas[0])) {
+        cont.appendChild(el('h3', 'desc__sub', lineas[0].replace(/^\s*#{2,3}\s+/, '')));
+      } else if (lineas.every(function (l) { return /^\s*>\s?/.test(l); })) {
+        var bq = el('blockquote', 'desc__cita');
+        lineas.forEach(function (l, i) { if (i) bq.appendChild(document.createElement('br')); bq.appendChild(document.createTextNode(l.replace(/^\s*>\s?/, ''))); });
+        cont.appendChild(bq);
+      } else if (lineas.every(function (l) { return /^\s*[-•]\s+/.test(l); })) {
         var ul = el('ul');
         lineas.forEach(function (l) { ul.appendChild(el('li', '', l.replace(/^\s*[-•]\s+/, ''))); });
         cont.appendChild(ul);

@@ -65,13 +65,15 @@
         ] }
       ] }] },
     { id: 'grupos', titulo: 'Grupos', ayuda: 'Los ministerios de la iglesia (VP Kids, Jóvenes, Dorcas, Coro...). Cada grupo tiene su tarjeta en la portada y su propia página.',
-      bloques: [{ clave: 'grupos', t: 'lista', item: 'Grupo', etiqueta: 'nombre', nuevo: { nombre: '', para: '', texto: '', foto: '', lema: '', detalle: '', cuando: '', lugar: 'ICMP Villa Paraguay', encargados: '', fotos: [] },
+      bloques: [{ clave: 'grupos', t: 'lista', item: 'Grupo', etiqueta: 'nombre', nuevo: { nombre: '', para: '', texto: '', foto: '', portada: '', portadaAlt: '', lema: '', detalle: '', cuando: '', lugar: 'ICMP Villa Paraguay', encargados: '', fotos: [] },
         campos: [
           T('nombre', 'Nombre'), T('para', 'Para quién', 'Ej: Niños'),
           A('texto', 'Frase corta', 'Se ve en la tarjeta de la portada y arriba en su página.', 2),
           F('foto', 'Foto de fondo (opcional)', 'Fondo de la tarjeta y de la portada de su página.', 'grupos'),
+          F('portada', 'Imagen destacada (opcional)', 'Se muestra completa al entrar a la página del grupo (ej: un afiche o collage).', 'grupos'),
+          T('portadaAlt', 'Descripción de la imagen destacada', 'Ej: Collage de fotos de VP Kids'),
           T('lema', 'Lema (opcional)', 'Ej: Una generación que adora'),
-          A('detalle', 'Texto de su página', 'Línea en blanco = nuevo párrafo. Una línea que empieza con "- " = punto de lista.', 8),
+          A('detalle', 'Texto de su página', 'Línea en blanco = nuevo párrafo. "## " al inicio = subtítulo. "> " al inicio = cita o versículo. "- " al inicio = punto de lista.', 14),
           T('cuando', 'Cuándo se reúnen', 'Ej: Sábados 18:00'),
           T('lugar', 'Dónde'),
           T('encargados', 'A cargo (opcional)', 'Ej: Hna. María y equipo'),
