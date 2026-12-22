@@ -189,6 +189,9 @@ window.CONFIG = {
     gracias: 'Gracias por escribirnos. Se abrirá tu correo con el mensaje listo para enviar, y te responderemos pronto.'
   },
 
+  // Chat en vivo (tawk.to): identificador del widget "propiedad/widget". No es secreto. Vacío = sin chat en vivo.
+  tawk: '6b2aa228602a2943c5e3341c/1kaf8irq8',
+
   redes: [
     { nombre: 'Instagram', url: 'https://www.instagram.com/icmpvillaparaguay_/' },
     { nombre: 'Facebook',  url: 'https://www.facebook.com/profile.php?id=100007984964269' },

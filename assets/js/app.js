@@ -458,6 +458,36 @@ VP.listo(function () {
     var mailto = function (asunto, cuerpo) {
       return 'mailto:' + I.email + '?subject=' + encodeURIComponent(asunto + ' · web') + '&body=' + encodeURIComponent(cuerpo || 'Hola, les escribo desde la web.\n\n');
     };
+    // Chat en vivo (tawk.to). Se carga solo si la persona lo pide, o si ya lo usó antes (para ver respuestas).
+    var tawk = C.tawk || '', tawkListo = false, tawkPedido = false;
+    var marca = function () { try { return localStorage.getItem('icmpvp.chat'); } catch (e) { return null; } };
+    var cargarTawk = function (abrirlo) {
+      tawkPedido = tawkPedido || abrirlo;
+      var api = window.Tawk_API = window.Tawk_API || {};
+      if (tawkListo) { if (abrirlo) { api.showWidget(); api.maximize(); } return; }
+      if ($('tawkJs')) return;
+      window.Tawk_LoadStart = new Date();
+      api.onLoad = function () {
+        tawkListo = true;
+        if (tawkPedido) { api.showWidget(); api.maximize(); } else api.hideWidget();
+      };
+      // Al cerrar su ventana se oculta su burbuja, para que no tape "Conversemos"
+      api.onChatMinimized = function () { api.hideWidget(); charla.hidden = false; };
+      api.onChatMaximized = function () { charla.hidden = true; };
+      api.onChatMessageAgent = function () { api.showWidget(); api.maximize(); };
+      var s = document.createElement('script');
+      s.id = 'tawkJs'; s.async = true; s.src = 'https://embed.tawk.to/' + tawk; s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
+      s.onerror = function () { s.remove(); charla.hidden = false; if (abrirlo) burbuja('ella', 'No pudimos abrir el chat en vivo. Escríbenos por correo.', escribir('Escribir', 'Escribir', 'Consulta', 'Hola, les escribo desde la web.\n\nMi nombre: \nMensaje: ')); };
+      document.body.appendChild(s);
+    };
+    var chatVivo = { texto: 'Chatear con alguien', accion: 1, fn: function () {
+      try { localStorage.setItem('icmpvp.chat', '1'); } catch (e) { /* sin almacenamiento */ }
+      abrir(false); cargarTawk(true);
+    } };
+    var opciones = function () {
+      var l = PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; });
+      return tawk ? [chatVivo].concat(l) : l;
+    };
     var burbuja = function (quien, html, botones) {
       var b = el('div', 'charla__msg charla__msg--' + quien);
       var t = el('div', 'charla__txt'); t.innerHTML = html; b.appendChild(t);
@@ -498,18 +528,19 @@ VP.listo(function () {
       setTimeout(function () { var r = resp[k](); burbuja('ella', r[0], r[1]); menu(); verDesde(mia); }, 450);
     };
     var menu = function () {
-      burbuja('ella', '¿Te ayudo con algo más?', PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; }));
+      burbuja('ella', '¿Te ayudo con algo más?', opciones());
     };
     var iniciado = false;
     var abrir = function (si) {
       panel.hidden = !si; cbtn.setAttribute('aria-expanded', String(si)); charla.classList.toggle('abierta', si);
       if (si && !iniciado) {
         iniciado = true;
-        verDesde(burbuja('ella', esc(CV.saludo), PREG.map(function (p) { return { texto: p[1], fn: function () { preguntar(p[0], p[1]); } }; })));
+        verDesde(burbuja('ella', esc(CV.saludo), opciones()));
       }
       if (si && window.innerWidth > 700) setTimeout(function () { $('charlaTxt').focus(); }, 50);
     };
     cbtn.addEventListener('click', function () { abrir(panel.hidden); });
+    if (tawk && marca()) cargarTawk(false);
     $('charlaCerrar').addEventListener('click', function () { abrir(false); cbtn.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) abrir(false); });
     $('charlaForm').addEventListener('submit', function (e) {
