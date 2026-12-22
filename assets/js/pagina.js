@@ -148,13 +148,14 @@ VP.listo(function () {
       if (G.texto) hin.appendChild(el('p', 'gr__res', G.texto));
       hero.appendChild(hin); gbox.appendChild(hero);
 
-      var gc = el('div', 'contenedor');
+      // La imagen destacada va justo bajo la portada, a todo el ancho
       if (G.portada) {
         var gp = el('figure', 'gr__portada');
         var gpi = el('img'); gpi.src = G.portada; gpi.alt = G.portadaAlt || G.nombre; gpi.decoding = 'async';
         gpi.onerror = function () { gp.remove(); };
-        gp.appendChild(gpi); gc.appendChild(gp);
+        gp.appendChild(gpi); gbox.appendChild(gp);
       }
+      var gc = el('div', 'contenedor');
       var gcu = el('div', 'evd__cuerpo gr__cuerpo');
       var gd = el('div', 'evd__desc revelar'); gd.appendChild(el('h2', '', 'Quiénes somos'));
       if (G.detalle) VPE.parrafos(G.detalle, gd);
