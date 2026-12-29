@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.instagram.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=19">
+<link rel="stylesheet" href="assets/css/styles.css?v=21">
 <link rel="stylesheet" href="assets/css/vivo.css?v=20">
 <link rel="stylesheet" href="assets/css/efectos.css?v=14">
 </head>
@@ -34,12 +34,12 @@
       <span class="marca__txt"><span class="marca__script">Villa Paraguay</span><svg class="marca__curva" viewBox="0 0 80 8" aria-hidden="true"><path d="M3 7.2C22 1.6 50 .2 77 3.2C50 2.8 24 4.4 3 7.2Z" fill="currentColor"/></svg><span class="marca__sigla">ICMP</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#horarios">Horarios</a>
-      <a href="#eventos" id="navEventos">Eventos</a>
-      <a href="historia.html">Nuestra historia</a>
-      <a href="#grupos">Grupos</a>
-      <a href="#instagram">Instagram</a>
-      <a href="#visitanos">Visítanos</a>
+      <a href="#horarios" data-t="menu_horarios">Horarios</a>
+      <a href="#eventos" id="navEventos" data-t="menu_eventos">Eventos</a>
+      <a href="historia.html" data-t="menu_historia">Nuestra historia</a>
+      <a href="#grupos" data-t="menu_grupos">Grupos</a>
+      <a href="#instagram" data-t="menu_instagram">Instagram</a>
+      <a href="#visitanos" data-t="menu_visitanos">Visítanos</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
@@ -54,16 +54,17 @@
     </div>
     <div class="portada__in">
       <img src="assets/img/logo-blanco.png" class="portada__logo anim" style="--d:0" alt="ICMP Villa Paraguay" width="120" height="138">
-      <p class="kicker kicker--luz anim" style="--d:0">San Ramón · Santiago</p>
-      <h1 class="portada__titulo">
-        <span class="linea anim" style="--d:1">Una casa abierta,</span>
-        <span class="linea anim" style="--d:2">con la <em class="script">Palabra</em></span>
-        <span class="linea anim" style="--d:3">en el centro.</span>
+      <p class="kicker kicker--luz anim" style="--d:0" data-t="portada_kicker">San Ramón · Santiago</p>
+      <h1 class="portada__titulo" id="portadaTitulo">
+        <span class="linea anim" style="--d:1">Una iglesia de Dios,</span>
+        <span class="linea anim" style="--d:2">para las personas</span>
+        <span class="linea anim" style="--d:3">y para una nueva</span>
+        <span class="linea anim" style="--d:4"><em class="script">generación.</em></span>
       </h1>
-      <p class="portada__bajada anim" style="--d:4" data-c="iglesia.lema">Una comunidad de fe, unida y arraigada a la Palabra de Dios.</p>
-      <div class="portada__acciones anim" style="--d:5">
-        <a href="#horarios" class="btn btn--luz">Ver horarios</a>
-        <a href="#" class="btn btn--vidrio" id="comoLlegar" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+      <p class="portada__bajada anim" style="--d:5" data-c="iglesia.lema">Una comunidad de fe, unida y arraigada a la Palabra de Dios.</p>
+      <div class="portada__acciones anim" style="--d:6">
+        <a href="#horarios" class="btn btn--luz" data-t="portada_boton1">Ver horarios</a>
+        <a href="#" class="btn btn--vidrio" id="comoLlegar" target="_blank" rel="noopener"><span data-t="portada_boton2">Cómo llegar</span> <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <img src="assets/img/libro-blanco.png" class="portada__libro" alt="" aria-hidden="true">
@@ -84,10 +85,10 @@
   <section class="seccion comunidad" id="comunidad" hidden>
     <div class="contenedor comunidad__grid">
       <div class="comunidad__txt revelar">
-        <p class="kicker">Nuestra casa</p>
+        <p class="kicker" data-t="comunidad_kicker">Nuestra casa</p>
         <h2 class="titulo" id="comunidadTitulo"></h2>
         <p class="bajada" id="comunidadTexto"></p>
-        <a href="#visitanos" class="btn">Planifica tu visita</a>
+        <a href="#visitanos" class="btn" data-t="comunidad_boton">Planifica tu visita</a>
       </div>
       <div class="collage" id="collage" aria-label="Fotos de la iglesia"></div>
     </div>
@@ -96,7 +97,7 @@
   <!-- PASTORES (oculta si no hay datos) -->
   <section class="seccion pastores" id="pastores" hidden>
     <div class="contenedor pastores__caja">
-      <p class="kicker revelar">Nuestros pastores</p>
+      <p class="kicker revelar" data-t="pastores_kicker">Nuestros pastores</p>
       <figure class="pastores__fig revelar">
         <img id="pastoresFoto" alt="" width="500" height="518" loading="lazy" decoding="async">
       </figure>
@@ -112,9 +113,9 @@
   <section class="seccion" id="horarios">
     <div class="contenedor">
       <header class="encabezado revelar">
-        <p class="kicker">Reuniones</p>
-        <h2 class="titulo">Te esperamos <em>esta semana</em></h2>
-        <p class="bajada">Ven tal como eres. Hay un lugar para ti y tu familia.</p>
+        <p class="kicker" data-t="horarios_kicker">Reuniones</p>
+        <h2 class="titulo" data-t="horarios_titulo">Te esperamos <em>esta semana</em></h2>
+        <p class="bajada" data-t="horarios_bajada">Ven tal como eres. Hay un lugar para ti y tu familia.</p>
       </header>
       <div class="horarios" id="listaHorarios"></div>
     </div>
@@ -135,9 +136,9 @@
   <section class="seccion eventos-sec" id="eventos" hidden>
     <div class="contenedor">
       <header class="encabezado encabezado--centro revelar">
-        <p class="kicker">Agenda</p>
-        <h2 class="titulo">Próximos <em>eventos</em></h2>
-        <p class="bajada">Actividades para toda la familia. Toca un evento para ver todos los detalles.</p>
+        <p class="kicker" data-t="eventos_kicker">Agenda</p>
+        <h2 class="titulo" data-t="eventos_titulo">Próximos <em>eventos</em></h2>
+        <p class="bajada" data-t="eventos_bajada">Actividades para toda la familia. Toca un evento para ver todos los detalles.</p>
       </header>
       <div class="evs" id="listaEventos"></div>
     </div>
@@ -147,13 +148,13 @@
   <section class="seccion seccion--clara" id="nosotros">
     <div class="contenedor">
       <header class="encabezado revelar">
-        <p class="kicker">Quiénes somos</p>
-        <h2 class="titulo">Nuestra <em>visión</em></h2>
+        <p class="kicker" data-t="nosotros_kicker">Quiénes somos</p>
+        <h2 class="titulo" data-t="nosotros_titulo">Nuestra <em>visión</em></h2>
         <p class="bajada" id="visionIntro"></p>
       </header>
       <div class="vision" id="vision"></div>
       <div class="mision revelar">
-        <div class="mision__marca"><span class="script">Misión</span></div>
+        <div class="mision__marca"><span class="script" data-t="mision_rotulo">Misión</span></div>
         <p id="mision"></p>
       </div>
     </div>
@@ -164,10 +165,10 @@
     <div class="contenedor historia-tz__grid">
       <figure class="historia-tz__fig revelar"><img id="historiaFoto" src="assets/img/fachada.webp" alt="Templo de ICMP Villa Paraguay" width="800" height="600" loading="lazy" decoding="async"></figure>
       <div class="revelar">
-        <p class="kicker">Nuestra iglesia</p>
-        <h2 class="titulo">Una historia de <em>fidelidad</em></h2>
+        <p class="kicker" data-t="historia_kicker">Nuestra iglesia</p>
+        <h2 class="titulo" data-t="historia_titulo">Una historia de <em>fidelidad</em></h2>
         <p class="bajada" id="historiaIntro"></p>
-        <a href="historia.html" class="btn">Conoce nuestra historia <span aria-hidden="true">→</span></a>
+        <a href="historia.html" class="btn"><span data-t="historia_boton">Conoce nuestra historia</span> <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -177,18 +178,18 @@
     <div class="contenedor">
       <div class="ig__cab revelar">
         <div>
-          <p class="kicker">Instagram</p>
-          <h2 class="titulo">Encuéntranos en <em>Instagram</em></h2>
+          <p class="kicker" data-t="instagram_kicker">Instagram</p>
+          <h2 class="titulo" data-t="instagram_titulo">Encuéntranos en <em>Instagram</em></h2>
         </div>
-        <a class="btn btn--linea" id="instaLink" target="_blank" rel="noopener">Seguir a <span id="instaUser"></span></a>
+        <a class="btn btn--linea" id="instaLink" target="_blank" rel="noopener"><span data-t="instagram_boton">Seguir a</span> <span id="instaUser"></span></a>
       </div>
-      <p class="ig__fila" id="igFila1">Publicaciones</p>
+      <p class="ig__fila" id="igFila1" data-t="instagram_fila1">Publicaciones</p>
       <div class="ig__marco revelar" id="igMarco1">
         <button class="ig__flecha ig__flecha--ant" id="igAnt" type="button" aria-label="Publicaciones anteriores">‹</button>
         <div class="ig__ventana" id="igVentana"><div class="ig__pista" id="igPista"></div></div>
         <button class="ig__flecha ig__flecha--sig" id="igSig" type="button" aria-label="Más publicaciones">›</button>
       </div>
-      <p class="ig__fila" id="igFila2">Reels</p>
+      <p class="ig__fila" id="igFila2" data-t="instagram_fila2">Reels</p>
       <div class="ig__marco revelar" id="igMarco2">
         <button class="ig__flecha ig__flecha--ant" id="igAnt2" type="button" aria-label="Reels anteriores">‹</button>
         <div class="ig__ventana" id="igVentana2"><div class="ig__pista" id="igPista2"></div></div>
@@ -200,9 +201,9 @@
   <section class="seccion grupos" id="grupos" hidden>
     <div class="contenedor">
       <header class="encabezado revelar">
-        <p class="kicker">Ministerios</p>
-        <h2 class="titulo">Hay un lugar <em>para ti</em></h2>
-        <p class="bajada">Grupos para cada etapa de la vida, donde crecer en la fe acompañado.</p>
+        <p class="kicker" data-t="grupos_kicker">Ministerios</p>
+        <h2 class="titulo" data-t="grupos_titulo">Hay un lugar <em>para ti</em></h2>
+        <p class="bajada" data-t="grupos_bajada">Grupos para cada etapa de la vida, donde crecer en la fe acompañado.</p>
       </header>
       <div class="grupos__grid" id="listaGrupos"></div>
     </div>
@@ -213,9 +214,9 @@
     <div class="escuchar__luz" aria-hidden="true"></div>
     <div class="contenedor">
       <header class="encabezado encabezado--centro revelar">
-        <p class="kicker kicker--luz">Te queremos escuchar</p>
-        <h2 class="titulo titulo--claro">No tienes que caminar <em>solo</em></h2>
-        <p class="bajada bajada--clara">Escríbenos. Cada mensaje lo lee una persona de nuestra iglesia.</p>
+        <p class="kicker kicker--luz" data-t="escuchar_kicker">Te queremos escuchar</p>
+        <h2 class="titulo titulo--claro" data-t="escuchar_titulo">No tienes que caminar <em>solo</em></h2>
+        <p class="bajada bajada--clara" data-t="escuchar_bajada">Escríbenos. Cada mensaje lo lee una persona de nuestra iglesia.</p>
       </header>
       <div class="escuchar__grid" id="listaEscuchar"></div>
     </div>
@@ -225,22 +226,22 @@
   <section class="seccion visita" id="visitanos">
     <div class="contenedor visita__grid">
       <div class="revelar">
-        <p class="kicker">Visítanos</p>
-        <h2 class="titulo">Nos vemos en <em>Villa Paraguay</em></h2>
+        <p class="kicker" data-t="visita_kicker">Visítanos</p>
+        <h2 class="titulo" data-t="visita_titulo">Nos vemos en <em>Villa Paraguay</em></h2>
         <address class="visita__dir"><strong id="dir"></strong><br><span id="comuna"></span></address>
         <div class="visita__acciones">
-          <a class="btn" id="comoLlegar2" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          <a class="btn btn--linea" id="btnWsp" target="_blank" rel="noopener" hidden>Escríbenos por WhatsApp</a>
-          <a class="btn btn--linea" id="btnMail" hidden>Enviar un correo</a>
+          <a class="btn" id="comoLlegar2" target="_blank" rel="noopener" data-t="visita_boton_mapa">Abrir en Google Maps</a>
+          <a class="btn btn--linea" id="btnWsp" target="_blank" rel="noopener" hidden data-t="visita_boton_wsp">Escríbenos por WhatsApp</a>
+          <a class="btn btn--linea" id="btnMail" hidden data-t="visita_boton_correo">Enviar un correo</a>
         </div>
         <div class="siguenos" id="siguenos" hidden>
-          <p class="kicker">Síguenos</p>
+          <p class="kicker" data-t="visita_siguenos">Síguenos</p>
           <ul class="redes redes--claro" id="redes2"></ul>
         </div>
       </div>
       <figure class="fachada revelar">
-        <img src="assets/img/fachada.webp" alt="Fachada del templo ICMP Villa Paraguay en Lo Cañas 8622, con su letrero azul iluminado" width="800" height="600" loading="lazy" decoding="async">
-        <figcaption>Nuestro templo: busca el letrero azul</figcaption>
+        <img id="visitaFoto" src="assets/img/fachada.webp" alt="Fachada del templo ICMP Villa Paraguay en Lo Cañas 8622, con su letrero azul iluminado" width="800" height="600" loading="lazy" decoding="async">
+        <figcaption data-t="visita_pie_foto">Nuestro templo: busca el letrero azul</figcaption>
       </figure>
       <div class="mapa revelar">
         <iframe id="mapa" title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -258,19 +259,19 @@
       <ul class="redes" id="redes"></ul>
     </div>
     <nav class="pie__nav" aria-label="Pie de página">
-      <p class="pie__tit">Explora</p>
-      <a href="#horarios">Reuniones</a><a href="#eventos">Eventos</a><a href="historia.html">Nuestra historia</a><a href="#nosotros">Nosotros</a><a href="#grupos">Grupos</a><a href="#escuchar">Te escuchamos</a><a href="#instagram">Instagram</a><a href="#visitanos">Cómo llegar</a>
+      <p class="pie__tit" data-t="pie_titulo">Explora</p>
+      <a href="#horarios" data-t="pie_horarios">Reuniones</a><a href="#eventos" data-t="pie_eventos">Eventos</a><a href="historia.html" data-t="pie_historia">Nuestra historia</a><a href="#nosotros" data-t="pie_nosotros">Nosotros</a><a href="#grupos" data-t="pie_grupos">Grupos</a><a href="#escuchar" data-t="pie_escuchar">Te escuchamos</a><a href="#instagram" data-t="pie_instagram">Instagram</a><a href="#visitanos" data-t="pie_visitanos">Cómo llegar</a>
     </nav>
-    <p class="pie__legal">© <span id="anio"></span> ICMP Villa Paraguay<span class="pie__sep" aria-hidden="true">·</span><a href="admin.html" class="pie__admin" rel="nofollow">Administración</a></p>
+    <p class="pie__legal">© <span id="anio"></span> <span data-c="iglesia.nombre">ICMP Villa Paraguay</span><span class="pie__sep" aria-hidden="true">·</span><a href="admin.html" class="pie__admin" rel="nofollow">Administración</a></p>
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=20"></script>
-<script src="assets/js/datos.js?v=20"></script>
-<script src="assets/js/eventos.js?v=17"></script>
-<script src="assets/js/app.js?v=19"></script>
-<script src="assets/js/charla.js?v=19"></script>
-<script src="assets/js/vivo.js?v=20"></script>
+<script src="assets/js/config.js?v=21"></script>
+<script src="assets/js/datos.js?v=21"></script>
+<script src="assets/js/eventos.js?v=21"></script>
+<script src="assets/js/app.js?v=21"></script>
+<script src="assets/js/charla.js?v=21"></script>
+<script src="assets/js/vivo.js?v=21"></script>
 <script src="assets/js/efectos.js?v=17"></script>
 </body>
 </html>
