@@ -1,0 +1,43 @@
+/* ICMP Villa Paraguay — "Estamos en vivo" (ver assets/js/vivo.js) */
+.vivo-punto{flex:none;width:9px;height:9px;border-radius:50%;background:#ff4438;animation:vivoLate 1.9s ease-out infinite}
+@keyframes vivoLate{0%{box-shadow:0 0 0 0 rgb(255 68 56 / .65)}70%,100%{box-shadow:0 0 0 11px rgb(255 68 56 / 0)}}
+.vivo-rotulo{display:inline-flex;align-items:center;gap:.6rem;margin:0;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--luz)}
+
+/* Encabezado */
+.vivo-pastilla{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:999px;background:#c4281e;color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap;transition:transform .16s var(--sale),background .2s}
+.vivo-pastilla:hover{transform:translateY(-1px);background:#a91f16}
+.vivo-pastilla .vivo-punto{background:#fff;animation-name:vivoLateClaro}
+@keyframes vivoLateClaro{0%{box-shadow:0 0 0 0 rgb(255 255 255 / .6)}70%,100%{box-shadow:0 0 0 9px rgb(255 255 255 / 0)}}
+
+/* Aviso */
+.vivo-aviso{position:fixed;right:1.2rem;bottom:5.6rem;z-index:58;width:min(350px,calc(100vw - 2.4rem));padding:1.3rem 1.4rem 1.4rem;border-radius:var(--radio);background:linear-gradient(150deg,#16506b,var(--petroleo) 60%,var(--noche));color:#fff;box-shadow:0 30px 60px -20px rgb(7 30 40 / .7);animation:vivoSube .5s var(--sale)}
+@keyframes vivoSube{from{opacity:0;transform:translateY(24px)}}
+.vivo-aviso__tit{margin:.55rem 0 1rem;font-family:var(--f-titulo);font-weight:600;font-size:1.35rem;line-height:1.15}
+.vivo-aviso__acc{display:flex;flex-wrap:wrap;gap:.6rem}
+.vivo-aviso__x{position:absolute;top:.4rem;right:.4rem;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;opacity:.75}
+.vivo-aviso__x:hover{opacity:1}
+
+/* Sección */
+.vivo{background:var(--noche);color:#fff;padding:clamp(3rem,7vw,5rem) 0;scroll-margin-top:0}
+.vivo__in{text-align:center}
+.vivo__tit{margin:.7rem 0 .4rem}
+.vivo__txt{margin:0 auto;max-width:52ch;color:rgb(255 255 255 / .8)}
+.vivo__caja{position:relative;aspect-ratio:16/9;max-width:min(940px,max(420px,calc((100vh - 330px) * 1.78)));margin:clamp(1.4rem,3vw,2.2rem) auto 0;border-radius:var(--radio);overflow:hidden;background:#04141b;box-shadow:0 30px 70px -30px #000}
+.vivo__caja iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vivo__poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;width:100%;padding:0;border:0;background:none;color:#fff;font:700 1rem var(--f-texto);text-decoration:none;cursor:pointer}
+.vivo__poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .3s}
+.vivo__poster:hover img{opacity:.65}
+.vivo__poster:focus-visible{outline-offset:-4px;outline-color:var(--luz)}
+.vivo__play{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#c4281e;transition:transform .2s var(--sale)}
+.vivo__poster:hover .vivo__play{transform:scale(1.06)}
+.vivo__play svg{width:42px;height:42px;margin-left:4px}
+.vivo__ver{position:relative;font-size:1.1rem;text-shadow:0 1px 8px rgb(0 0 0 / .7)}
+.vivo__acc{display:flex;justify-content:center;margin-top:1.4rem}
+
+@media (min-width:861px){.vivo-pastilla{order:3}}
+@media (max-width:860px){
+  .vivo-pastilla{margin-left:auto}
+  .cabecera.menu-abierto .vivo-pastilla{visibility:hidden}
+}
+/* El aviso queda sobre el botón "Conversemos" */
+@media (max-width:640px){.vivo-aviso{left:1rem;right:1rem;width:auto;bottom:5.4rem}}
