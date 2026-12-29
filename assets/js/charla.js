@@ -25,6 +25,13 @@ VP.listo(function () {
     '  </button>' +
     '</div>';
   document.body.appendChild(caja.firstChild);
+  // Rótulos editables (como texto, nunca como HTML)
+  (function (V) {
+    if (V.titulo) $('charlaTit').textContent = V.titulo;
+    if (V.subtitulo !== undefined) $('charlaTit').nextElementSibling.textContent = V.subtitulo;
+    if (V.boton) $('charlaBtn').querySelector('span').textContent = V.boton;
+    if (V.placeholder) $('charlaTxt').placeholder = V.placeholder;
+  })(C.conversemos);
   var yt = (C.redes || []).filter(function (r) { return /youtube/i.test(r.nombre) && r.url; })[0];
   var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([I.direccion, I.comuna].filter(Boolean).join(', '));
   // Baja a la sección si está en esta página; si no, va a la portada
@@ -58,10 +65,10 @@ VP.listo(function () {
       api.onChatMessageAgent = function () { api.showWidget(); api.maximize(); };
       var s = document.createElement('script');
       s.id = 'tawkJs'; s.async = true; s.src = 'https://embed.tawk.to/' + tawk; s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
-      s.onerror = function () { s.remove(); charla.hidden = false; if (abrirlo) burbuja('ella', 'No pudimos abrir el chat en vivo. Escríbenos por correo.', escribir('Escribir', 'Escribir', 'Consulta', 'Hola, les escribo desde la web.\n\nMi nombre: \nMensaje: ')); };
+      s.onerror = function () { s.remove(); charla.hidden = false; if (abrirlo) burbuja('ella', 'No pudimos abrir el chat en vivo. Escríbenos por correo.', escribir('Escribir', 'Escribir', 'Consulta', VP.t('msj_general'))); };
       document.body.appendChild(s);
     };
-    var chatVivo = { texto: 'Chatear con alguien', accion: 1, fn: function () {
+    var chatVivo = { texto: CV.chat || 'Chatear con alguien', accion: 1, fn: function () {
       abrir(false); cargarTawk(true);
     } };
     var opciones = function () {
@@ -93,22 +100,23 @@ VP.listo(function () {
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var wsp = I.whatsapp ? 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') : '';
     var resp = {
-      oracion: function () { return [esc(CV.oracion), escribir('Enviar mi petición', 'Enviar mi petición', 'Petición de oración', 'Hola, quiero pedir oración por: \n\n\nMi nombre: ')]; },
+      oracion: function () { return [esc(CV.oracion), escribir('Enviar mi petición', 'Enviar mi petición', 'Petición de oración', VP.t('msj_oracion'))]; },
       vivo: function () { return [esc(CV.vivo), [{ texto: 'Ver en vivo en YouTube', href: ytUrl ? ytUrl + '/streams' : '', accion: 1 }, { texto: 'Ver nuestro Instagram', href: '#instagram', fn: function () { abrir(false); ir('instagram'); } }]]; },
       horarios: function () {
         var h = (C.horarios || []).map(function (x) { return '<b>' + esc(x.dia) + ' ' + esc(x.hora) + '</b> · ' + esc(x.nombre); }).join('<br>');
         return [(h || 'Pronto publicaremos nuestros horarios.') + (C.horariosNota ? '<br><small>' + esc(C.horariosNota) + '</small>' : ''), [{ texto: 'Ver horarios', fn: function () { abrir(false); ir('horarios'); } }]];
       },
-      donar: function () { return [esc(CV.donar), escribir('Pedir datos', 'Pedir datos para ofrendar', 'Datos para ofrendar', 'Hola, me gustaría recibir los datos para ofrendar.\n\nMi nombre: ')]; },
+      donar: function () { return [esc(CV.donar), escribir('Pedir datos', 'Pedir datos para ofrendar', 'Datos para ofrendar', VP.t('msj_ofrenda'))]; },
       direccion: function () { return ['Estamos en <b>' + esc(I.direccion) + '</b>, ' + esc(I.comuna) + '.', [{ texto: 'Cómo llegar', href: maps, accion: 1 }]]; }
     };
-    var PREG = [['oracion', '¿Necesitas oración?'], ['vivo', '¿Quieres ver la transmisión en vivo?'], ['horarios', '¿Cuáles son los horarios de las reuniones?'], ['donar', '¿Cuáles son las formas de ofrendar?'], ['direccion', '¿Cuál es la dirección de la iglesia?']];
+    var PREG = [['oracion', CV.pOracion], ['vivo', CV.pVivo], ['horarios', CV.pHorarios], ['donar', CV.pDonar], ['direccion', CV.pDireccion]]
+      .filter(function (p) { return p[1]; });   // pregunta vacía = no se ofrece
     var preguntar = function (k, txt) {
       var mia = burbuja('yo', esc(txt));
       setTimeout(function () { var r = resp[k](); burbuja('ella', r[0], r[1]); menu(); verDesde(mia); }, 450);
     };
     var menu = function () {
-      burbuja('ella', '¿Te ayudo con algo más?', opciones());
+      burbuja('ella', esc(CV.mas || '¿Te ayudo con algo más?'), opciones());
     };
     var iniciado = false;
     var abrir = function (si) {

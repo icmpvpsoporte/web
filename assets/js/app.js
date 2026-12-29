@@ -53,6 +53,7 @@ VP.listo(function () {
     $('vision').appendChild(d);
   });
   $('mision').textContent = C.mision || '';
+  if (!C.mision) $('mision').parentNode.hidden = true;
 
   // Pastores
   if (C.pastores && C.pastores.nombres) {
@@ -65,6 +66,10 @@ VP.listo(function () {
   }
 
   // Ubicación
+  if ($('visitaFoto')) {
+    if (I.fachada) { $('visitaFoto').src = I.fachada; $('visitaFoto').alt = I.fachadaAlt || 'Fachada del templo'; }
+    else $('visitaFoto').parentNode.remove();
+  }
   var lugar = [I.direccion, I.comuna].filter(Boolean).join(', ');
   if (lugar) {
     var q = encodeURIComponent(lugar);
@@ -81,7 +86,7 @@ VP.listo(function () {
     var w = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '');
     $('btnWsp').href = w; $('btnWsp').hidden = false;
   }
-  if (I.email) { $('btnMail').href = VPE.mailto(I.email, 'Consulta', 'Hola, les escribo desde la web.\n\nMi nombre: \nMensaje: '); $('btnMail').hidden = false; }
+  if (I.email) { $('btnMail').href = VPE.mailto(I.email, 'Consulta', VP.t('msj_general')); $('btnMail').hidden = false; }
 
   // Redes (solo las que tienen enlace)
   var ICONOS = {
@@ -93,7 +98,7 @@ VP.listo(function () {
   ['redes', 'redes2'].forEach(function (id) {
     redes.forEach(function (r) {
       var li = el('li'); var a = el('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = ICONOS[r.nombre.toLowerCase()] || ''; a.appendChild(document.createTextNode(r.nombre));
+      a.innerHTML = ICONOS[String(r.nombre || '').trim().toLowerCase()] || ''; a.appendChild(document.createTextNode(r.nombre || r.url));
       li.appendChild(a); $(id).appendChild(li);
     });
   });
@@ -116,10 +121,12 @@ VP.listo(function () {
 
   // Accesos rápidos (solo a secciones visibles)
   (C.accesos || []).forEach(function (a, i) {
-    var dest = document.querySelector(a.link);
+    var link = String(a.link || '').trim(), seccion = /^#[\w-]+$/.test(link);
+    if (!link || !a.titulo) return;
+    var dest = seccion ? document.querySelector(link) : true;
     var lleno = { '#grupos': (C.grupos || []).length, '#escuchar': (C.escuchar || []).length && I.email, '#instagram': (C.instagram || []).length };
-    if (!dest || (a.link in lleno && !lleno[a.link])) return;
-    var t = el('a', 'acceso revelar'); t.href = a.link; t.style.setProperty('--retardo', i * 80 + 'ms');
+    if (!dest || (link in lleno && !lleno[link])) return;
+    var t = el('a', 'acceso revelar'); t.href = link; if (/^https?:/i.test(link)) { t.target = '_blank'; t.rel = 'noopener'; } t.style.setProperty('--retardo', i * 80 + 'ms');
     t.appendChild(icono(a.icono));
     var tx = el('span', 'acceso__txt'); tx.appendChild(el('strong', '', a.titulo)); tx.appendChild(el('span', '', a.texto));
     t.appendChild(tx); t.appendChild(el('span', 'acceso__flecha', '→'));
@@ -139,7 +146,7 @@ VP.listo(function () {
       b.appendChild(el('p', 'grupo__para', g.para || ''));
       b.appendChild(el('h3', '', g.nombre));
       b.appendChild(el('p', 'grupo__txt' + (g.texto ? '' : ' grupo__txt--pronto'), g.texto || 'Pronto compartiremos más de este grupo.'));
-      b.appendChild(el('span', 'grupo__mas', 'Conocer más →'));
+      b.appendChild(el('span', 'grupo__mas', VP.t('grupo_mas') + ' →'));
       c.appendChild(b); $('listaGrupos').appendChild(c);
     });
   }
@@ -152,13 +159,13 @@ VP.listo(function () {
       c.appendChild(icono(e.icono));
       c.appendChild(el('h3', '', e.titulo));
       c.appendChild(el('p', '', e.texto));
-      var cuerpo = 'Hola, les escribo desde la web.\n\nMi nombre: \nMi teléfono (opcional): \n\nMensaje:\n';
-      var a = el('a', 'btn btn--luz btn--chico', e.boton);
-      a.href = 'mailto:' + I.email + '?subject=' + encodeURIComponent(e.asunto + ' · web') + '&body=' + encodeURIComponent(cuerpo);
+      var cuerpo = VP.t('msj_general');
+      var a = el('a', 'btn btn--luz btn--chico', e.boton || 'Escribir');
+      a.href = 'mailto:' + I.email + '?subject=' + encodeURIComponent((e.asunto || e.titulo) + ' · web') + '&body=' + encodeURIComponent(cuerpo);
       var acc = el('div', 'oyente__acc'); acc.appendChild(a);
       if (I.whatsapp) {
         var w = el('a', 'oyente__wsp', 'o por WhatsApp');
-        w.href = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, les escribo desde la web: ' + e.asunto);
+        w.href = 'https://wa.me/' + String(I.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, les escribo desde la web: ' + (e.asunto || e.titulo));
         w.target = '_blank'; w.rel = 'noopener'; acc.appendChild(w);
       }
       c.appendChild(acc); $('listaEscuchar').appendChild(c);
@@ -393,6 +400,7 @@ VP.listo(function () {
 
   // Nuestra historia (adelanto en la portada → historia.html)
   var HI = C.historia;
+  if (HI && $('historiaFoto') && !HI.portada) HI.portada = 'assets/img/fachada.webp';
   if (HI && (HI.texto || (HI.fundadores && HI.fundadores.foto))) {
     $('historiaTeaser').hidden = false;
     if (HI.intro) $('historiaIntro').textContent = HI.intro;
@@ -411,7 +419,7 @@ VP.listo(function () {
       var x = el('button', 'aviso__x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso');
       var ic = el('div', 'aviso__icono'); ic.innerHTML = '<img src="assets/img/libro-blanco.png" alt="">';
       caja.appendChild(x); caja.appendChild(ic);
-      caja.appendChild(el('p', 'kicker', 'Aviso importante'));
+      caja.appendChild(el('p', 'kicker', VP.t('aviso_rotulo')));
       var h = el('h2', 'aviso__tit', AV.titulo || 'Aviso'); h.id = 'avisoTit'; caja.appendChild(h);
       if (AV.texto) { var tx = el('div', 'aviso__txt'); VPE.parrafos(AV.texto, tx); caja.appendChild(tx); }
       var acc = el('div', 'aviso__acc');
@@ -433,7 +441,7 @@ VP.listo(function () {
         });
         acc.appendChild(bl);
       }
-      var ok = el('button', 'btn btn--linea', 'Entendido'); ok.type = 'button'; acc.appendChild(ok);
+      var ok = el('button', 'btn btn--linea', VP.t('aviso_cerrar')); ok.type = 'button'; acc.appendChild(ok);
       caja.appendChild(acc); fondo.appendChild(caja); document.body.appendChild(fondo);
       var antes = document.activeElement;
       var cerrarAviso = function () {

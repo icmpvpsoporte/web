@@ -28,7 +28,7 @@ window.VP && VP.listo(function () {
   var punto = function () { var p = el('span', 'vivo-punto'); p.setAttribute('aria-hidden', 'true'); return p; };
   var enYoutube = function (id) { return 'https://www.youtube.com/watch?v=' + id; };
   var linkYoutube = function (id, cls) {
-    var a = el('a', cls, 'Abrir en YouTube'); a.href = enYoutube(id); a.target = '_blank'; a.rel = 'noopener';
+    var a = el('a', cls, VP.t('vivo_youtube')); a.href = enYoutube(id); a.target = '_blank'; a.rel = 'noopener';
     return a;
   };
 
@@ -38,7 +38,7 @@ window.VP && VP.listo(function () {
     if (!on) { if (p) p.remove(); return; }
     if (p) return;
     p = el('a', 'vivo-pastilla'); p.id = 'vivoPastilla'; p.href = seccion ? '#vivo' : 'index.html#vivo';
-    p.appendChild(punto()); p.appendChild(document.createTextNode('En vivo'));
+    p.appendChild(punto()); p.appendChild(document.createTextNode(VP.t('vivo_pastilla')));
     var cont = document.querySelector('.cabecera__in');
     if (cont) cont.insertBefore(p, $('menuBtn'));
   };
@@ -50,9 +50,9 @@ window.VP && VP.listo(function () {
     var a = el('aside', 'vivo-aviso'); a.id = 'vivoAviso'; a.setAttribute('role', 'status');
     var x = el('button', 'vivo-aviso__x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso');
     x.addEventListener('click', function () { guardar('icmpvp.vivo.' + d.id, '1'); cerrarAviso(); });
-    var k = el('p', 'vivo-rotulo'); k.appendChild(punto()); k.appendChild(document.createTextNode('En vivo ahora'));
+    var k = el('p', 'vivo-rotulo'); k.appendChild(punto()); k.appendChild(document.createTextNode(VP.t('vivo_rotulo')));
     var ac = el('div', 'vivo-aviso__acc');
-    var ver = el('a', 'btn btn--luz btn--chico', 'Ver aquí'); ver.href = seccion ? '#vivo' : 'index.html#vivo';
+    var ver = el('a', 'btn btn--luz btn--chico', VP.t('vivo_ver')); ver.href = seccion ? '#vivo' : 'index.html#vivo';
     ver.addEventListener('click', function () {
       guardar('icmpvp.vivo.' + d.id, '1'); cerrarAviso();
       if (seccion && d.insertable !== false) reproducir();
@@ -97,7 +97,7 @@ window.VP && VP.listo(function () {
     if (!seccion) return;
     seccion.textContent = ''; marco = null; viendo = false;
     var c = el('div', 'contenedor vivo__in');
-    var k = el('p', 'vivo-rotulo'); k.appendChild(punto()); k.appendChild(document.createTextNode('En vivo ahora')); c.appendChild(k);
+    var k = el('p', 'vivo-rotulo'); k.appendChild(punto()); k.appendChild(document.createTextNode(VP.t('vivo_rotulo'))); c.appendChild(k);
     c.appendChild(el('h2', 'titulo titulo--claro vivo__tit', V.titulo || 'Estamos transmitiendo'));
     if (V.texto) c.appendChild(el('p', 'vivo__txt', V.texto));
     var caja = el('div', 'vivo__caja'); caja.id = 'vivoCaja';
@@ -108,7 +108,7 @@ window.VP && VP.listo(function () {
     var im = new Image(); im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + d.id + '/hqdefault.jpg'; im.onerror = function () { im.remove(); };
     b.appendChild(im);
     var pl = el('span', 'vivo__play'); pl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5Z"/></svg>'; b.appendChild(pl);
-    b.appendChild(el('span', 'vivo__ver', d.insertable === false ? 'Ver en YouTube' : 'Ver aquí'));
+    b.appendChild(el('span', 'vivo__ver', d.insertable === false ? VP.t('vivo_youtube') : VP.t('vivo_ver')));
     caja.appendChild(b); c.appendChild(caja);
     var ac = el('div', 'vivo__acc'); ac.appendChild(linkYoutube(d.id, 'btn btn--vidrio')); c.appendChild(ac);
     seccion.appendChild(c); seccion.hidden = false;
@@ -121,9 +121,9 @@ window.VP && VP.listo(function () {
     // La persona estaba mirando: no se le borra de golpe
     viendo = false; marco = null;
     var c = seccion.querySelector('.vivo__in'); c.textContent = '';
-    c.appendChild(el('h2', 'titulo titulo--claro vivo__tit', 'Gracias por acompañarnos'));
-    c.appendChild(el('p', 'vivo__txt', 'La transmisión terminó. Te esperamos en la próxima.'));
-    var a = el('a', 'btn btn--vidrio', 'Ver nuestro canal'); a.href = 'https://www.youtube.com/channel/' + V.canal; a.target = '_blank'; a.rel = 'noopener';
+    c.appendChild(el('h2', 'titulo titulo--claro vivo__tit', VP.t('vivo_fin_titulo')));
+    c.appendChild(el('p', 'vivo__txt', VP.t('vivo_fin_texto')));
+    var a = el('a', 'btn btn--vidrio', VP.t('vivo_fin_boton')); a.href = 'https://www.youtube.com/channel/' + V.canal; a.target = '_blank'; a.rel = 'noopener';
     var ac = el('div', 'vivo__acc'); ac.appendChild(a); c.appendChild(ac);
   };
 

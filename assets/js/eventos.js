@@ -44,7 +44,7 @@ window.VPE = (function () {
       box.appendChild(f);
     }
     box.appendChild(el('p', 'afiche__tit', e.titulo));
-    box.appendChild(el('p', 'afiche__pie', 'ICMP Villa Paraguay'));
+    box.appendChild(el('p', 'afiche__pie', ((window.CONFIG || {}).iglesia || {}).nombre || 'ICMP Villa Paraguay'));
     return box;
   };
 
@@ -58,7 +58,7 @@ window.VPE = (function () {
     cu.appendChild(el('p', 'ev__fecha', fechaTexto(e)));
     cu.appendChild(el('h3', 'ev__tit', e.titulo));
     if (e.resumen) cu.appendChild(el('p', 'ev__res', e.resumen));
-    var b = el('a', 'btn btn--chico ev__btn', 'Leer más'); b.href = link(e);
+    var b = el('a', 'btn btn--chico ev__btn', VP.t('evento_leer')); b.href = link(e);
     b.setAttribute('aria-label', 'Leer más sobre ' + e.titulo);
     cu.appendChild(b); c.appendChild(cu);
     return c;

@@ -9,7 +9,47 @@ window.CONFIG = {
     email: 'contacto@icmpvp.cl',
     whatsapp: '',       // TODO: solo números con código país, ej. 56912345678
     direccion: 'Lo Cañas 8622',   // TODO: confirmar si es "Lo Cañas" o "Los Cañas"
-    comuna: 'San Ramón, Santiago'
+    comuna: 'San Ramón, Santiago',
+    fachada: 'assets/img/fachada.webp', fachadaAlt: 'Fachada del templo ICMP Villa Paraguay en Lo Cañas 8622, con su letrero azul iluminado'
+  },
+
+  // Títulos, botones y rótulos fijos de la web. Se editan en el panel (cada uno en su sección).
+  // *palabra* = destacada. En portada_titulo cada línea va aparte (\n). '' = no se muestra
+  // (en eventos, grupos y vivo, '' vuelve a este texto).
+  textos: {
+    seo_titulo: 'ICMP Villa Paraguay · San Ramón',
+    seo_descripcion: 'ICMP Villa Paraguay: una comunidad de fe en San Ramón, unida y arraigada a la Palabra de Dios. Te esperamos.',
+    portada_kicker: 'San Ramón · Santiago',
+    portada_titulo: 'Una iglesia de Dios,\npara las personas\ny para una nueva\n*generación.*',
+    portada_boton1: 'Ver horarios', portada_boton2: 'Cómo llegar',
+    comunidad_kicker: 'Nuestra casa', comunidad_boton: 'Planifica tu visita',
+    pastores_kicker: 'Nuestros pastores',
+    horarios_kicker: 'Reuniones', horarios_titulo: 'Te esperamos *esta semana*', horarios_bajada: 'Ven tal como eres. Hay un lugar para ti y tu familia.',
+    eventos_kicker: 'Agenda', eventos_titulo: 'Próximos *eventos*', eventos_bajada: 'Actividades para toda la familia. Toca un evento para ver todos los detalles.',
+    evento_leer: 'Leer más', evento_volver: 'Todos los eventos', evento_acerca: 'Acerca del evento', evento_datos: 'Horario y ubicación',
+    evento_llegar: 'Cómo llegar', evento_escribir: 'Escríbenos', evento_otros: 'Otros *eventos*',
+    nosotros_kicker: 'Quiénes somos', nosotros_titulo: 'Nuestra *visión*', mision_rotulo: 'Misión',
+    historia_kicker: 'Nuestra iglesia', historia_titulo: 'Una historia de *fidelidad*', historia_boton: 'Conoce nuestra historia',
+    historia_volver: 'Volver al inicio', historia_pag_kicker: 'Nuestra iglesia', fundadores_kicker: 'Donde todo comenzó', historia_firma: 'Hasta aquí nos ayudó el Señor',
+    instagram_kicker: 'Instagram', instagram_titulo: 'Encuéntranos en *Instagram*', instagram_boton: 'Seguir a', instagram_fila1: 'Publicaciones', instagram_fila2: 'Reels',
+    grupos_kicker: 'Ministerios', grupos_titulo: 'Hay un lugar *para ti*', grupos_bajada: 'Grupos para cada etapa de la vida, donde crecer en la fe acompañado.',
+    grupo_mas: 'Conocer más', grupo_volver: 'Todos los grupos', grupo_quienes: 'Quiénes somos', grupo_cuando: 'Cuándo nos reunimos', grupo_cargo: 'A cargo',
+    grupo_participar: 'Quiero participar', grupo_fotos: 'Momentos', grupo_otros: 'Otros *grupos*',
+    escuchar_kicker: 'Te queremos escuchar', escuchar_titulo: 'No tienes que caminar *solo*', escuchar_bajada: 'Escríbenos. Cada mensaje lo lee una persona de nuestra iglesia.',
+    visita_kicker: 'Visítanos', visita_titulo: 'Nos vemos en *Villa Paraguay*', visita_boton_mapa: 'Abrir en Google Maps', visita_boton_wsp: 'Escríbenos por WhatsApp',
+    visita_boton_correo: 'Enviar un correo', visita_siguenos: 'Síguenos', visita_pie_foto: 'Nuestro templo: busca el letrero azul',
+    menu_horarios: 'Horarios', menu_eventos: 'Eventos', menu_historia: 'Nuestra historia', menu_grupos: 'Grupos', menu_instagram: 'Instagram', menu_visitanos: 'Visítanos',
+    pie_titulo: 'Explora', pie_horarios: 'Reuniones', pie_eventos: 'Eventos', pie_historia: 'Nuestra historia', pie_nosotros: 'Nosotros', pie_grupos: 'Grupos',
+    pie_escuchar: 'Te escuchamos', pie_instagram: 'Instagram', pie_visitanos: 'Cómo llegar',
+    aviso_rotulo: 'Aviso importante', aviso_cerrar: 'Entendido',
+    vivo_pastilla: 'En vivo', vivo_rotulo: 'En vivo ahora', vivo_ver: 'Ver aquí', vivo_youtube: 'Abrir en YouTube',
+    vivo_fin_titulo: 'Gracias por acompañarnos', vivo_fin_texto: 'La transmisión terminó. Te esperamos en la próxima.', vivo_fin_boton: 'Ver nuestro canal',
+    // Mensajes ya escritos que se abren en el correo o WhatsApp del visitante. {nombre} = el grupo o evento
+    msj_general: 'Hola, les escribo desde la web.\n\nMi nombre: \nMi teléfono (opcional): \n\nMensaje:\n',
+    msj_oracion: 'Hola, quiero pedir oración por: \n\n\nMi nombre: ',
+    msj_ofrenda: 'Hola, me gustaría recibir los datos para ofrendar.\n\nMi nombre: ',
+    msj_grupo: 'Hola, me gustaría participar en {nombre}.\n\nMi nombre: \nMi teléfono: ',
+    msj_evento: 'Hola, tengo una consulta sobre {nombre}:\n\n\nMi nombre: '
   },
 
   // Palabras que pasan en la cinta animada (salen de la visión)
@@ -136,6 +176,7 @@ window.CONFIG = {
   // Página "Nuestra historia" (historia.html)
   historia: {   // TODO EJEMPLO: texto de muestra, se cambia desde el panel
     titulo: 'Nuestra historia',
+    portada: 'assets/img/fachada.webp',   // foto del adelanto en la portada
     intro: 'Una iglesia que nació de la fe sencilla de una familia y que Dios ha hecho crecer con los años.',
     texto: 'Todo comenzó con un matrimonio que abrió las puertas de su vida a Dios y de su casa a los vecinos de Villa Paraguay. Con la Biblia abierta, oración constante y mucho amor por las familias del barrio, fueron sembrando la semilla de lo que hoy es nuestra iglesia.\n\nCon el tiempo llegaron nuevos hermanos, se levantó nuestro templo en Lo Cañas y nacieron los grupos de niños, jóvenes, hermanas y el coro. Cada etapa tuvo sus desafíos, pero en todas vimos la fidelidad de Dios.\n\nHoy seguimos caminando sobre ese mismo fundamento: ser una iglesia unida, arraigada a la Palabra y abierta para todo el que quiera conocer a Jesús. Damos gracias por quienes nos precedieron y por cada persona que hoy forma parte de esta familia.',
     fundadores: {
@@ -186,6 +227,10 @@ window.CONFIG = {
 
   // Ventana "Conversemos" (botón flotante). Las respuestas usan los datos de arriba.
   conversemos: {
+    boton: 'Conversemos', titulo: 'Conversemos', subtitulo: 'Te responderemos tan pronto como podamos', placeholder: 'Escribe tu mensaje…',
+    chat: 'Chatear con alguien', mas: '¿Te ayudo con algo más?',
+    pOracion: '¿Necesitas oración?', pVivo: '¿Quieres ver la transmisión en vivo?', pHorarios: '¿Cuáles son los horarios de las reuniones?',
+    pDonar: '¿Cuáles son las formas de ofrendar?', pDireccion: '¿Cuál es la dirección de la iglesia?',
     saludo: '¡Hola! Bienvenido a ICMP Villa Paraguay. ¿En qué te podemos ayudar?',
     oracion: 'Será un privilegio orar por ti. Escríbenos tu petición y la presentaremos en oración como iglesia.',
     vivo: 'Transmitimos nuestros cultos y eventos por nuestro canal de YouTube.',
