@@ -29,6 +29,13 @@
         T('boton', 'Texto del botón (opcional)', 'Ej: Ver cómo llegar'),
         T('link', 'Link del botón (opcional)', 'Una dirección web, o #horarios, #visitanos, etc.')
       ] }] },
+    { id: 'vivo', titulo: 'En vivo', ayuda: 'Cuando el canal de YouTube transmite en Público, la web lo detecta sola (puede tardar un par de minutos), avisa a los visitantes y muestra el video. Al terminar se oculta sola.',
+      bloques: [{ clave: 'vivo', t: 'objeto', campos: [
+        { k: 'automatico', t: 'si', nombre: 'Detectar y mostrar los vivos automáticamente' },
+        T('titulo', 'Título', 'Ej: Acompáñanos ahora'),
+        T('texto', 'Frase (opcional)', 'Ej: Mira la transmisión aquí mismo o en YouTube.'),
+        T('enlace', 'Enlace de un vivo Oculto (opcional)', 'Solo para pruebas o vivos que no son públicos. Pega el enlace de YouTube; se muestra mientras esté transmitiendo. Normalmente va vacío.')
+      ] }] },
     { id: 'eventos', titulo: 'Próximos eventos', ayuda: 'Cada evento tiene su tarjeta en la portada y su página con "Leer más". Los eventos que ya pasaron se ocultan solos.',
       bloques: [{ clave: 'eventos', t: 'lista', item: 'Evento', etiqueta: 'titulo', nuevo: { titulo: '', fecha: '', fechaTexto: '', hora: '', lugar: 'ICMP Villa Paraguay', direccion: (C.iglesia || {}).direccion ? C.iglesia.direccion + ', ' + (C.iglesia.comuna || '') : '', imagen: '', resumen: '', descripcion: '' },
         campos: [

@@ -129,6 +129,10 @@ window.CONFIG = {
   // Aviso que aparece al abrir la página (se activa desde el panel).
   aviso: { activo: false, titulo: '', texto: '', boton: '', link: '' },
 
+  // Transmisión en vivo: la web pregunta sola si el canal está transmitiendo y avisa (ver assets/js/vivo.js).
+  // enlace = opcional, para mostrar un vivo "Oculto" (el automático solo ve los públicos). Se edita en el panel.
+  vivo: { canal: 'UCMRvWbmha9yIeCYkYu-LghA', automatico: true, enlace: '', titulo: 'Acompáñanos ahora', texto: 'Mira la transmisión aquí mismo o en YouTube.' },
+
   // Página "Nuestra historia" (historia.html)
   historia: {   // TODO EJEMPLO: texto de muestra, se cambia desde el panel
     titulo: 'Nuestra historia',

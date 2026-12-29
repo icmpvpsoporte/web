@@ -5,7 +5,7 @@
   var C = window.CONFIG || (window.CONFIG = {});
   var S = C.supabase || {};
   // Partes de la web que el panel puede cambiar (clave = nombre en config.js)
-  var EDITABLES = ['aviso', 'iglesia', 'horarios', 'horariosNota', 'eventos', 'pastores', 'historia', 'grupos', 'comunidad', 'versiculo', 'vision', 'mision'];
+  var EDITABLES = ['aviso', 'vivo', 'iglesia', 'horarios', 'horariosNota', 'eventos', 'pastores', 'historia', 'grupos', 'comunidad', 'versiculo', 'vision', 'mision'];
   var CACHE = 'icmpvp.ajustes.v1';
   var cola = [], listo = false;
   var slug = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); };
