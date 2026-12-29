@@ -14,9 +14,9 @@ h1{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--petroleo);ma
 .enlace:disabled{opacity:.35;cursor:default}
 .enlace--malo{color:var(--malo)}
 .enlace--claro{color:#fff}
-input[type=text],input[type=email],input[type=password],input[type=date],textarea{width:100%;font:inherit;padding:.7rem .85rem;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:inherit}
+input[type=text],input[type=email],input[type=password],input[type=date],textarea,select{width:100%;font:inherit;padding:.7rem .85rem;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:inherit}
 textarea{resize:vertical;min-height:2.8rem}
-input:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgb(42 90 168 / .15)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgb(42 90 168 / .15)}
 /* ingreso */
 .entrar{min-height:100vh;display:grid;place-items:center;padding:1.2rem;background:radial-gradient(80% 60% at 50% 0%,#2a5aa8 0%,rgb(42 90 168 / 0) 60%),linear-gradient(180deg,#0b2f3e,#071e28)}
 .entrar__caja{width:min(400px,100%);padding:2rem 1.8rem;display:flex;flex-direction:column;gap:.9rem}

@@ -580,3 +580,6 @@ a.grupo:hover .grupo__mas{transform:translateX(4px)}
 .gr__hero:has(.gr__fondo[src$="grupos/kids.webp"]) .gr__hero-in{width:auto;flex:0 1 580px;margin:0;padding:0}
 .gr__hero:has(.gr__fondo[src$="grupos/kids.webp"]) .volver{left:max(2rem,calc(50% - 540px))}
 }
+/* La portada espera el texto guardado en el panel antes de entrar (máx. 1,2 s, ver datos.js) */
+.espera .portada .anim{animation-play-state:paused}
+@media (max-width:600px){.portada__titulo{font-size:min(var(--t-xl),10.2vw)}}
